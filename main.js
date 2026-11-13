@@ -60,22 +60,35 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 3. PORTFOLIO FILTERING
+  // 3. PORTFOLIO FILTERING & SHOW MORE / SHOW LESS
   const filterBtns = document.querySelectorAll('.filter-btn');
   const portfolioItems = document.querySelectorAll('.portfolio-item');
+  const btnContainer = document.getElementById('portfolio-btn-container');
+  const toggleBtn = document.getElementById('toggle-portfolio-btn');
+  const toggleText = document.getElementById('toggle-portfolio-text');
 
-  filterBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      // Toggle active button style
-      filterBtns.forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
+  let currentFilter = 'all';
+  let isExpanded = false;
 
-      const filterValue = btn.getAttribute('data-filter');
+  function updatePortfolioDisplay() {
+    const matchingItems = [];
 
-      portfolioItems.forEach((item) => {
-        const itemCategory = item.getAttribute('data-category');
+    portfolioItems.forEach((item) => {
+      const itemCategory = item.getAttribute('data-category');
+      if (currentFilter === 'all' || itemCategory === currentFilter) {
+        matchingItems.push(item);
+      } else {
+        item.classList.remove('show-item');
+        item.classList.add('hidden-item');
+      }
+    });
 
-        if (filterValue === 'all' || itemCategory === filterValue) {
+    if (currentFilter === 'all') {
+      // "All" category: limit to 3, show toggle button
+      const limit = isExpanded ? matchingItems.length : 3;
+
+      matchingItems.forEach((item, index) => {
+        if (index < limit) {
           item.classList.remove('hidden-item');
           item.classList.add('show-item');
         } else {
@@ -83,8 +96,63 @@ document.addEventListener('DOMContentLoaded', () => {
           item.classList.add('hidden-item');
         }
       });
+
+      if (btnContainer && toggleText) {
+        const toggleIcon = document.getElementById('toggle-portfolio-icon');
+        if (matchingItems.length <= 3) {
+          btnContainer.style.display = 'none';
+        } else {
+          btnContainer.style.display = 'block';
+          if (isExpanded) {
+            toggleText.textContent = 'Show Less';
+            if (toggleIcon) toggleIcon.classList.add('rotate-180');
+          } else {
+            toggleText.textContent = 'Show More';
+            if (toggleIcon) toggleIcon.classList.remove('rotate-180');
+          }
+        }
+      }
+    } else {
+      // Other categories: show all matching items, hide toggle button
+      matchingItems.forEach((item) => {
+        item.classList.remove('hidden-item');
+        item.classList.add('show-item');
+      });
+
+      if (btnContainer) {
+        btnContainer.style.display = 'none';
+      }
+    }
+  }
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      currentFilter = btn.getAttribute('data-filter') || 'all';
+      isExpanded = false;
+      updatePortfolioDisplay();
     });
   });
+
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', () => {
+      isExpanded = !isExpanded;
+      updatePortfolioDisplay();
+
+      // Smooth scroll back to portfolio section when collapsing
+      if (!isExpanded) {
+        const portfolioSection = document.getElementById('portfolio');
+        if (portfolioSection) {
+          portfolioSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    });
+  }
+
+  // Initial display setup (only 3 items shown)
+  updatePortfolioDisplay();
 
   // 4. INTERACTIVE MODAL DETAIL PREVIEW
   const modal = document.getElementById('project-modal');
@@ -95,7 +163,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const modalClient = document.getElementById('modal-client');
   const modalRole = document.getElementById('modal-role');
   const modalDesc = document.getElementById('modal-desc');
-  const modalTags = document.getElementById('modal-tags');
   const projectCards = document.querySelectorAll('.portfolio-item');
 
   function openModal(card) {
@@ -106,31 +173,51 @@ document.addEventListener('DOMContentLoaded', () => {
     const role = card.getAttribute('data-role') || 'Graphic Designer';
     const desc = card.getAttribute('data-desc') || '';
     const tagsString = card.getAttribute('data-tags') || '';
+    const imagesString = card.getAttribute('data-images') || '';
 
-    modalTitle.textContent = title;
-    modalCategory.textContent = categoryLabel;
-    modalYear.textContent = year;
-    modalClient.textContent = client;
-    modalRole.textContent = role;
-    modalDesc.textContent = desc;
+    // ── Fill text fields ──
+    if (modalTitle) modalTitle.textContent = title;
+    if (modalCategory) modalCategory.textContent = categoryLabel;
+    if (modalYear) modalYear.textContent = year;
+    if (modalClient) modalClient.textContent = client;
+    if (modalRole) modalRole.textContent = role;
+    if (modalDesc) modalDesc.textContent = desc;
 
-    // Build tags
-    modalTags.innerHTML = '';
-    if (tagsString) {
-      const tags = tagsString.split(',').map((t) => t.trim());
-      tags.forEach((tag) => {
-        const span = document.createElement('span');
-        span.className = 'text-[11px] px-2.5 py-1 rounded-md bg-dark-surface border border-dark-border text-slate-300';
-        span.textContent = `#${tag}`;
-        modalTags.appendChild(span);
-      });
+    // ── Handle project detail image ──
+    const modalImageWrapper = document.getElementById('modal-image-wrapper');
+    const modalImage = document.getElementById('modal-image');
+    const modalImagePlaceholder = document.getElementById('modal-image-placeholder');
+    const images = imagesString ? imagesString.split(',').map(s => s.trim()).filter(Boolean) : [];
+    const firstImage = images[0] || '';
+
+    if (firstImage && modalImageWrapper && modalImage) {
+      modalImage.src = firstImage;
+      modalImage.alt = title;
+      modalImageWrapper.style.display = 'block';
+      if (modalImagePlaceholder) modalImagePlaceholder.style.display = 'none';
+
+      // On image load error: hide wrapper, show placeholder
+      modalImage.onerror = () => {
+        modalImageWrapper.style.display = 'none';
+        if (modalImagePlaceholder) modalImagePlaceholder.style.display = 'flex';
+      };
+    } else {
+      if (modalImageWrapper) modalImageWrapper.style.display = 'none';
+      if (modalImagePlaceholder) modalImagePlaceholder.style.display = 'flex';
     }
 
-    // Show modal
+    // ── Build tags ── (removed from modal UI, kept for potential future use)
+    // Tags no longer displayed in modal
+
+    // ── Scroll content area to top ──
+    const scrollable = modal.querySelector('.overflow-y-auto');
+    if (scrollable) scrollable.scrollTop = 0;
+
+    // ── Show modal with animation ──
     modal.classList.remove('hidden');
     setTimeout(() => {
       modal.classList.remove('opacity-0');
-      const dialog = modal.querySelector('div');
+      const dialog = modal.querySelector('[class*="max-w-"]');
       if (dialog) {
         dialog.classList.remove('scale-95');
         dialog.classList.add('scale-100');

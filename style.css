@@ -90,13 +90,14 @@
 }
 
 .portfolio-item.hidden-item {
-  display: none;
+  display: none !important;
   opacity: 0;
   transform: scale(0.95);
 }
 
 .portfolio-item.show-item {
-  display: flex;
+  display: flex !important;
+  flex-direction: column;
   opacity: 1;
   transform: scale(1);
 }
@@ -104,6 +105,65 @@
 /* Card hover glow effects */
 .project-trigger:hover {
   box-shadow: 0 10px 30px -10px rgba(20, 184, 166, 0.2);
+}
+
+/* KALFOR card — emerald glow on hover */
+.kalfor-card:hover {
+  box-shadow: 0 12px 36px -8px rgba(16, 185, 129, 0.22) !important;
+  border-color: rgba(52, 211, 153, 0.35) !important;
+}
+
+/* Utility background classes (not in Tailwind CDN) */
+.bg-white\/3  { background-color: rgba(255,255,255,0.03); }
+.bg-white\/5  { background-color: rgba(255,255,255,0.05); }
+.bg-white\/6  { background-color: rgba(255,255,255,0.06); }
+.bg-white\/8  { background-color: rgba(255,255,255,0.08); }
+.bg-white\/15 { background-color: rgba(255,255,255,0.15); }
+.border-white\/6  { border-color: rgba(255,255,255,0.06); }
+.border-white\/8  { border-color: rgba(255,255,255,0.08); }
+.border-white\/10 { border-color: rgba(255,255,255,0.10); }
+.border-white\/15 { border-color: rgba(255,255,255,0.15); }
+.border-white\/20 { border-color: rgba(255,255,255,0.20); }
+
+/* Modal image smooth load */
+#modal-image { transition: opacity 0.3s ease; }
+
+/* ========================================================
+   EXPERIENCE SECTION (TIMELINE)
+   ======================================================== */
+.timeline-track {
+  position: absolute;
+  left: 50%;
+  top: 1rem;
+  bottom: 2rem;
+  width: 2px;
+  transform: translateX(-50%);
+  background-color: #14b8a6;
+}
+
+.timeline-node-l {
+  position: absolute;
+  right: -36px;
+  top: 50%;
+  transform: translate(50%, -50%);
+  z-index: 10;
+}
+
+.timeline-node-r {
+  position: absolute;
+  left: -36px;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+}
+
+@media (min-width: 1024px) {
+  .timeline-node-l {
+    right: -40px;
+  }
+  .timeline-node-r {
+    left: -40px;
+  }
 }
 
 /* Subtle background grid pattern */
