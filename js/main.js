@@ -3,18 +3,34 @@
  * Senior Graphic Designer & Visual Specialist Portfolio
  */
 
-document.addEventListener('DOMContentLoaded', () => {
-  // Initialize Lucide Icons
-  if (window.lucide) {
-    window.lucide.createIcons();
-  }
+// ── Toast Notification Utility ──
+let toastTimer;
 
-  // 1. STICKY NAVBAR & SCROLL SPY
+function showToast(message) {
+  const toast = document.getElementById('toast');
+  const toastMsg = document.getElementById('toast-msg');
+  if (!toast || !toastMsg) return;
+
+  toastMsg.textContent = message;
+  toast.classList.remove('translate-y-20', 'opacity-0');
+  toast.classList.add('translate-y-0', 'opacity-100');
+
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toast.classList.remove('translate-y-0', 'opacity-100');
+    toast.classList.add('translate-y-20', 'opacity-0');
+  }, 3500);
+}
+
+// ── 1. Sticky Navbar & Scroll Spy ──
+function initNavbarAndScrollSpy() {
   const navbar = document.getElementById('navbar');
   const navLinks = document.querySelectorAll('.nav-link');
   const sections = document.querySelectorAll('section[id]');
 
-  window.addEventListener('scroll', () => {
+  if (!navbar) return;
+
+  function handleScroll() {
     if (window.scrollY > 40) {
       navbar.classList.add('shadow-lg', 'border-dark-border/80');
       navbar.classList.remove('border-dark-border/40');
@@ -41,9 +57,14 @@ document.addEventListener('DOMContentLoaded', () => {
         link.classList.add('active');
       }
     });
-  });
+  }
 
-  // 2. MOBILE MENU TOGGLE
+  window.addEventListener('scroll', handleScroll);
+  handleScroll(); // Initial check on load
+}
+
+// ── 2. Mobile Menu Toggle ──
+function initMobileMenu() {
   const mobileToggle = document.getElementById('mobile-toggle');
   const mobileMenu = document.getElementById('mobile-menu');
   const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
@@ -59,8 +80,10 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
   }
+}
 
-  // 3. PORTFOLIO FILTERING & SHOW MORE / SHOW LESS
+// ── 3. Portfolio Filtering & Show More / Show Less ──
+function initPortfolio() {
   const filterBtns = document.querySelectorAll('.filter-btn');
   const portfolioItems = document.querySelectorAll('.portfolio-item');
   const btnContainer = document.getElementById('portfolio-btn-container');
@@ -153,8 +176,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Initial display setup (only 3 items shown)
   updatePortfolioDisplay();
+}
 
-  // 4. INTERACTIVE MODAL DETAIL PREVIEW
+// ── 4. Interactive Modal Detail Preview ──
+function initModal() {
   const modal = document.getElementById('project-modal');
   const closeModalBtn = document.getElementById('close-modal');
   const modalTitle = document.getElementById('modal-title');
@@ -165,6 +190,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const modalDesc = document.getElementById('modal-desc');
   const projectCards = document.querySelectorAll('.portfolio-item');
 
+  if (!modal) return;
+
   function openModal(card) {
     const title = card.getAttribute('data-title') || 'Project Title';
     const categoryLabel = card.getAttribute('data-category-label') || 'Design';
@@ -172,7 +199,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const client = card.getAttribute('data-client') || 'Client';
     const role = card.getAttribute('data-role') || 'Graphic Designer';
     const desc = card.getAttribute('data-desc') || '';
-    const tagsString = card.getAttribute('data-tags') || '';
     const imagesString = card.getAttribute('data-images') || '';
 
     // ── Fill text fields ──
@@ -205,9 +231,6 @@ document.addEventListener('DOMContentLoaded', () => {
       if (modalImageWrapper) modalImageWrapper.style.display = 'none';
       if (modalImagePlaceholder) modalImagePlaceholder.style.display = 'flex';
     }
-
-    // ── Build tags ── (removed from modal UI, kept for potential future use)
-    // Tags no longer displayed in modal
 
     // ── Scroll content area to top ──
     const scrollable = modal.querySelector('.overflow-y-auto');
@@ -250,39 +273,21 @@ document.addEventListener('DOMContentLoaded', () => {
     closeModalBtn.addEventListener('click', closeModal);
   }
 
-  if (modal) {
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) {
-        closeModal();
-      }
-    });
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) {
+      closeModal();
+    }
+  });
 
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
-        closeModal();
-      }
-    });
-  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+      closeModal();
+    }
+  });
+}
 
-  // 5. TOAST NOTIFICATION UTILITY
-  const toast = document.getElementById('toast');
-  const toastMsg = document.getElementById('toast-msg');
-  let toastTimer;
-
-  function showToast(message) {
-    if (!toast) return;
-    toastMsg.textContent = message;
-    toast.classList.remove('translate-y-20', 'opacity-0');
-    toast.classList.add('translate-y-0', 'opacity-100');
-
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      toast.classList.remove('translate-y-0', 'opacity-100');
-      toast.classList.add('translate-y-20', 'opacity-0');
-    }, 3500);
-  }
-
-  // 6. COPY TO CLIPBOARD HANDLERS
+// ── 5. Copy to Clipboard Handlers ──
+function initClipboard() {
   const copyButtons = document.querySelectorAll('.copy-btn');
   copyButtons.forEach((btn) => {
     btn.addEventListener('click', (e) => {
@@ -297,15 +302,17 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   });
+}
 
-  // 7. CONTACT FORM SUBMISSION
+// ── 6. Contact Form Submission ──
+function initContactForm() {
   const contactForm = document.getElementById('contact-form');
   const submitBtn = document.getElementById('submit-btn');
 
-  if (contactForm) {
+  if (contactForm && submitBtn) {
     contactForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      
+
       const originalHtml = submitBtn.innerHTML;
       submitBtn.disabled = true;
       submitBtn.innerHTML = `
@@ -326,5 +333,43 @@ document.addEventListener('DOMContentLoaded', () => {
       }, 1200);
     });
   }
-});
+}
+
+// ── Page Initialization ──
+async function initApp() {
+  // 1. Load all components into index.html containers
+  if (typeof loadAllComponents === 'function') {
+    await loadAllComponents();
+  }
+
+  // 2. Initialize Lucide Icons across all dynamically loaded components
+  if (window.lucide) {
+    window.lucide.createIcons();
+  }
+
+  // 3. Initialize all interactions after DOM is fully populated
+  initNavbarAndScrollSpy();
+  initMobileMenu();
+  initPortfolio();
+  initModal();
+  initClipboard();
+  initContactForm();
+
+  // 4. Handle deep link anchor if present in URL
+  if (window.location.hash) {
+    const target = document.querySelector(window.location.hash);
+    if (target) {
+      setTimeout(() => {
+        target.scrollIntoView({ behavior: 'smooth' });
+      }, 100);
+    }
+  }
+}
+
+// Run initApp when DOM is ready
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initApp);
+} else {
+  initApp();
+}
 
