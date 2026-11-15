@@ -1,73 +1,79 @@
-  <!-- ========================================================
-       PROJECT DETAIL MODAL (INTERACTIVE QUICK VIEW)
-       ======================================================== -->
-  <!-- ========================================================
-       PROJECT DETAIL MODAL (INTERACTIVE QUICK VIEW)
-       ======================================================== -->
-  <div id="project-modal"
-    class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 sm:p-6 lg:p-10 bg-black/80 backdrop-blur-md transition-opacity duration-300 opacity-0">
+<!-- ========================================================
+     PROJECT DETAIL MODAL (POPUP QUICK VIEW)
+     ======================================================== -->
+<div id="project-modal"
+  class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 sm:p-6 lg:p-8 bg-black/80 backdrop-blur-md transition-opacity duration-300 opacity-0"
+  role="dialog" aria-modal="true" aria-labelledby="modal-title">
 
-    <!-- Modal Dialog -->
-    <div
-      class="relative bg-[#0f141f] border border-[#1f2a3d] w-full max-w-3xl rounded-3xl shadow-2xl overflow-hidden transform scale-95 transition-transform duration-300 flex flex-col"
-      style="max-height: 90vh;">
+  <!-- Modal Dialog -->
+  <div
+    class="relative bg-[#0d121d] border border-[#1f2a3d] w-full max-w-5xl rounded-3xl overflow-hidden transform scale-95 transition-transform duration-300 flex flex-col"
+    style="max-height: 90vh;">
 
-      <!-- ════ TOP BAR: badges + close ════ -->
-      <div class="flex items-center justify-between px-6 pt-5 pb-4 shrink-0">
-        <!-- Left: Klien badge + Tahun badge -->
-        <div class="flex items-center gap-2 flex-wrap">
+    <!-- ════ TOP BAR: Pill badges + Close button ════ -->
+    <div class="px-6 sm:px-8 pt-6 shrink-0">
+      <div class="flex items-center justify-between pb-5 border-b border-white/10">
+        <!-- Left: Client pill + Year pill -->
+        <div class="flex items-center gap-2.5 flex-wrap">
           <span id="modal-client"
-            class="text-xs px-3 py-1 rounded-md bg-dark-surface border border-dark-border text-slate-300">
+            class="text-[11px] px-2.5 py-0.5 rounded-md bg-dark-surface border border-dark-border text-slate-300">
             Client Name
           </span>
           <span id="modal-year"
-            class="text-xs px-3 py-1 rounded-md bg-dark-surface border border-dark-border text-slate-300">
+            class="text-[11px] px-2.5 py-0.5 rounded-md bg-dark-surface border border-dark-border text-slate-300">
             2022
           </span>
         </div>
+
         <!-- Right: Close button -->
-        <button id="close-modal" aria-label="Tutup modal"
-          class="w-9 h-9 rounded-xl bg-white/8 border border-white/10 text-slate-400 hover:text-white hover:bg-white/15 hover:border-white/20 flex items-center justify-center transition-all duration-200 shrink-0">
+        <button id="close-modal" aria-label="Close modal" type="button"
+          class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-slate-400 hover:text-white flex items-center justify-center transition-colors shrink-0 cursor-pointer">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
+    </div>
 
-      <!-- ════ JUDUL ════ -->
-      <div class="px-6 pb-4 shrink-0">
-        <h3 id="modal-title" class="text-2xl sm:text-3xl font-display font-extrabold text-white leading-tight">
-          Project Title
-        </h3>
-        <!-- Hidden fields still needed for JS -->
-        <span id="modal-category" class="hidden"></span>
-        <span id="modal-role" class="hidden"></span>
-      </div>
+    <!-- ════ CONTENT BODY (Scrollable Area) ════ -->
+    <div class="flex-1 overflow-y-auto custom-scrollbar p-6 sm:p-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
 
-      <!-- ════ GAMBAR DETAIL PROYEK (scrollable area) ════ -->
-      <div class="flex-1 overflow-y-auto custom-scrollbar px-6 pb-6 flex flex-col gap-5">
+        <!-- ════ LEFT COLUMN: Project Name & Detailed Description ════ -->
+        <div class="lg:col-span-5 flex flex-col justify-between">
+          <div>
+            <h3 id="modal-title" class="text-2xl sm:text-3xl font-display font-bold text-white leading-tight">
+              Project Name
+            </h3>
 
-        <!-- Image container
-             Recommended upload: 1200 × 750 px (JPG/PNG/WEBP, ratio ~16:10)
-        -->
-        <div id="modal-image-wrapper"
-          class="w-full rounded-2xl overflow-hidden border border-white/8 bg-[#080b11] flex items-center justify-center"
-          style="min-height: 200px; display: none;">
-          <img id="modal-image" src="" alt="Project Detail" class="w-full h-full object-cover block"
-            style="max-height: 460px;" onerror="this.closest('#modal-image-wrapper').style.display='none'" />
+            <div class="mt-5 sm:mt-6">
+              <p id="modal-desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed whitespace-pre-line"></p>
+            </div>
+          </div>
         </div>
 
-        <!-- Fallback placeholder (shown when no image) -->
-        <div id="modal-image-placeholder"
-          class="w-full rounded-2xl border border-dashed border-white/10 bg-white/3 flex flex-col items-center justify-center gap-2 text-slate-500 text-sm"
-          style="min-height: 240px; display: flex;">
-          <i data-lucide="image" class="w-8 h-8 opacity-30"></i>
-          <span class="text-xs opacity-50">Gambar detail proyek</span>
-        </div>
+        <!-- ════ RIGHT COLUMN: Project Detail Image (900x650) ════ -->
+        <div class="lg:col-span-7">
+          <div
+            class="w-full aspect-[900/650] rounded-2xl overflow-hidden border border-white/10 bg-[#151c28] relative flex items-center justify-center">
 
-        <!-- Description -->
-        <div>
-          <p id="modal-desc" class="text-sm text-slate-400 leading-relaxed"></p>
+            <!-- Active Image (Shown if valid image URL is loaded) -->
+            <img id="modal-image" src="" alt="Project Detail" class="w-full h-full object-cover block"
+              style="display: none;" />
+
+            <!-- Fallback / Upload Guide Placeholder (Shown when no image or loading fallback) -->
+            <div id="modal-image-placeholder"
+              class="w-full h-full flex flex-col items-center justify-center gap-2.5 p-6 text-center select-none bg-white/[0.02]">
+              <i data-lucide="image" class="w-12 h-12 text-slate-500/40"></i>
+              <span class="text-base sm:text-lg font-semibold text-slate-200">Project Image</span>
+              <span class="text-xs font-mono text-slate-400 bg-white/5 border border-white/10 px-3.5 py-1 rounded-full">
+                (900x650)
+              </span>
+            </div>
+
+          </div>
         </div>
 
       </div>
     </div>
+
   </div>
+</div>

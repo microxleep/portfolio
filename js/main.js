@@ -174,6 +174,22 @@ function initPortfolio() {
     });
   }
 
+  // Load custom thumbnail images if data-thumbnail attribute is present
+  portfolioItems.forEach((item) => {
+    const thumbUrl = item.getAttribute('data-thumbnail');
+    if (thumbUrl) {
+      const thumbBox = item.querySelector('.aspect-\\[3\\/2\\]');
+      if (thumbBox) {
+        const img = document.createElement('img');
+        img.src = thumbUrl;
+        img.alt = item.getAttribute('data-title') || 'Project Thumbnail';
+        img.className = 'w-full h-full object-cover absolute inset-0 z-0 transition-transform duration-500 ease-out group-hover:scale-[1.03]';
+        img.onerror = () => img.remove();
+        thumbBox.prepend(img);
+      }
+    }
+  });
+
   // Initial display setup (only 3 items shown)
   updatePortfolioDisplay();
 }
@@ -183,52 +199,42 @@ function initModal() {
   const modal = document.getElementById('project-modal');
   const closeModalBtn = document.getElementById('close-modal');
   const modalTitle = document.getElementById('modal-title');
-  const modalCategory = document.getElementById('modal-category');
   const modalYear = document.getElementById('modal-year');
   const modalClient = document.getElementById('modal-client');
-  const modalRole = document.getElementById('modal-role');
   const modalDesc = document.getElementById('modal-desc');
+  const modalImage = document.getElementById('modal-image');
+  const modalImagePlaceholder = document.getElementById('modal-image-placeholder');
   const projectCards = document.querySelectorAll('.portfolio-item');
 
   if (!modal) return;
 
   function openModal(card) {
     const title = card.getAttribute('data-title') || 'Project Title';
-    const categoryLabel = card.getAttribute('data-category-label') || 'Design';
     const year = card.getAttribute('data-year') || '2023';
     const client = card.getAttribute('data-client') || 'Client';
-    const role = card.getAttribute('data-role') || 'Graphic Designer';
     const desc = card.getAttribute('data-desc') || '';
-    const imagesString = card.getAttribute('data-images') || '';
+    const detailImage = card.getAttribute('data-detail-image') || card.getAttribute('data-images') || '';
 
     // ── Fill text fields ──
     if (modalTitle) modalTitle.textContent = title;
-    if (modalCategory) modalCategory.textContent = categoryLabel;
     if (modalYear) modalYear.textContent = year;
     if (modalClient) modalClient.textContent = client;
-    if (modalRole) modalRole.textContent = role;
     if (modalDesc) modalDesc.textContent = desc;
 
-    // ── Handle project detail image ──
-    const modalImageWrapper = document.getElementById('modal-image-wrapper');
-    const modalImage = document.getElementById('modal-image');
-    const modalImagePlaceholder = document.getElementById('modal-image-placeholder');
-    const images = imagesString ? imagesString.split(',').map(s => s.trim()).filter(Boolean) : [];
-    const firstImage = images[0] || '';
-
-    if (firstImage && modalImageWrapper && modalImage) {
-      modalImage.src = firstImage;
+    // ── Handle project detail image (900x650) ──
+    if (detailImage && modalImage) {
+      modalImage.src = detailImage;
       modalImage.alt = title;
-      modalImageWrapper.style.display = 'block';
+      modalImage.style.display = 'block';
       if (modalImagePlaceholder) modalImagePlaceholder.style.display = 'none';
 
-      // On image load error: hide wrapper, show placeholder
+      // On image load error: hide image, show placeholder
       modalImage.onerror = () => {
-        modalImageWrapper.style.display = 'none';
+        modalImage.style.display = 'none';
         if (modalImagePlaceholder) modalImagePlaceholder.style.display = 'flex';
       };
     } else {
-      if (modalImageWrapper) modalImageWrapper.style.display = 'none';
+      if (modalImage) modalImage.style.display = 'none';
       if (modalImagePlaceholder) modalImagePlaceholder.style.display = 'flex';
     }
 
@@ -248,11 +254,15 @@ function initModal() {
     }, 10);
 
     document.body.style.overflow = 'hidden';
+
+    if (window.lucide) {
+      window.lucide.createIcons();
+    }
   }
 
   function closeModal() {
     modal.classList.add('opacity-0');
-    const dialog = modal.querySelector('div');
+    const dialog = modal.querySelector('[class*="max-w-"]');
     if (dialog) {
       dialog.classList.remove('scale-100');
       dialog.classList.add('scale-95');
@@ -295,9 +305,9 @@ function initClipboard() {
       const textToCopy = btn.getAttribute('data-copy');
       if (navigator.clipboard && textToCopy) {
         navigator.clipboard.writeText(textToCopy).then(() => {
-          showToast(`Berhasil disalin: ${textToCopy}`);
+          showToast(`Copied to clipboard: ${textToCopy}`);
         }).catch(() => {
-          showToast(`Salin: ${textToCopy}`);
+          showToast(`Copy: ${textToCopy}`);
         });
       }
     });
@@ -320,7 +330,7 @@ function initContactForm() {
           <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
           <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
         </svg>
-        <span>Mengirim Pesan...</span>
+        <span>Sending Message...</span>
       `;
 
       // Simulate sending brief
@@ -328,7 +338,7 @@ function initContactForm() {
         submitBtn.disabled = false;
         submitBtn.innerHTML = originalHtml;
         contactForm.reset();
-        showToast('Terima kasih! Pesan Anda telah terkirim kepada Muhammad Ridha Irsyad.');
+        showToast('Thank you! Your message has been sent to Muhammad Ridha Irsyad.');
         if (window.lucide) window.lucide.createIcons();
       }, 1200);
     });

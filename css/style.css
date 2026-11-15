@@ -36,6 +36,7 @@
 .custom-scrollbar::-webkit-scrollbar {
   width: 5px;
 }
+
 .custom-scrollbar::-webkit-scrollbar-thumb {
   background: #2dd4bf55;
   border-radius: 4px;
@@ -45,10 +46,13 @@
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
 /* Hide scrollbar for IE, Edge and Firefox */
 .no-scrollbar {
-  -ms-overflow-style: none;  /* IE and Edge */
-  scrollbar-width: none;  /* Firefox */
+  -ms-overflow-style: none;
+  /* IE and Edge */
+  scrollbar-width: none;
+  /* Firefox */
 }
 
 /* Glassmorphism Navbar (50% Transparan & Efek Blur di Belakang Navbar) */
@@ -60,8 +64,8 @@
 
 /* Active Nav Link */
 .nav-link.active {
-  color: #2dd4bf;
-  background-color: rgba(20, 184, 166, 0.1);
+  color: #5eead4;
+  background-color: #14b8a61a;
 }
 
 /* Filter Button Styling */
@@ -72,16 +76,16 @@
 }
 
 .filter-btn:hover {
-  color: #f8fafc;
-  border-color: rgba(45, 212, 191, 0.4);
+  color: #ffffff;
+  border: 0.5px solid #14b8a6;
   background-color: #151d2c;
 }
 
 .filter-btn.active {
-  background: linear-gradient(135deg, rgba(20, 184, 166, 0.2) 0%, rgba(13, 148, 136, 0.3) 100%);
+  background: #14b8a61a;
   color: #5eead4;
-  border-color: rgba(45, 212, 191, 0.6);
-  box-shadow: 0 0 15px rgba(20, 184, 166, 0.15);
+  border: 0.5px solid #14b8a6;
+  /* box-shadow: 0 0 15px #14b8a626; */
 }
 
 /* Portfolio item transitions */
@@ -102,31 +106,80 @@
   transform: scale(1);
 }
 
-/* Card hover glow effects */
-.project-trigger:hover {
-  box-shadow: 0 10px 30px -10px rgba(20, 184, 166, 0.2);
+/* Portfolio Card: Flat aesthetic without hover shadow or grid shift */
+.portfolio-card {
+  box-shadow: none !important;
+  transform: none !important;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
-/* KALFOR card — emerald glow on hover */
-.kalfor-card:hover {
-  box-shadow: 0 12px 36px -8px rgba(16, 185, 129, 0.22) !important;
-  border-color: rgba(52, 211, 153, 0.35) !important;
+.portfolio-card:hover,
+.project-trigger:hover,
+.portfolio-item:hover {
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+/* Portfolio Thumbnail Image Zoom (1.03x on hover) */
+#portfolio-grid .aspect-\[3\/2\] img,
+.portfolio-item .aspect-\[3\/2\] img {
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+#portfolio-grid .portfolio-item:hover .aspect-\[3\/2\] img,
+#portfolio-grid .portfolio-card:hover .aspect-\[3\/2\] img,
+.portfolio-item:hover .aspect-\[3\/2\] img,
+.portfolio-card:hover .aspect-\[3\/2\] img {
+  transform: scale(1.03);
 }
 
 /* Utility background classes (not in Tailwind CDN) */
-.bg-white\/3  { background-color: rgba(255,255,255,0.03); }
-.bg-white\/5  { background-color: rgba(255,255,255,0.05); }
-.bg-white\/6  { background-color: rgba(255,255,255,0.06); }
-.bg-white\/8  { background-color: rgba(255,255,255,0.08); }
-.bg-white\/15 { background-color: rgba(255,255,255,0.15); }
-.border-white\/6  { border-color: rgba(255,255,255,0.06); }
-.border-white\/8  { border-color: rgba(255,255,255,0.08); }
-.border-white\/10 { border-color: rgba(255,255,255,0.10); }
-.border-white\/15 { border-color: rgba(255,255,255,0.15); }
-.border-white\/20 { border-color: rgba(255,255,255,0.20); }
+.bg-white\/3 {
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+.bg-white\/5 {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.bg-white\/6 {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.bg-white\/8 {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.bg-white\/15 {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.border-white\/6 {
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+.border-white\/8 {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.border-white\/10 {
+  border-color: rgba(255, 255, 255, 0.10);
+}
+
+.border-white\/15 {
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.border-white\/20 {
+  border-color: rgba(255, 255, 255, 0.20);
+}
 
 /* Modal image smooth load */
-#modal-image { transition: opacity 0.3s ease; }
+#modal-image {
+  transition: opacity 0.3s ease;
+}
 
 /* ========================================================
    EXPERIENCE SECTION (TIMELINE)
@@ -138,7 +191,7 @@
   bottom: 2rem;
   width: 2px;
   transform: translateX(-50%);
-  background-color: #14b8a6;
+  background-color: #5eead4;
 }
 
 .timeline-node-l {
@@ -161,6 +214,7 @@
   .timeline-node-l {
     right: -40px;
   }
+
   .timeline-node-r {
     left: -40px;
   }
@@ -176,4 +230,3 @@ body::before {
   pointer-events: none;
   z-index: -5;
 }
-
