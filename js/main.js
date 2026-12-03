@@ -194,7 +194,60 @@ function initPortfolio() {
   updatePortfolioDisplay();
 }
 
-// ── 4. Interactive Modal Detail Preview ──
+// ── 4. Shared Modal Behavior & Interactive Modals ──
+function bindModalBehavior(modal, closeBtn) {
+  if (!modal) return null;
+
+  function open() {
+    modal.classList.remove('hidden');
+    setTimeout(() => {
+      modal.classList.remove('opacity-0');
+      const dialog = modal.querySelector('[class*="max-w-"]');
+      if (dialog) {
+        dialog.classList.remove('scale-95');
+        dialog.classList.add('scale-100');
+      }
+    }, 10);
+
+    document.body.style.overflow = 'hidden';
+
+    if (window.lucide) {
+      window.lucide.createIcons();
+    }
+  }
+
+  function close() {
+    modal.classList.add('opacity-0');
+    const dialog = modal.querySelector('[class*="max-w-"]');
+    if (dialog) {
+      dialog.classList.remove('scale-100');
+      dialog.classList.add('scale-95');
+    }
+    setTimeout(() => {
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }, 300);
+  }
+
+  if (closeBtn) {
+    closeBtn.addEventListener('click', close);
+  }
+
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) {
+      close();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+      close();
+    }
+  });
+
+  return { open, close };
+}
+
 function initModal() {
   const modal = document.getElementById('project-modal');
   const closeModalBtn = document.getElementById('close-modal');
@@ -206,7 +259,8 @@ function initModal() {
   const modalImagePlaceholder = document.getElementById('modal-image-placeholder');
   const projectCards = document.querySelectorAll('.portfolio-item');
 
-  if (!modal) return;
+  const controls = bindModalBehavior(modal, closeModalBtn);
+  if (!controls) return;
 
   function openModal(card) {
     const title = card.getAttribute('data-title') || 'Project Title';
@@ -242,35 +296,7 @@ function initModal() {
     const scrollable = modal.querySelector('.overflow-y-auto');
     if (scrollable) scrollable.scrollTop = 0;
 
-    // ── Show modal with animation ──
-    modal.classList.remove('hidden');
-    setTimeout(() => {
-      modal.classList.remove('opacity-0');
-      const dialog = modal.querySelector('[class*="max-w-"]');
-      if (dialog) {
-        dialog.classList.remove('scale-95');
-        dialog.classList.add('scale-100');
-      }
-    }, 10);
-
-    document.body.style.overflow = 'hidden';
-
-    if (window.lucide) {
-      window.lucide.createIcons();
-    }
-  }
-
-  function closeModal() {
-    modal.classList.add('opacity-0');
-    const dialog = modal.querySelector('[class*="max-w-"]');
-    if (dialog) {
-      dialog.classList.remove('scale-100');
-      dialog.classList.add('scale-95');
-    }
-    setTimeout(() => {
-      modal.classList.add('hidden');
-      document.body.style.overflow = '';
-    }, 300);
+    controls.open();
   }
 
   projectCards.forEach((card) => {
@@ -278,21 +304,23 @@ function initModal() {
       openModal(card);
     });
   });
+}
 
-  if (closeModalBtn) {
-    closeModalBtn.addEventListener('click', closeModal);
-  }
+function initResumeModal() {
+  const openBtn = document.getElementById('open-resume-modal');
+  const modal = document.getElementById('resume-modal');
+  const closeBtn = document.getElementById('close-resume-modal');
+  const pdfFrame = document.getElementById('resume-pdf-frame');
+  const pdfUrl = 'assets/CV%20Muhammad%20Ridha%20Irsyad.pdf#view=FitH';
 
-  modal.addEventListener('click', (e) => {
-    if (e.target === modal) {
-      closeModal();
+  const controls = bindModalBehavior(modal, closeBtn);
+  if (!openBtn || !controls) return;
+
+  openBtn.addEventListener('click', () => {
+    if (pdfFrame && !pdfFrame.getAttribute('src')) {
+      pdfFrame.setAttribute('src', pdfUrl);
     }
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
-      closeModal();
-    }
+    controls.open();
   });
 }
 
@@ -362,6 +390,7 @@ async function initApp() {
   initMobileMenu();
   initPortfolio();
   initModal();
+  initResumeModal();
   initClipboard();
   initContactForm();
 
