@@ -1,0 +1,135 @@
+<!-- ========================================================
+     PROJECT DETAIL MODAL (POPUP QUICK VIEW)
+     ======================================================== -->
+<div id="project-modal"
+  class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 sm:p-6 lg:p-8 bg-black/80 backdrop-blur-md transition-opacity duration-300 opacity-0"
+  role="dialog" aria-modal="true" aria-labelledby="modal-title">
+
+  <!-- Modal Dialog -->
+  <div
+    class="relative bg-[#0d121d] border border-[#1f2a3d] w-full max-w-5xl rounded-3xl overflow-hidden transform scale-95 transition-transform duration-300 flex flex-col"
+    style="max-height: 90vh;">
+
+    <!-- ════ TOP BAR: Pill badges + Close button ════ -->
+    <div class="px-6 sm:px-8 pt-6 shrink-0">
+      <div class="flex items-center justify-between pb-5 border-b border-white/10">
+        <!-- Left: Client pill + Year pill -->
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <span id="modal-client"
+            class="text-[11px] px-2.5 py-0.5 rounded-md bg-dark-surface border border-dark-border text-slate-300">
+            Client Name
+          </span>
+          <span id="modal-year"
+            class="text-[11px] px-2.5 py-0.5 rounded-md bg-dark-surface border border-dark-border text-slate-300">
+            2022
+          </span>
+        </div>
+
+        <!-- Right: Close button -->
+        <button id="close-modal" aria-label="Close modal" type="button"
+          class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-slate-400 hover:text-white flex items-center justify-center transition-colors shrink-0 cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- ════ CONTENT BODY (Scrollable Area) ════ -->
+    <div class="flex-1 overflow-y-auto custom-scrollbar p-6 sm:p-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+
+        <!-- ════ LEFT COLUMN: Project Name & Detailed Description ════ -->
+        <div class="lg:col-span-5 flex flex-col justify-between">
+          <div>
+            <h3 id="modal-title" class="text-2xl sm:text-3xl font-display font-bold text-white leading-tight">
+              Project Name
+            </h3>
+
+            <div class="mt-5 sm:mt-6">
+              <p id="modal-desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed whitespace-pre-line"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ════ RIGHT COLUMN: Project Detail Image (900x650) ════ -->
+        <div class="lg:col-span-7">
+          <div
+            class="w-full aspect-[900/650] rounded-2xl overflow-hidden border border-white/10 bg-[#151c28] relative flex items-center justify-center">
+
+            <!-- Active Image (Shown if valid image URL is loaded) -->
+            <img id="modal-image" src="" alt="Project Detail" class="w-full h-full object-cover block"
+              style="display: none;" />
+
+            <!-- Fallback / Upload Guide Placeholder (Shown when no image or loading fallback) -->
+            <div id="modal-image-placeholder"
+              class="w-full h-full flex flex-col items-center justify-center gap-2.5 p-6 text-center select-none bg-white/[0.02]">
+              <i data-lucide="image" class="w-12 h-12 text-slate-500/40"></i>
+              <span class="text-base sm:text-lg font-semibold text-slate-200">Project Image</span>
+              <span class="text-xs font-mono text-slate-400 bg-white/5 border border-white/10 px-3.5 py-1 rounded-full">
+                (900x650)
+              </span>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ========================================================
+     RESUME / CV PDF MODAL
+     ======================================================== -->
+<div id="resume-modal"
+  class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 sm:p-6 lg:p-8 bg-black/80 backdrop-blur-md transition-opacity duration-300 opacity-0"
+  role="dialog" aria-modal="true" aria-labelledby="resume-modal-title">
+
+  <!-- Modal Dialog -->
+  <div
+    class="relative bg-[#0d121d] border border-[#1f2a3d] w-full max-w-5xl rounded-3xl overflow-hidden transform scale-95 transition-transform duration-300 flex flex-col"
+    style="height: 90vh; max-height: 90vh;">
+
+    <!-- ════ TOP BAR: Title + Actions + Close button ════ -->
+    <div class="px-6 sm:px-8 pt-5 shrink-0">
+      <div class="flex items-center justify-between gap-4 pb-4 border-b border-white/10">
+        <!-- Left: Title & Badge -->
+        <div class="flex items-center gap-3 min-w-0">
+          <span
+            class="text-[11px] px-2.5 py-0.5 rounded-md bg-brand-500/10 border border-brand-500/20 text-brand-300 font-medium shrink-0">
+            PDF
+          </span>
+          <h3 id="resume-modal-title" class="text-base sm:text-lg font-display font-semibold text-white truncate">
+            Resume - Muhammad Ridha Irsyad
+          </h3>
+        </div>
+
+        <!-- Right: Open in new tab, Download & Close -->
+        <div class="flex items-center gap-2 shrink-0">
+          <a href="assets/CV%20Muhammad%20Ridha%20Irsyad.pdf" target="_blank" rel="noopener noreferrer"
+            class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-xs font-medium text-white flex items-center gap-1.5 transition-colors">
+            <i data-lucide="external-link" class="w-3.5 h-3.5 text-brand-300"></i>
+            <span class="hidden sm:inline">Open Tab</span>
+          </a>
+          <a href="assets/CV%20Muhammad%20Ridha%20Irsyad.pdf" download="CV Muhammad Ridha Irsyad.pdf"
+            class="px-3 py-1.5 rounded-lg bg-brand-500/10 hover:bg-brand-500/20 border border-brand-500/20 text-xs font-medium text-brand-300 flex items-center gap-1.5 transition-colors">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">Download</span>
+          </a>
+          <button id="close-resume-modal" aria-label="Close resume modal" type="button"
+            class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-slate-400 hover:text-white flex items-center justify-center transition-colors shrink-0 cursor-pointer">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════ PDF VIEWER BODY ════ -->
+    <div class="flex-1 min-h-0 p-4 sm:p-6">
+      <div class="w-full h-full rounded-2xl overflow-hidden border border-white/10 bg-[#151c28]">
+        <iframe id="resume-pdf-frame" title="CV Muhammad Ridha Irsyad" class="w-full h-full border-0"></iframe>
+      </div>
+    </div>
+
+  </div>
+</div>

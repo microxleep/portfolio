@@ -1,0 +1,232 @@
+/* ========================================================
+   MUHAMMAD RIDHA IRSYAD — PORTFOLIO CUSTOM STYLES
+   ======================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap');
+
+:root {
+  --brand-primary: #14b8a6;
+  --brand-secondary: #0d9488;
+  --dark-bg: #080b11;
+  --dark-card: #0f141f;
+  --dark-border: #1f2a3d;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080b11;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 9999px;
+  border: 2px solid #080b11;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #0d9488;
+}
+
+/* Custom scrollbar inside modal */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #2dd4bf55;
+  border-radius: 4px;
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  /* IE and Edge */
+  scrollbar-width: none;
+  /* Firefox */
+}
+
+/* Glassmorphism Navbar (50% Transparan & Efek Blur di Belakang Navbar) */
+#navbar {
+  background-color: rgba(8, 11, 17, 0.5) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+}
+
+/* Active Nav Link */
+.nav-link.active {
+  color: #5eead4;
+  background-color: #14b8a61a;
+}
+
+/* Filter Button Styling */
+.filter-btn {
+  background-color: #0f141f;
+  color: #94a3b8;
+  border: 1px solid #1f2a3d;
+}
+
+.filter-btn:hover {
+  color: #ffffff;
+  border: 0.5px solid #14b8a6;
+  background-color: #151d2c;
+}
+
+.filter-btn.active {
+  background: #14b8a61a;
+  color: #5eead4;
+  border: 0.5px solid #14b8a6;
+  /* box-shadow: 0 0 15px #14b8a626; */
+}
+
+/* Portfolio item transitions */
+.portfolio-item {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.portfolio-item.hidden-item {
+  display: none !important;
+  opacity: 0;
+  transform: scale(0.95);
+}
+
+.portfolio-item.show-item {
+  display: flex !important;
+  flex-direction: column;
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Portfolio Card: Flat aesthetic without hover shadow or grid shift */
+.portfolio-card {
+  box-shadow: none !important;
+  transform: none !important;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.portfolio-card:hover,
+.project-trigger:hover,
+.portfolio-item:hover {
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+/* Portfolio Thumbnail Image Zoom (1.03x on hover) */
+#portfolio-grid .aspect-\[3\/2\] img,
+.portfolio-item .aspect-\[3\/2\] img {
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+#portfolio-grid .portfolio-item:hover .aspect-\[3\/2\] img,
+#portfolio-grid .portfolio-card:hover .aspect-\[3\/2\] img,
+.portfolio-item:hover .aspect-\[3\/2\] img,
+.portfolio-card:hover .aspect-\[3\/2\] img {
+  transform: scale(1.1);
+}
+
+/* Utility background classes (not in Tailwind CDN) */
+.bg-white\/3 {
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+.bg-white\/5 {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.bg-white\/6 {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.bg-white\/8 {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.bg-white\/15 {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.border-white\/6 {
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+.border-white\/8 {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.border-white\/10 {
+  border-color: rgba(255, 255, 255, 0.10);
+}
+
+.border-white\/15 {
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.border-white\/20 {
+  border-color: rgba(255, 255, 255, 0.20);
+}
+
+/* Modal image smooth load */
+#modal-image {
+  transition: opacity 0.3s ease;
+}
+
+/* ========================================================
+   EXPERIENCE SECTION (TIMELINE)
+   ======================================================== */
+.timeline-track {
+  position: absolute;
+  left: 50%;
+  top: 1rem;
+  bottom: 2rem;
+  width: 2px;
+  transform: translateX(-50%);
+  background-color: #5eead4;
+}
+
+.timeline-node-l {
+  position: absolute;
+  right: -36px;
+  top: 50%;
+  transform: translate(50%, -50%);
+  z-index: 10;
+}
+
+.timeline-node-r {
+  position: absolute;
+  left: -36px;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+}
+
+@media (min-width: 1024px) {
+  .timeline-node-l {
+    right: -40px;
+  }
+
+  .timeline-node-r {
+    left: -40px;
+  }
+}
+
+/* Subtle background grid pattern */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+  pointer-events: none;
+  z-index: -5;
+}
