@@ -6,6 +6,10 @@
 
 :root {
   color-scheme: dark;
+  --brand-300: 94 234 212;
+  --brand-400: 45 212 191;
+  --brand-500: 20 184 166;
+  --brand-600: 13 148 136;
   --theme-background: 8 11 17;
   --theme-card: 15 20 31;
   --theme-surface: 21 29 44;
@@ -16,6 +20,7 @@
   --texture-highlight: rgb(58 87 105 / 16%);
   --texture-highlight-soft: rgb(58 87 105 / 12%);
   --brand-primary: #14b8a6;
+  --brand-tint: #082327;
   --brand-secondary: #0d9488;
   --dark-bg: #080b11;
   --dark-card: #0f141f;
@@ -24,15 +29,20 @@
 
 :root[data-theme="light"] {
   color-scheme: light;
-  --theme-background: 244 249 248;
+  --brand-300: 9 86 79; /* #09564F */
+  --brand-400: 8 119 104; /* #087768 */
+  --brand-500: 10 142 135; /* #0A8E87 */
+  --brand-600: var(--brand-300);
+  --theme-background: 243 249 249;
   --theme-card: 255 255 255;
-  --theme-surface: 235 245 242;
-  --theme-border: 194 215 212;
+  --theme-surface: 233 245 244;
+  --theme-border: 192 222 220;
   --theme-muted: 66 88 91;
   --theme-ink: #122b2e;
-  --theme-accent: #0b625a;
-  --texture-thread: rgb(29 91 81 / 10%);
-  --texture-thread-soft: rgb(29 91 81 / 6%);
+  --theme-accent: rgb(var(--brand-300));
+  --brand-tint: #def0ef;
+  --texture-thread: rgb(var(--brand-300) / 10%);
+  --texture-thread-soft: rgb(var(--brand-300) / 6%);
   --texture-highlight: rgb(255 255 255 / 65%);
   --texture-highlight-soft: rgb(255 255 255 / 40%);
 }
@@ -40,6 +50,10 @@
 [data-theme="dark"] .theme-moon,
 [data-theme="light"] .theme-sun {
   display: none;
+}
+
+.bg-brand-tint {
+  background-color: var(--brand-tint);
 }
 
 ::view-transition-old(root),
@@ -118,7 +132,7 @@
 }
 
 .filter-btn.active {
-  background: #14b8a61a;
+  background-color: var(--brand-tint);
   color: #5eead4;
   border: 0.5px solid #14b8a6;
   /* box-shadow: 0 0 15px #14b8a626; */
@@ -268,7 +282,7 @@
   width: 2px;
   height: var(--timeline-length, 0px);
   transform: translateX(-50%);
-  background-color: #5eead4;
+  background-color: rgb(var(--brand-300));
 }
 
 .timeline-node-l {
@@ -320,6 +334,10 @@ body::before {
   background-color: rgb(var(--theme-background) / 90%) !important;
 }
 
+[data-theme="light"] .site-brand-logo {
+  content: url('../assets/mri logo-light.svg');
+}
+
 [data-theme="light"] #mobile-menu {
   background-color: rgb(var(--theme-background) / 98%);
 }
@@ -331,6 +349,10 @@ body::before {
 [data-theme="light"] :is(.bg-\[\#131926\], .bg-\[\#151c28\], .bg-slate-800, .bg-slate-800\/80),
 [data-theme="light"] .hover\:bg-slate-800\/40:hover {
   background-color: rgb(var(--theme-surface));
+}
+
+[data-theme="light"] #skills .group\/tool .bg-slate-800\/80 {
+  background-color: #bdd4d1;
 }
 
 [data-theme="light"] :is(.bg-white\/5, .bg-white\/\[0\.02\]) {
@@ -356,7 +378,7 @@ body::before {
   color: rgb(var(--theme-muted));
 }
 
-[data-theme="light"] :is(.text-brand-300, .text-brand-400, .text-brand-500, .text-teal-400),
+[data-theme="light"] .text-teal-400,
 [data-theme="light"] :is(.hover\:text-brand-300, .hover\:text-brand-400):hover,
 [data-theme="light"] .group:hover .group-hover\:text-brand-300,
 [data-theme="light"] .group\/tool:hover .group-hover\/tool\:text-brand-300,
@@ -365,11 +387,52 @@ body::before {
 }
 
 [data-theme="light"] .text-cyan-400 {
-  color: #0e6981;
+  color: rgb(var(--brand-400));
 }
 
-[data-theme="light"] .bg-clip-text {
-  background-image: linear-gradient(90deg, #09564f, #087768);
+[data-theme="light"] #home h1 .bg-clip-text {
+  background-image: linear-gradient(90deg,
+    rgb(var(--brand-300)), rgb(var(--brand-400)) 50%, rgb(var(--brand-500)));
+}
+
+[data-theme="light"] .hero-palette > :nth-child(1) {
+  background-color: rgb(var(--brand-300));
+}
+
+[data-theme="light"] .hero-palette > :nth-child(2) {
+  background-color: rgb(var(--brand-400));
+}
+
+[data-theme="light"] .hero-palette > :nth-child(3) {
+  background-color: rgb(var(--brand-500));
+}
+
+[data-theme="light"] :is(.bg-brand-500.text-slate-950, #contact button[type="submit"]) {
+  background-color: rgb(var(--brand-400));
+  color: #fff;
+}
+
+[data-theme="light"] #contact button[type="submit"] {
+  background-color: rgb(var(--brand-500));
+}
+
+[data-theme="light"] :is(.bg-brand-500.text-slate-950, #contact button[type="submit"]):hover {
+  background-color: var(--theme-accent);
+}
+
+[data-theme="light"] #contact button[type="submit"] .text-slate-950,
+[data-theme="light"] #experience .group:hover :is(.timeline-node-l, .timeline-node-r),
+[data-theme="light"] #portfolio .group:hover .group-hover\:bg-brand-500 {
+  color: #fff;
+}
+
+[data-theme="light"] #contact :is(input, textarea) {
+  -webkit-text-fill-color: var(--theme-ink);
+  caret-color: var(--theme-accent);
+}
+
+[data-theme="light"] #contact :is(input, textarea)::placeholder {
+  -webkit-text-fill-color: rgb(var(--theme-muted));
 }
 
 [data-theme="light"] .filter-btn {
@@ -379,14 +442,14 @@ body::before {
 }
 
 [data-theme="light"] .filter-btn:hover,
-[data-theme="light"] .filter-btn.active,
-[data-theme="light"] .nav-link.active {
+[data-theme="light"] .filter-btn.active {
   color: var(--theme-accent);
-  background-color: #dcefe9;
+  background-color: var(--brand-tint);
 }
 
-[data-theme="light"] .timeline-track {
-  background-color: #82c5b9;
+[data-theme="light"] .nav-link.active {
+  color: var(--theme-accent);
+  background-color: var(--brand-tint);
 }
 
 [data-theme="light"]::-webkit-scrollbar-track {
@@ -394,6 +457,6 @@ body::before {
 }
 
 [data-theme="light"]::-webkit-scrollbar-thumb {
-  background-color: #82aaa5;
+  background-color: rgb(var(--brand-400) / 48%);
   border-color: rgb(var(--theme-background));
 }
