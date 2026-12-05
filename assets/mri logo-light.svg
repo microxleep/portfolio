@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1250 1250">
   <defs>
     <filter id="teal" color-interpolation-filters="sRGB">
-      <feFlood flood-color="#087768" result="color"/>
+      <feFlood flood-color="#09564F" result="color"/>
       <feComposite in="color" in2="SourceAlpha" operator="in"/>
     </filter>
   </defs>
