@@ -220,13 +220,15 @@
   }
 }
 
-/* Subtle background grid pattern */
+/* Subtle woven texture behind the page sections */
 body::before {
   content: '';
   position: fixed;
   inset: 0;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-  background-size: 32px 32px;
+  background-image:
+    repeating-linear-gradient(45deg, transparent 0 1.3px, rgb(0 0 0 / 24%) 2px, transparent 3.5px),
+    repeating-linear-gradient(135deg, transparent 0, rgb(7 18 25 / 0%) 0.45px, rgb(58 87 105 / 16%) 1.2px,
+      rgb(58 87 105 / 12%) 1.8px, transparent 2.7px, rgb(0 0 0 / 14%) 3.3px, transparent 4px);
   pointer-events: none;
   z-index: -5;
 }
