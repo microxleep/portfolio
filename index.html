@@ -1,9 +1,18 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth" data-theme="dark">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+    try {
+      if (localStorage.getItem('portfolio-theme') === 'light') {
+        document.documentElement.dataset.theme = 'light';
+      }
+    } catch {
+      // Keep the default theme when storage is unavailable.
+    }
+  </script>
   <title>MRI - Senior Graphic Designer</title>
   <meta name="description"
     content="Official portfolio of Muhammad Ridha Irsyad (IRSYAD) - Graphic Designer with 5+ years of experience in Logo Design, Brand Identity, Social Media Management, UI Design, and Visual Communication.">
@@ -46,11 +55,11 @@
               950: '#042f2e',
             },
             dark: {
-              bg: '#080b11',
-              card: '#0f141f',
-              surface: '#151d2c',
-              border: '#1f2a3d',
-              muted: '#94a3b8'
+              bg: 'rgb(var(--theme-background) / <alpha-value>)',
+              card: 'rgb(var(--theme-card) / <alpha-value>)',
+              surface: 'rgb(var(--theme-surface) / <alpha-value>)',
+              border: 'rgb(var(--theme-border) / <alpha-value>)',
+              muted: 'rgb(var(--theme-muted) / <alpha-value>)'
             }
           },
           fontFamily: {

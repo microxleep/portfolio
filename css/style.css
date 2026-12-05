@@ -5,11 +5,47 @@
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap');
 
 :root {
+  color-scheme: dark;
+  --theme-background: 8 11 17;
+  --theme-card: 15 20 31;
+  --theme-surface: 21 29 44;
+  --theme-border: 31 42 61;
+  --theme-muted: 148 163 184;
+  --texture-thread: rgb(0 0 0 / 24%);
+  --texture-thread-soft: rgb(0 0 0 / 14%);
+  --texture-highlight: rgb(58 87 105 / 16%);
+  --texture-highlight-soft: rgb(58 87 105 / 12%);
   --brand-primary: #14b8a6;
   --brand-secondary: #0d9488;
   --dark-bg: #080b11;
   --dark-card: #0f141f;
   --dark-border: #1f2a3d;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --theme-background: 244 249 248;
+  --theme-card: 255 255 255;
+  --theme-surface: 235 245 242;
+  --theme-border: 194 215 212;
+  --theme-muted: 66 88 91;
+  --theme-ink: #122b2e;
+  --theme-accent: #0b625a;
+  --texture-thread: rgb(29 91 81 / 10%);
+  --texture-thread-soft: rgb(29 91 81 / 6%);
+  --texture-highlight: rgb(255 255 255 / 65%);
+  --texture-highlight-soft: rgb(255 255 255 / 40%);
+}
+
+[data-theme="dark"] .theme-moon,
+[data-theme="light"] .theme-sun {
+  display: none;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 /* Custom Scrollbar */
@@ -106,6 +142,47 @@
   transform: scale(1);
 }
 
+.skill-tool-logo {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: none;
+  border: 1px solid rgb(var(--theme-border));
+  border-radius: 0.5rem;
+  background: rgb(var(--theme-card));
+  color: #f1f5f9;
+}
+
+[data-theme="light"] .skill-tool-logo {
+  color: var(--theme-ink);
+}
+
+.skill-tool-logo-tile {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 5px;
+  background-color: #242b39;
+}
+
+[data-theme="light"] .skill-tool-logo-capcut {
+  background-color: #e0e9e8;
+}
+
+.skill-tool-logo-figma {
+  background-color: #171717;
+}
+
+.skill-tool-logo-capcut::before {
+  content: '';
+  width: 1.25rem;
+  height: 1.25rem;
+  background-color: currentColor;
+  mask: url('../assets/tool-logos/capcut.svg') center / contain no-repeat;
+}
+
 /* Portfolio Card: Flat aesthetic without hover shadow or grid shift */
 .portfolio-card {
   box-shadow: none !important;
@@ -187,9 +264,9 @@
 .timeline-track {
   position: absolute;
   left: 50%;
-  top: 1rem;
-  bottom: 2rem;
+  top: var(--timeline-start, 0px);
   width: 2px;
+  height: var(--timeline-length, 0px);
   transform: translateX(-50%);
   background-color: #5eead4;
 }
@@ -226,9 +303,97 @@ body::before {
   position: fixed;
   inset: 0;
   background-image:
-    repeating-linear-gradient(45deg, transparent 0 1.3px, rgb(0 0 0 / 24%) 2px, transparent 3.5px),
-    repeating-linear-gradient(135deg, transparent 0, rgb(7 18 25 / 0%) 0.45px, rgb(58 87 105 / 16%) 1.2px,
-      rgb(58 87 105 / 12%) 1.8px, transparent 2.7px, rgb(0 0 0 / 14%) 3.3px, transparent 4px);
+    repeating-linear-gradient(45deg, transparent 0 1.3px, var(--texture-thread) 2px, transparent 3.5px),
+    repeating-linear-gradient(135deg, transparent 0 0.45px, var(--texture-highlight) 1.2px,
+      var(--texture-highlight-soft) 1.8px, transparent 2.7px, var(--texture-thread-soft) 3.3px, transparent 4px);
   pointer-events: none;
   z-index: -5;
+}
+
+/* Light counterparts for existing Tailwind utilities and custom surfaces. */
+[data-theme="light"] body {
+  background-color: rgb(var(--theme-background));
+  color: var(--theme-ink);
+}
+
+[data-theme="light"] #navbar {
+  background-color: rgb(var(--theme-background) / 90%) !important;
+}
+
+[data-theme="light"] #mobile-menu {
+  background-color: rgb(var(--theme-background) / 98%);
+}
+
+[data-theme="light"] :is(.bg-\[\#080b11\], .bg-\[\#0f141f\], .bg-\[\#0d121d\]) {
+  background-color: rgb(var(--theme-card));
+}
+
+[data-theme="light"] :is(.bg-\[\#131926\], .bg-\[\#151c28\], .bg-slate-800, .bg-slate-800\/80),
+[data-theme="light"] .hover\:bg-slate-800\/40:hover {
+  background-color: rgb(var(--theme-surface));
+}
+
+[data-theme="light"] :is(.bg-white\/5, .bg-white\/\[0\.02\]) {
+  background-color: rgb(var(--theme-border) / 24%);
+}
+
+[data-theme="light"] .hover\:bg-white\/15:hover {
+  background-color: rgb(var(--theme-border) / 55%);
+}
+
+[data-theme="light"] :is(.border-\[\#1f2a3d\], .border-white\/5, .border-white\/10, .border-slate-700) {
+  border-color: rgb(var(--theme-border));
+}
+
+/* Portfolio preview controls sit on a dark image overlay in both themes. */
+[data-theme="light"] :is(.text-white:not(.border-white), .text-slate-100, .text-slate-200),
+[data-theme="light"] .hover\:text-white:hover {
+  color: var(--theme-ink);
+}
+
+[data-theme="light"] :is(.text-slate-300, .text-slate-400, .text-slate-500, .text-slate-500\/40, .text-slate-500\/50, .text-slate-600),
+[data-theme="light"] .placeholder-slate-500::placeholder {
+  color: rgb(var(--theme-muted));
+}
+
+[data-theme="light"] :is(.text-brand-300, .text-brand-400, .text-brand-500, .text-teal-400),
+[data-theme="light"] :is(.hover\:text-brand-300, .hover\:text-brand-400):hover,
+[data-theme="light"] .group:hover .group-hover\:text-brand-300,
+[data-theme="light"] .group\/tool:hover .group-hover\/tool\:text-brand-300,
+[data-theme="light"] ::selection {
+  color: var(--theme-accent);
+}
+
+[data-theme="light"] .text-cyan-400 {
+  color: #0e6981;
+}
+
+[data-theme="light"] .bg-clip-text {
+  background-image: linear-gradient(90deg, #09564f, #087768);
+}
+
+[data-theme="light"] .filter-btn {
+  background-color: rgb(var(--theme-card));
+  color: rgb(var(--theme-muted));
+  border-color: rgb(var(--theme-border));
+}
+
+[data-theme="light"] .filter-btn:hover,
+[data-theme="light"] .filter-btn.active,
+[data-theme="light"] .nav-link.active {
+  color: var(--theme-accent);
+  background-color: #dcefe9;
+}
+
+[data-theme="light"] .timeline-track {
+  background-color: #82c5b9;
+}
+
+[data-theme="light"]::-webkit-scrollbar-track {
+  background-color: rgb(var(--theme-background));
+}
+
+[data-theme="light"]::-webkit-scrollbar-thumb {
+  background-color: #82aaa5;
+  border-color: rgb(var(--theme-background));
 }

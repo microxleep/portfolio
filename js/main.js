@@ -63,6 +63,90 @@ function initNavbarAndScrollSpy() {
   handleScroll(); // Initial check on load
 }
 
+function initThemeToggle() {
+  const toggle = document.getElementById('theme-toggle');
+  if (!toggle) return;
+
+  const root = document.documentElement;
+  toggle.setAttribute('aria-pressed', String(root.dataset.theme === 'light'));
+  let activeTransition;
+
+  toggle.addEventListener('click', () => {
+    function changeTheme() {
+      const lightMode = root.dataset.theme === 'dark';
+      root.dataset.theme = lightMode ? 'light' : 'dark';
+      toggle.setAttribute('aria-pressed', String(lightMode));
+
+      try {
+        localStorage.setItem('portfolio-theme', root.dataset.theme);
+      } catch {
+        // The toggle still works for the current visit.
+      }
+    }
+
+    if (!document.startViewTransition ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      changeTheme();
+      return;
+    }
+    if (activeTransition) {
+      activeTransition.skipTransition();
+      activeTransition.updateCallbackDone.then(changeTheme);
+      return;
+    }
+
+    const bounds = toggle.getBoundingClientRect();
+    const x = bounds.left + bounds.width / 2;
+    const y = bounds.top + bounds.height / 2;
+    const radius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    );
+
+    const transition = document.startViewTransition(changeTheme);
+    activeTransition = transition;
+    transition.ready.then(() => {
+      root.animate(
+        {
+          clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`]
+        },
+        { duration: 500, easing: 'ease-in-out', pseudoElement: '::view-transition-new(root)' }
+      );
+    }).catch(() => {
+      // A skipped transition still applies the theme change.
+    });
+    transition.finished.finally(() => {
+      activeTransition = undefined;
+    });
+  });
+}
+
+function initExperienceTimeline() {
+  const track = document.querySelector('#experience .timeline-track');
+  if (!track) return;
+
+  const timeline = track.parentElement;
+  const nodes = Array.from(timeline.querySelectorAll('.timeline-node-l, .timeline-node-r'));
+  if (nodes.length < 2) return;
+
+  function updateTrack() {
+    const timelineTop = timeline.getBoundingClientRect().top;
+    const centers = nodes.map(node => {
+      const bounds = node.getBoundingClientRect();
+      return bounds.top + bounds.height / 2;
+    });
+    const first = Math.min(...centers);
+    const last = Math.max(...centers);
+    track.style.setProperty('--timeline-start', `${first - timelineTop}px`);
+    track.style.setProperty('--timeline-length', `${last - first}px`);
+  }
+
+  const observer = new ResizeObserver(updateTrack);
+  observer.observe(timeline);
+  nodes.forEach(node => observer.observe(node.parentElement));
+  updateTrack();
+}
+
 // ── 2. Mobile Menu Toggle ──
 function initMobileMenu() {
   const mobileToggle = document.getElementById('mobile-toggle');
@@ -387,6 +471,8 @@ async function initApp() {
 
   // 3. Initialize all interactions after DOM is fully populated
   initNavbarAndScrollSpy();
+  initThemeToggle();
+  initExperienceTimeline();
   initMobileMenu();
   initPortfolio();
   initModal();
