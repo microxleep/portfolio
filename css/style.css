@@ -313,6 +313,35 @@ body::before {
   background-color: rgb(var(--theme-background) / 98%);
 }
 
+@media (max-width: 767px) {
+  #mobile-menu {
+    max-height: calc(100vh - 4rem);
+    max-height: calc(100dvh - 4rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  #mobile-menu .mobile-nav-link {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+
+  main section[id] {
+    scroll-margin-top: 4rem;
+  }
+
+  #contact-form :is(input[type="text"], input[type="email"], textarea) {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 639px) {
+  .filter-btn {
+    min-height: 44px;
+  }
+}
+
 [data-theme="light"] :is(.bg-\[\#080b11\], .bg-\[\#0f141f\], .bg-\[\#0d121d\]) {
   background-color: rgb(var(--theme-card));
 }

@@ -149,14 +149,27 @@ function initMobileMenu() {
   const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
 
   if (mobileToggle && mobileMenu) {
+    function setMenuOpen(open) {
+      mobileMenu.classList.toggle('hidden', !open);
+      mobileToggle.setAttribute('aria-expanded', String(open));
+      mobileToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    }
+
     mobileToggle.addEventListener('click', () => {
-      mobileMenu.classList.toggle('hidden');
+      setMenuOpen(mobileMenu.classList.contains('hidden'));
     });
 
     mobileNavLinks.forEach((link) => {
       link.addEventListener('click', () => {
-        mobileMenu.classList.add('hidden');
+        setMenuOpen(false);
       });
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && mobileToggle.getAttribute('aria-expanded') === 'true') {
+        setMenuOpen(false);
+        mobileToggle.focus();
+      }
     });
   }
 }
@@ -386,6 +399,7 @@ function initContactForm() {
   const contactForm = document.getElementById('contact-form');
   const submitBtn = document.getElementById('submit-btn');
   const status = document.getElementById('contact-form-status');
+  let audioContext;
 
   if (contactForm && submitBtn && status) {
     contactForm.addEventListener('submit', async (e) => {
@@ -402,6 +416,18 @@ function initContactForm() {
         return;
       }
       formData.set('access_key', accessKey);
+
+      // Unlock audio during the submit gesture, before waiting for the network.
+      let audioReady;
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) {
+          audioContext ??= new AudioContext();
+          audioReady = audioContext.resume().catch(() => {});
+        }
+      } catch {
+        // The form can still submit when audio is unavailable.
+      }
 
       const originalHtml = submitBtn.innerHTML;
       submitBtn.disabled = true;
@@ -426,6 +452,22 @@ function initContactForm() {
 
         contactForm.reset();
         showToast('Thank you! Your message has been sent to Muhammad Ridha Irsyad.');
+        audioReady?.then(() => {
+          if (audioContext.state !== 'running') return;
+
+          const start = audioContext.currentTime;
+          const tone = audioContext.createOscillator();
+          const volume = audioContext.createGain();
+          tone.frequency.setValueAtTime(660, start);
+          tone.frequency.setValueAtTime(880, start + 0.11);
+          volume.gain.setValueAtTime(0, start);
+          volume.gain.linearRampToValueAtTime(0.1, start + 0.02);
+          volume.gain.linearRampToValueAtTime(0, start + 0.28);
+          tone.connect(volume);
+          volume.connect(audioContext.destination);
+          tone.start(start);
+          tone.stop(start + 0.28);
+        }).catch(() => {});
       } catch {
         status.textContent = 'Your message could not be sent. Please try again or use the Send Email link.';
         status.hidden = false;
