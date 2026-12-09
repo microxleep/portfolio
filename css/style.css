@@ -19,12 +19,7 @@
   --texture-thread-soft: rgb(0 0 0 / 14%);
   --texture-highlight: rgb(58 87 105 / 16%);
   --texture-highlight-soft: rgb(58 87 105 / 12%);
-  --brand-primary: #14b8a6;
   --brand-tint: #082327;
-  --brand-secondary: #0d9488;
-  --dark-bg: #080b11;
-  --dark-card: #0f141f;
-  --dark-border: #1f2a3d;
 }
 
 :root[data-theme="light"] {
@@ -235,44 +230,12 @@
 }
 
 /* Utility background classes (not in Tailwind CDN) */
-.bg-white\/3 {
-  background-color: rgba(255, 255, 255, 0.03);
-}
-
 .bg-white\/5 {
   background-color: rgba(255, 255, 255, 0.05);
 }
 
-.bg-white\/6 {
-  background-color: rgba(255, 255, 255, 0.06);
-}
-
-.bg-white\/8 {
-  background-color: rgba(255, 255, 255, 0.08);
-}
-
-.bg-white\/15 {
-  background-color: rgba(255, 255, 255, 0.15);
-}
-
-.border-white\/6 {
-  border-color: rgba(255, 255, 255, 0.06);
-}
-
-.border-white\/8 {
-  border-color: rgba(255, 255, 255, 0.08);
-}
-
 .border-white\/10 {
   border-color: rgba(255, 255, 255, 0.10);
-}
-
-.border-white\/15 {
-  border-color: rgba(255, 255, 255, 0.15);
-}
-
-.border-white\/20 {
-  border-color: rgba(255, 255, 255, 0.20);
 }
 
 /* Modal image smooth load */
@@ -443,13 +406,20 @@ body::before {
   color: #fff;
 }
 
-[data-theme="light"] #contact :is(input, textarea) {
+[data-theme="light"] #contact-form :is(input[type="text"], input[type="email"], textarea) {
+  background-color: rgb(var(--theme-card));
+  color: var(--theme-ink);
   -webkit-text-fill-color: var(--theme-ink);
   caret-color: var(--theme-accent);
 }
 
-[data-theme="light"] #contact :is(input, textarea)::placeholder {
+[data-theme="light"] #contact-form :is(input[type="text"], input[type="email"], textarea)::placeholder {
+  color: rgb(var(--theme-muted));
   -webkit-text-fill-color: rgb(var(--theme-muted));
+}
+
+[data-theme="light"] #contact-form :is(input[type="text"], input[type="email"]):autofill {
+  box-shadow: inset 0 0 0 100px rgb(var(--theme-card)), var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000);
 }
 
 [data-theme="light"] .nav-link:hover {
