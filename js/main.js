@@ -75,6 +75,7 @@ function initThemeToggle() {
     function changeTheme() {
       const lightMode = root.dataset.theme === 'dark';
       root.dataset.theme = lightMode ? 'light' : 'dark';
+      document.dispatchEvent(new Event('portfolio-theme-change'));
       toggle.setAttribute('aria-pressed', String(lightMode));
 
       try {
@@ -166,97 +167,52 @@ function initMobileMenu() {
   }
 }
 
-// ── 3. Portfolio Filtering & Show More / Show Less ──
+// ── 3. Portfolio filtering and horizontal navigation ──
 function initPortfolio() {
   const filterBtns = document.querySelectorAll('.filter-btn');
   const portfolioItems = document.querySelectorAll('.portfolio-item');
-  const btnContainer = document.getElementById('portfolio-btn-container');
-  const toggleBtn = document.getElementById('toggle-portfolio-btn');
-  const toggleText = document.getElementById('toggle-portfolio-text');
+  const track = document.getElementById('portfolio-grid');
+  const previous = document.getElementById('portfolio-prev');
+  const next = document.getElementById('portfolio-next');
+  if (!track || !previous || !next) return;
 
-  let currentFilter = 'all';
-  let isExpanded = false;
+  function updateArrows() {
+    previous.disabled = track.scrollLeft <= 1;
+    next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
+  }
 
-  function updatePortfolioDisplay() {
-    const matchingItems = [];
-
-    portfolioItems.forEach((item) => {
-      const itemCategory = item.getAttribute('data-category');
-      if (currentFilter === 'all' || itemCategory === currentFilter) {
-        matchingItems.push(item);
-      } else {
-        item.classList.remove('show-item');
-        item.classList.add('hidden-item');
-      }
+  function scrollProject(direction) {
+    const card = track.querySelector('.show-item');
+    if (!card) return;
+    const step = card.offsetWidth + parseFloat(getComputedStyle(track).columnGap);
+    track.scrollBy({
+      left: direction * step,
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
     });
+  }
 
-    if (currentFilter === 'all') {
-      // "All" category: limit to 3, show toggle button
-      const limit = isExpanded ? matchingItems.length : 3;
-
-      matchingItems.forEach((item, index) => {
-        if (index < limit) {
-          item.classList.remove('hidden-item');
-          item.classList.add('show-item');
-        } else {
-          item.classList.remove('show-item');
-          item.classList.add('hidden-item');
-        }
-      });
-
-      if (btnContainer && toggleText) {
-        const toggleIcon = document.getElementById('toggle-portfolio-icon');
-        if (matchingItems.length <= 3) {
-          btnContainer.style.display = 'none';
-        } else {
-          btnContainer.style.display = 'block';
-          if (isExpanded) {
-            toggleText.textContent = 'Show Less';
-            if (toggleIcon) toggleIcon.classList.add('rotate-180');
-          } else {
-            toggleText.textContent = 'Show More';
-            if (toggleIcon) toggleIcon.classList.remove('rotate-180');
-          }
-        }
-      }
-    } else {
-      // Other categories: show all matching items, hide toggle button
-      matchingItems.forEach((item) => {
-        item.classList.remove('hidden-item');
-        item.classList.add('show-item');
-      });
-
-      if (btnContainer) {
-        btnContainer.style.display = 'none';
-      }
-    }
+  function selectCategory(filter) {
+    filterBtns.forEach((btn) => {
+      const active = btn.dataset.filter === filter;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+    portfolioItems.forEach((item) => {
+      const visible = filter === 'all' || item.dataset.category === filter;
+      item.classList.toggle('hidden-item', !visible);
+      item.classList.toggle('show-item', visible);
+    });
+    track.scrollLeft = 0;
+    updateArrows();
   }
 
   filterBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      filterBtns.forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-
-      currentFilter = btn.getAttribute('data-filter') || 'all';
-      isExpanded = false;
-      updatePortfolioDisplay();
-    });
+    btn.addEventListener('click', () => selectCategory(btn.dataset.filter));
   });
-
-  if (toggleBtn) {
-    toggleBtn.addEventListener('click', () => {
-      isExpanded = !isExpanded;
-      updatePortfolioDisplay();
-
-      // Smooth scroll back to portfolio section when collapsing
-      if (!isExpanded) {
-        const portfolioSection = document.getElementById('portfolio');
-        if (portfolioSection) {
-          portfolioSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      }
-    });
-  }
+  previous.addEventListener('click', () => scrollProject(-1));
+  next.addEventListener('click', () => scrollProject(1));
+  track.addEventListener('scroll', updateArrows, { passive: true });
+  new ResizeObserver(updateArrows).observe(track);
 
   // Load custom thumbnail images if data-thumbnail attribute is present
   portfolioItems.forEach((item) => {
@@ -265,7 +221,13 @@ function initPortfolio() {
       const thumbBox = item.querySelector('.aspect-\\[3\\/2\\]');
       if (thumbBox) {
         const img = document.createElement('img');
-        img.src = thumbUrl;
+        const updateThumbnail = () => {
+          img.src = document.documentElement.dataset.theme === 'light'
+            ? item.dataset.thumbnailLight || thumbUrl
+            : thumbUrl;
+        };
+        document.addEventListener('portfolio-theme-change', updateThumbnail);
+        updateThumbnail();
         img.alt = item.getAttribute('data-title') || 'Project Thumbnail';
         img.className = 'w-full h-full object-cover absolute inset-0 z-0 transition-transform duration-500 ease-out group-hover:scale-[1.03]';
         img.onerror = () => img.remove();
@@ -274,8 +236,7 @@ function initPortfolio() {
     }
   });
 
-  // Initial display setup (only 3 items shown)
-  updatePortfolioDisplay();
+  selectCategory('all');
 }
 
 // ── 4. Shared Modal Behavior & Interactive Modals ──

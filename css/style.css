@@ -140,6 +140,8 @@
 
 /* Portfolio item transitions */
 .portfolio-item {
+  scroll-snap-align: start;
+  min-width: 0;
   transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -335,7 +337,7 @@ body::before {
 }
 
 [data-theme="light"] .site-brand-logo {
-  content: url('../assets/mri logo-light.svg');
+  content: url('../assets/tool-logos/mri logo-light.svg');
 }
 
 [data-theme="light"] #mobile-menu {
