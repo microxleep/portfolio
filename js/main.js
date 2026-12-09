@@ -385,10 +385,23 @@ function initClipboard() {
 function initContactForm() {
   const contactForm = document.getElementById('contact-form');
   const submitBtn = document.getElementById('submit-btn');
+  const status = document.getElementById('contact-form-status');
 
-  if (contactForm && submitBtn) {
-    contactForm.addEventListener('submit', (e) => {
+  if (contactForm && submitBtn && status) {
+    contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (submitBtn.disabled) return;
+
+      const formData = new FormData(contactForm);
+      const accessKey = String(formData.get('access_key') || '').trim();
+      status.hidden = true;
+
+      if (!accessKey || accessKey === 'YOUR_WEB3FORMS_ACCESS_KEY') {
+        status.textContent = 'The contact form is not set up yet. Please use the Send Email link.';
+        status.hidden = false;
+        return;
+      }
+      formData.set('access_key', accessKey);
 
       const originalHtml = submitBtn.innerHTML;
       submitBtn.disabled = true;
@@ -400,14 +413,27 @@ function initContactForm() {
         <span>Sending Message...</span>
       `;
 
-      // Simulate sending brief
-      setTimeout(() => {
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = originalHtml;
+      try {
+        const response = await fetch(contactForm.action, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: formData,
+        });
+        const result = await response.json();
+        if (!response.ok || result.success !== true) {
+          throw new Error('Web3Forms did not accept the message.');
+        }
+
         contactForm.reset();
         showToast('Thank you! Your message has been sent to Muhammad Ridha Irsyad.');
+      } catch {
+        status.textContent = 'Your message could not be sent. Please try again or use the Send Email link.';
+        status.hidden = false;
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalHtml;
         if (window.lucide) window.lucide.createIcons();
-      }, 1200);
+      }
     });
   }
 }

@@ -107,7 +107,10 @@
           Get in Touch</h3>
         <p class="relative text-xs sm:text-sm text-slate-400 mb-6">Let's discuss your visual needs!</p>
 
-        <form id="contact-form" class="relative space-y-4">
+        <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" class="relative space-y-4">
+          <input type="hidden" name="access_key" value="06579742-3363-46c6-92dd-885ddd947326">
+          <input type="hidden" name="subject" value="New message from your portfolio">
+          <input type="checkbox" name="botcheck" hidden>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <!-- Name -->
             <div>
@@ -145,6 +148,7 @@ caret-white [&::placeholder]:[-webkit-text-fill-color:#64748b]
             <span>Send Message</span>
             <i data-lucide="send" class="w-5 h-5"></i>
           </button>
+          <p id="contact-form-status" role="status" class="text-sm text-red-500" hidden></p>
         </form>
 
       </div>
