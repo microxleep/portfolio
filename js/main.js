@@ -77,12 +77,6 @@ function initThemeToggle() {
       root.dataset.theme = lightMode ? 'light' : 'dark';
       document.dispatchEvent(new Event('portfolio-theme-change'));
       toggle.setAttribute('aria-pressed', String(lightMode));
-
-      try {
-        localStorage.setItem('portfolio-theme', root.dataset.theme);
-      } catch {
-        // The toggle still works for the current visit.
-      }
     }
 
     if (!document.startViewTransition ||

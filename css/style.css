@@ -120,22 +120,28 @@
 
 /* Filter Button Styling */
 .filter-btn {
-  background-color: #0f141f;
-  color: #94a3b8;
-  border: 1px solid #1f2a3d;
+  background-color: rgb(var(--theme-card));
+  color: rgb(var(--theme-muted));
+  border: 1px solid rgb(var(--theme-border));
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+  border-color: rgb(var(--brand-500));
 }
 
 .filter-btn:hover {
-  color: #ffffff;
-  border: 0.5px solid #14b8a6;
-  background-color: #151d2c;
+  color: var(--theme-ink, #ffffff);
+  background-color: rgb(var(--theme-surface));
+}
+
+[data-theme="light"] .filter-btn:hover:not(.active) {
+  background-color: rgb(var(--theme-card));
 }
 
 .filter-btn.active {
   background-color: var(--brand-tint);
-  color: #5eead4;
-  border: 0.5px solid #14b8a6;
-  /* box-shadow: 0 0 15px #14b8a626; */
+  color: rgb(var(--brand-300));
 }
 
 /* Portfolio item transitions */
@@ -423,8 +429,17 @@ body::before {
 }
 
 [data-theme="light"] #contact button[type="submit"] .text-slate-950,
-[data-theme="light"] #experience .group:hover :is(.timeline-node-l, .timeline-node-r),
-[data-theme="light"] #portfolio .group:hover .group-hover\:bg-brand-500 {
+[data-theme="light"] #experience .group:hover :is(.timeline-node-l, .timeline-node-r) {
+  color: #fff;
+}
+
+[data-theme="light"] #portfolio .portfolio-card .group-hover\:bg-brand-500.border-white {
+  color: #2dd4bf;
+  border-color: currentColor;
+  background-color: transparent;
+}
+
+[data-theme="light"] #portfolio .portfolio-item:hover .portfolio-card .group-hover\:bg-brand-500.border-white {
   color: #fff;
 }
 
@@ -437,21 +452,13 @@ body::before {
   -webkit-text-fill-color: rgb(var(--theme-muted));
 }
 
-[data-theme="light"] .filter-btn {
-  background-color: rgb(var(--theme-card));
-  color: rgb(var(--theme-muted));
-  border-color: rgb(var(--theme-border));
-}
-
-[data-theme="light"] .filter-btn:hover,
-[data-theme="light"] .filter-btn.active {
-  color: var(--theme-accent);
+[data-theme="light"] .nav-link:hover {
   background-color: var(--brand-tint);
 }
 
 [data-theme="light"] .nav-link.active {
   color: var(--theme-accent);
-  background-color: var(--brand-tint);
+  background-color: #c0dedc;
 }
 
 [data-theme="light"]::-webkit-scrollbar-track {
