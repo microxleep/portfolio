@@ -45,19 +45,11 @@ async function loadComponent(selector, path) {
 
 /**
  * Loads all registered components in parallel using Promise.all().
- * @param {Array<{selector: string, path: string}>} [registry] - Optional component registry list.
  * @returns {Promise<void[]>}
  */
-async function loadAllComponents(registry = componentRegistry) {
+async function loadAllComponents() {
   return Promise.all(
-    registry.map(({ selector, path }) => loadComponent(selector, path))
+    componentRegistry.map(({ selector, path }) => loadComponent(selector, path))
   );
-}
-
-// Export for module systems or global window access
-if (typeof window !== 'undefined') {
-  window.loadComponent = loadComponent;
-  window.loadAllComponents = loadAllComponents;
-  window.componentRegistry = componentRegistry;
 }
 

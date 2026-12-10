@@ -28,29 +28,20 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
-      darkMode: 'class',
       theme: {
         extend: {
           colors: {
             brand: {
-              50: '#f0fdfa',
-              100: '#ccfbf1',
               200: '#99f6e4',
               300: 'rgb(var(--brand-300) / <alpha-value>)',
               400: 'rgb(var(--brand-400) / <alpha-value>)',
               500: 'rgb(var(--brand-500) / <alpha-value>)',
               600: 'rgb(var(--brand-600) / <alpha-value>)',
-              700: '#0f766e',
-              800: '#115e59',
-              900: '#134e4a',
-              950: '#042f2e',
             },
             dark: {
-              bg: 'rgb(var(--theme-background) / <alpha-value>)',
               card: 'rgb(var(--theme-card) / <alpha-value>)',
               surface: 'rgb(var(--theme-surface) / <alpha-value>)',
-              border: 'rgb(var(--theme-border) / <alpha-value>)',
-              muted: 'rgb(var(--theme-muted) / <alpha-value>)'
+              border: 'rgb(var(--theme-border) / <alpha-value>)'
             }
           },
           fontFamily: {
@@ -58,7 +49,6 @@
             sans: ['"Plus Jakarta Sans"', 'sans-serif'],
           },
           animation: {
-            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
             'float': 'float 6s ease-in-out infinite',
           },
           keyframes: {

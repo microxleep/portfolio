@@ -297,7 +297,7 @@ function bindModalBehavior(modal, closeBtn) {
     }
   });
 
-  return { open, close };
+  return { open };
 }
 
 function initModal() {
@@ -319,7 +319,7 @@ function initModal() {
     const year = card.getAttribute('data-year') || '2023';
     const client = card.getAttribute('data-client') || 'Client';
     const desc = card.getAttribute('data-desc') || '';
-    const detailImage = card.getAttribute('data-detail-image') || card.getAttribute('data-images') || '';
+    const detailImage = card.getAttribute('data-detail-image');
 
     // ── Fill text fields ──
     if (modalTitle) modalTitle.textContent = title;
