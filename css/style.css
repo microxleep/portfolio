@@ -433,6 +433,72 @@ body::before {
   color: #fff;
 }
 
+.footer-social-link {
+  position: relative;
+}
+
+.footer-social-link::after {
+  content: attr(aria-label);
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + 0.25rem);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.25rem 0.625rem;
+  border: 1px solid rgb(var(--brand-500) / 40%);
+  border-radius: 0.5rem;
+  background: var(--brand-tint);
+  color: rgb(var(--brand-300));
+  box-shadow: 0 4px 12px rgb(0 0 0 / 20%);
+  font-size: 0.75rem;
+  white-space: nowrap;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.footer-social-link:focus-visible::after {
+  visibility: visible;
+}
+
+@media (hover: hover) {
+  .footer-social-link:hover::after {
+    visibility: visible;
+  }
+}
+
+.contact-validation:not([hidden]) {
+  --validation-border: rgb(var(--brand-500) / 35%);
+  position: absolute;
+  z-index: 10;
+  inset-block-start: calc(100% + 6px);
+  inset-inline-start: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-inline-size: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--validation-border);
+  border-radius: 0.75rem;
+  background: var(--brand-tint);
+  color: rgb(var(--brand-300));
+  font-size: 0.875rem;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 20%);
+  pointer-events: none;
+}
+
+.contact-validation::before {
+  content: "";
+  position: absolute;
+  inset-block-start: -5px;
+  inset-inline-start: 1rem;
+  width: 8px;
+  height: 8px;
+  background: inherit;
+  border-top: 1px solid var(--validation-border);
+  border-left: 1px solid var(--validation-border);
+  transform: rotate(45deg);
+}
+
 [data-theme="light"] #contact-form :is(input[type="text"], input[type="email"], textarea) {
   background-color: rgb(var(--theme-card));
   color: var(--theme-ink);

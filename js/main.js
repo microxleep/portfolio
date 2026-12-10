@@ -5,6 +5,51 @@
 
 // ── Toast Notification Utility ──
 let toastTimer;
+let notificationAudioContext;
+const notificationAudioBuffers = new Map();
+
+function prepareNotificationSound() {
+  try {
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContext) return;
+
+    const context = notificationAudioContext ??= new AudioContext();
+    const ready = context.resume().catch(() => {});
+    return async (outcome) => {
+      try {
+        await ready;
+        if (context.state !== 'running') return;
+
+        if (!notificationAudioBuffers.has(outcome)) {
+          const buffer = fetch(`assets/notification-${outcome}.wav`)
+            .then(response => {
+              if (!response.ok) throw new Error('Notification sound could not be loaded.');
+              return response.arrayBuffer();
+            })
+            .then(data => context.decodeAudioData(data))
+            .catch(() => {
+              notificationAudioBuffers.delete(outcome);
+            });
+          notificationAudioBuffers.set(outcome, buffer);
+        }
+
+        const buffer = await notificationAudioBuffers.get(outcome);
+        if (!buffer) return;
+        const source = context.createBufferSource();
+        const volume = context.createGain();
+        volume.gain.value = 1.25;
+        source.buffer = buffer;
+        source.connect(volume);
+        volume.connect(context.destination);
+        source.start();
+      } catch {
+        // Notifications still work when audio is unavailable.
+      }
+    };
+  } catch {
+    // Notifications still work when audio is unavailable.
+  }
+}
 
 function showToast(message) {
   const toast = document.getElementById('toast');
@@ -384,8 +429,10 @@ function initClipboard() {
       e.preventDefault();
       const textToCopy = btn.getAttribute('data-copy');
       if (navigator.clipboard && textToCopy) {
+        const playSound = prepareNotificationSound();
         navigator.clipboard.writeText(textToCopy).then(() => {
           showToast(`Copied to clipboard: ${textToCopy}`);
+          playSound?.('success');
         }).catch(() => {
           showToast(`Copy: ${textToCopy}`);
         });
@@ -395,13 +442,53 @@ function initClipboard() {
 }
 
 // ── 6. Contact Form Submission ──
+function initContactValidation(form) {
+  const notice = document.getElementById('contact-validation');
+  let invalidField;
+
+  function clearNotice() {
+    if (!invalidField) return;
+    invalidField.removeAttribute('aria-invalid');
+    invalidField.removeAttribute('aria-describedby');
+    invalidField = undefined;
+    notice.hidden = true;
+  }
+
+  form.addEventListener('invalid', (event) => {
+    event.preventDefault();
+    const field = event.target;
+    if (field !== form.querySelector(':invalid')) return;
+
+    clearNotice();
+    invalidField = field;
+    field.after(notice);
+    notice.querySelector('span').textContent = field.validationMessage;
+    notice.hidden = false;
+    field.setAttribute('aria-invalid', 'true');
+    field.setAttribute('aria-describedby', notice.id);
+    field.focus();
+  }, true);
+
+  form.addEventListener('input', (event) => {
+    if (event.target === invalidField && invalidField.validity.valid) clearNotice();
+  });
+  form.addEventListener('focusout', (event) => {
+    if (event.target === invalidField) clearNotice();
+  });
+  form.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') clearNotice();
+  });
+  form.addEventListener('submit', clearNotice);
+}
+
 function initContactForm() {
   const contactForm = document.getElementById('contact-form');
   const submitBtn = document.getElementById('submit-btn');
   const status = document.getElementById('contact-form-status');
-  let audioContext;
+  const statusMessage = document.getElementById('contact-form-status-message');
 
-  if (contactForm && submitBtn && status) {
+  if (contactForm && submitBtn && status && statusMessage) {
+    initContactValidation(contactForm);
     contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (submitBtn.disabled) return;
@@ -411,23 +498,13 @@ function initContactForm() {
       status.hidden = true;
 
       if (!accessKey || accessKey === 'YOUR_WEB3FORMS_ACCESS_KEY') {
-        status.textContent = 'The contact form is not set up yet. Please use the Send Email link.';
+        statusMessage.textContent = 'The contact form is not set up yet. Please use the Send Email link.';
         status.hidden = false;
         return;
       }
       formData.set('access_key', accessKey);
 
-      // Unlock audio during the submit gesture, before waiting for the network.
-      let audioReady;
-      try {
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
-        if (AudioContext) {
-          audioContext ??= new AudioContext();
-          audioReady = audioContext.resume().catch(() => {});
-        }
-      } catch {
-        // The form can still submit when audio is unavailable.
-      }
+      const playSound = prepareNotificationSound();
 
       const originalHtml = submitBtn.innerHTML;
       submitBtn.disabled = true;
@@ -451,26 +528,12 @@ function initContactForm() {
         }
 
         contactForm.reset();
-        showToast('Thank you! Your message has been sent to Muhammad Ridha Irsyad.');
-        audioReady?.then(() => {
-          if (audioContext.state !== 'running') return;
-
-          const start = audioContext.currentTime;
-          const tone = audioContext.createOscillator();
-          const volume = audioContext.createGain();
-          tone.frequency.setValueAtTime(660, start);
-          tone.frequency.setValueAtTime(880, start + 0.11);
-          volume.gain.setValueAtTime(0, start);
-          volume.gain.linearRampToValueAtTime(0.1, start + 0.02);
-          volume.gain.linearRampToValueAtTime(0, start + 0.28);
-          tone.connect(volume);
-          volume.connect(audioContext.destination);
-          tone.start(start);
-          tone.stop(start + 0.28);
-        }).catch(() => {});
+        showToast('Thank you! Your message has been successfully sent.');
+        playSound?.('success');
       } catch {
-        status.textContent = 'Your message could not be sent. Please try again or use the Send Email link.';
+        statusMessage.textContent = 'Message not send! Please try again or contact me via email.';
         status.hidden = false;
+        playSound?.('failure');
       } finally {
         submitBtn.disabled = false;
         submitBtn.innerHTML = originalHtml;
