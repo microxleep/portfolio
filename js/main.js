@@ -444,7 +444,20 @@ function initClipboard() {
 // ── 6. Contact Form Submission ──
 function initContactValidation(form) {
   const notice = document.getElementById('contact-validation');
+  // Detached controls provide native validation messages without hover tooltips.
+  const validators = new Map();
+  for (const field of form.querySelectorAll('[aria-required="true"]')) {
+    const validator = field.cloneNode();
+    validator.required = true;
+    if (field.name === 'email') validator.type = 'email';
+    validators.set(field, validator);
+  }
   let invalidField;
+
+  function getValidationMessage(field, validator) {
+    validator.value = field.value;
+    return validator.validationMessage;
+  }
 
   function clearNotice() {
     if (!invalidField) return;
@@ -454,23 +467,10 @@ function initContactValidation(form) {
     notice.hidden = true;
   }
 
-  form.addEventListener('invalid', (event) => {
-    event.preventDefault();
-    const field = event.target;
-    if (field !== form.querySelector(':invalid')) return;
-
-    clearNotice();
-    invalidField = field;
-    field.after(notice);
-    notice.querySelector('span').textContent = field.validationMessage;
-    notice.hidden = false;
-    field.setAttribute('aria-invalid', 'true');
-    field.setAttribute('aria-describedby', notice.id);
-    field.focus();
-  }, true);
-
   form.addEventListener('input', (event) => {
-    if (event.target === invalidField && invalidField.validity.valid) clearNotice();
+    if (event.target === invalidField && !getValidationMessage(invalidField, validators.get(invalidField))) {
+      clearNotice();
+    }
   });
   form.addEventListener('focusout', (event) => {
     if (event.target === invalidField) clearNotice();
@@ -478,7 +478,23 @@ function initContactValidation(form) {
   form.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') clearNotice();
   });
-  form.addEventListener('submit', clearNotice);
+  return () => {
+    clearNotice();
+    for (const [field, validator] of validators) {
+      const message = getValidationMessage(field, validator);
+      if (!message) continue;
+
+      invalidField = field;
+      field.after(notice);
+      notice.querySelector('span').textContent = message;
+      notice.hidden = false;
+      field.setAttribute('aria-invalid', 'true');
+      field.setAttribute('aria-describedby', notice.id);
+      field.focus();
+      return false;
+    }
+    return true;
+  };
 }
 
 function initContactForm() {
@@ -488,10 +504,10 @@ function initContactForm() {
   const statusMessage = document.getElementById('contact-form-status-message');
 
   if (contactForm && submitBtn && status && statusMessage) {
-    initContactValidation(contactForm);
+    const validateContactForm = initContactValidation(contactForm);
     contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (submitBtn.disabled) return;
+      if (submitBtn.disabled || !validateContactForm()) return;
 
       const formData = new FormData(contactForm);
       const accessKey = String(formData.get('access_key') || '').trim();
@@ -503,6 +519,7 @@ function initContactForm() {
         return;
       }
       formData.set('access_key', accessKey);
+      formData.set('email', String(formData.get('email')).trim());
 
       const playSound = prepareNotificationSound();
 

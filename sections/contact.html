@@ -47,8 +47,7 @@
                   Send Email
                 </a>
                 <span class="text-slate-600">•</span>
-                <button class="copy-btn text-xs text-slate-400 hover:text-white" data-copy="ridhairsyad89@gmail.com"
-                  title="Copy Email">
+                <button class="copy-btn text-xs text-slate-400 hover:text-white" data-copy="ridhairsyad89@gmail.com">
                   Copy Email
                 </button>
               </div>
@@ -80,7 +79,7 @@
             <!-- Name -->
             <div class="relative">
               <label for="name" class="sr-only">Your Name</label>
-              <input type="text" id="name" name="name" required placeholder="Your name" spellcheck="false" class="w-full px-4 py-3 rounded-xl bg-dark-surface border border-dark-border focus:border-brand-500/40 focus:outline-none focus:ring-0.5 focus:ring-brand-500/40 text-white placeholder-slate-500 text-sm transition-colors [&:-webkit-autofill]:[transition:background-color_999999s_ease-in-out_0s]
+              <input type="text" id="name" name="name" aria-required="true" placeholder="Your name" spellcheck="false" class="w-full px-4 py-3 rounded-xl bg-dark-surface border border-dark-border focus:border-brand-500/40 focus:outline-none focus:ring-0.5 focus:ring-brand-500/40 text-white placeholder-slate-500 text-sm transition-colors [&:-webkit-autofill]:[transition:background-color_999999s_ease-in-out_0s]
 [-webkit-text-fill-color:#ffffff]
 caret-white [&::placeholder]:[-webkit-text-fill-color:#64748b]
 [&::placeholder]:opacity-100">
@@ -88,7 +87,7 @@ caret-white [&::placeholder]:[-webkit-text-fill-color:#64748b]
             <!-- Email -->
             <div class="relative">
               <label for="email" class="sr-only">Email Address</label>
-              <input type="email" id="email" name="email" required placeholder="Email address" spellcheck="false"
+              <input type="text" inputmode="email" autocomplete="email" id="email" name="email" aria-required="true" placeholder="Email address" spellcheck="false"
                 class="w-full px-4 py-3 rounded-xl bg-dark-surface border border-dark-border focus:border-brand-500/40 focus:outline-none focus:ring-0.5 focus:ring-brand-500/40 text-white placeholder-slate-500 text-sm transition-colors [&:-webkit-autofill]:[transition:background-color_999999s_ease-in-out_0s]
 [-webkit-text-fill-color:#ffffff]
 caret-white [&::placeholder]:[-webkit-text-fill-color:#64748b]
@@ -99,7 +98,7 @@ caret-white [&::placeholder]:[-webkit-text-fill-color:#64748b]
           <!-- Message -->
           <div class="relative">
             <label for="message" class="sr-only">Message</label>
-            <textarea style="resize: none;" id="message" name="message" required
+            <textarea style="resize: none;" id="message" name="message" aria-required="true"
               placeholder="Tell me about your project, timeline, and visual goals you want to achieve..."
               class="block h-[110px] sm:h-[120px] w-full px-4 py-3 rounded-xl bg-dark-surface border border-dark-border focus:border-brand-500/40 focus:outline-none focus:ring-0.5 focus:ring-brand-500/40 text-white placeholder-slate-500 text-sm transition-all"></textarea>
           </div>
