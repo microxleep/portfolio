@@ -270,6 +270,12 @@
   z-index: 10;
 }
 
+@media (min-width: 768px) {
+  .timeline-right-column {
+    padding-block-start: var(--timeline-right-offset, 9rem);
+  }
+}
+
 @media (min-width: 1024px) {
   .timeline-node-l {
     right: -40px;

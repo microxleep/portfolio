@@ -171,6 +171,10 @@ function initExperienceTimeline() {
 
   function updateTrack() {
     const timelineTop = timeline.getBoundingClientRect().top;
+    const firstNode = nodes[0].getBoundingClientRect();
+    if (!firstNode.height) return;
+    timeline.style.setProperty('--timeline-right-offset', `${firstNode.bottom - timelineTop}px`);
+
     const centers = nodes.map(node => {
       const bounds = node.getBoundingClientRect();
       return bounds.top + bounds.height / 2;
