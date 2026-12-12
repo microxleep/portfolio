@@ -1,10 +1,11 @@
 <!DOCTYPE html>
+<!-- After editing files in sections/ or components/, run node build-homepage.cjs. -->
 <html lang="en" class="scroll-smooth" data-theme="dark">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MRI - Senior Graphic Designer</title>
+  <title>Muhammad Ridha Irsyad - Senior Graphic Designer</title>
   <meta name="description"
     content="Official portfolio of Muhammad Ridha Irsyad (IRSYAD) - Graphic Designer with 5+ years of experience in Logo Design, Brand Identity, Social Media Management, UI Design, and Visual Communication.">
   <meta name="keywords"
@@ -78,44 +79,2438 @@
   <!-- ========================================================
        1. NAVBAR COMPONENT
        ======================================================== -->
-  <div id="navbar-container"></div>
+  <div id="navbar-container">
+    <!-- include: components/navbar.html -->
+    <!-- ========================================================
+           1. NAVBAR
+           ======================================================== -->
+    <header id="navbar"
+      class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 backdrop-blur-md bg-[#080b11]/50">
+      <!-- border-b border-dark-border/40 -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        <!-- Logo / Brand -->
+        <a href="#home" class="group flex items-center gap-2.5 focus:outline-none"
+          aria-label="Muhammad Ridha Irsyad - IRSYAD.GD">
+          <img src="assets/tool-logos/mri logo-dark.svg" alt="Muhammad Ridha Irsyad (IRSYAD.GD)"
+            class="site-brand-logo h-6 sm:h-7 md:h-[30px] w-auto object-contain" />
+          <span
+            class="text-xl font-semibold tracking-tight text-white group-hover:text-brand-300 transition-colors">mrirsyad</span>
+        </a>
+
+        <!-- Desktop Nav & Mobile Toggle (Rata Kanan) -->
+        <div class="flex items-center gap-1 lg:gap-2">
+          <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+            <a href="#about"
+              class="nav-link px-3.5 py-2 text-sm font-medium text-slate-300 hover:text-white rounded-lg hover:bg-slate-800/40 transition-all">About</a>
+            <a href="#skills"
+              class="nav-link px-3.5 py-2 text-sm font-medium text-slate-300 hover:text-white rounded-lg hover:bg-slate-800/40 transition-all">Skills</a>
+            <a href="#experience"
+              class="nav-link px-3.5 py-2 text-sm font-medium text-slate-300 hover:text-white rounded-lg hover:bg-slate-800/40 transition-all">Experience</a>
+            <a href="#portfolio"
+              class="nav-link px-3.5 py-2 text-sm font-medium text-slate-300 hover:text-white rounded-lg hover:bg-slate-800/40 transition-all">Projects</a>
+            <a href="#contact"
+              class="nav-link px-3.5 py-2 text-sm font-medium text-slate-300 hover:text-white rounded-lg hover:bg-slate-800/40 transition-all">Contact</a>
+          </nav>
+
+          <button id="theme-toggle" type="button" aria-label="Light mode" aria-pressed="false"
+            class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-transparent border-0 text-slate-300 hover:text-brand-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 transition-colors">
+            <svg class="theme-sun w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+            </svg>
+            <svg class="theme-moon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20.8 14.1A8.5 8.5 0 0 1 9.9 3.2a9 9 0 1 0 10.9 10.9Z" />
+            </svg>
+          </button>
+
+          <!-- Mobile Menu Button -->
+          <button id="mobile-toggle" type="button" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false"
+            class="md:hidden w-11 h-11 inline-flex items-center justify-center rounded-xl bg-dark-card border border-dark-border text-slate-300 hover:text-white hover:border-brand-500/40 transition-colors">
+            <i data-lucide="menu" id="menu-icon" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Drawer -->
+      <div id="mobile-menu"
+        class="hidden md:hidden border-b border-dark-border/60 bg-[#0c1017]/95 backdrop-blur-xl px-6 py-4 space-y-1">
+        <a href="#about" class="mobile-nav-link block py-2 text-slate-300 font-medium hover:text-brand-400">About</a>
+        <a href="#skills" class="mobile-nav-link block py-2 text-slate-300 font-medium hover:text-brand-400">Skills</a>
+        <a href="#experience"
+          class="mobile-nav-link block py-2 text-slate-300 font-medium hover:text-brand-400">Experience</a>
+        <a href="#portfolio" class="mobile-nav-link block py-2 text-slate-300 font-medium hover:text-brand-400">Projects</a>
+        <a href="#contact" class="mobile-nav-link block py-2 text-slate-300 font-medium hover:text-brand-400">Contact</a>
+        <div class="pt-4 border-t border-dark-border/60 flex flex-col gap-3">
+          <a href="#contact"
+            class="mobile-nav-link flex items-center justify-center gap-2 w-full py-3 bg-brand-500 text-slate-950 font-semibold rounded-xl text-sm">
+            <span>Contact Me</span>
+            <i data-lucide="send" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+    </header>
+    <!-- /include -->
+  </div>
 
   <!-- ========================================================
        MAIN SECTIONS
        ======================================================== -->
   <main>
     <!-- 2. Hero Section -->
-    <div id="hero-container"></div>
+    <div id="hero-container">
+      <!-- include: sections/hero.html -->
+      <!-- ========================================================
+             2. HERO SECTION
+             ======================================================== -->
+      <section id="home" class="pt-28 pb-16 relative overflow-hidden">
+        <!-- border-b border-dark-border/40 -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center lg:items-stretch">
+
+            <!-- Left: Intro Copy -->
+            <div class="lg:col-span-7 space-y-6 text-left flex flex-col justify-between">
+
+              <!-- Badge Status -->
+              <div
+                class="bg-brand-tint inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-brand-500/40 text-slate-300 text-xs tracking-wide w-fit">
+                <span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
+                <span>Available for Work</span>
+              </div>
+
+              <!-- Headline -->
+              <h1 class="text-4xl sm:text-5xl lg:text-6xl font-display font-normal tracking-tight text-white leading-[1.12]">
+                Hello, I am
+                <span class="font-semibold text-white">Irsyad</span>
+                <br>
+                <span
+                  class="bg-gradient-to-r from-brand-600 via-brand-400 to-brand-200 bg-clip-text font-semibold text-transparent">Crafting
+                  & Enhancing
+                </span>
+                <br>
+                <span class="font-normal text-white">Visual Communication Products</span>
+              </h1>
+
+              <!-- Sub-headline / Narrative -->
+              <p class="text-base sm:text-lg lg:text-xl text-white leading-relaxed font-normal max-w-2xl">
+                Senior Graphic Designer with experience more than 5 years. Have a deep interest in visual communication and
+                love the process of
+                transforming ideas into attractive and effective visuals.
+              </p>
+
+              <!-- Location -->
+              <div class="flex items-center gap-2 text-sm sm:text-base text-white font-normal">
+                <i data-lucide="map-pin" class="w-4 h-4 text-brand-300 shrink-0"></i>
+                <span>Jakarta, Indonesia</span>
+              </div>
+
+              <!-- CTA Buttons -->
+              <div class="pt-2 flex flex-wrap items-center gap-4">
+                <a href="#portfolio"
+                  class="px-7 py-3.5 rounded-xl font-semibold text-white bg-dark-card hover:bg-dark-surface border border-dark-border hover:border-brand-500/40 transition-all duration-300 flex items-center gap-2 text-sm sm:text-base group">
+                  <i data-lucide="folder-open-dot" class="w-4 h-4 text-brand-300"></i>
+                  <span>Explore Projects</span>
+                </a>
+
+                <a href="#contact"
+                  class="px-7 py-3.5 rounded-xl font-semibold text-white bg-dark-card hover:bg-dark-surface border border-dark-border hover:border-brand-500/40 transition-all duration-300 flex items-center gap-2 text-sm sm:text-base group">
+                  <i data-lucide="mail" class="w-4 h-4 text-brand-300"></i>
+                  <span>Get in Touch</span>
+                </a>
+
+                <button type="button" id="open-resume-modal"
+                  class="px-7 py-3.5 rounded-xl font-semibold text-white bg-dark-card hover:bg-dark-surface border border-dark-border hover:border-brand-500/40 transition-all duration-300 flex items-center gap-2 text-sm sm:text-base group cursor-pointer">
+                  <i data-lucide="download" class="w-4 h-4 text-brand-300"></i>
+                  <span>My Resume</span>
+                </button>
+
+              </div>
+            </div>
+
+            <!-- Right: Designer Visual / Creative Frame -->
+            <div class="lg:col-span-5 relative flex flex-col items-center lg:items-end justify-center w-full">
+              <div class="relative w-full max-w-md mx-auto lg:max-w-none h-[480px] sm:h-[520px] lg:h-full flex flex-col">
+
+                <!-- Glow background orb -->
+
+                <!-- Main Card Wrapper -->
+                <div
+                  class="relative flex-1 bg-dark-card/90 border border-dark-border hover:border-brand-500/40 rounded-3xl px-6 pt-6 sm:px-8 sm:pt-8 pb-0 backdrop-blur-xl overflow-hidden flex flex-col justify-between">
+
+                  <!-- Header inside card -->
+                  <div class="flex items-center justify-between pb-4 sm:pb-5 border-b border-dark-border/70 shrink-0">
+                    <div class="hero-palette flex items-center gap-3" aria-hidden="true">
+                      <div class="w-3 h-3 rounded-full bg-brand-600/80"></div>
+                      <div class="w-3 h-3 rounded-full bg-brand-400/80"></div>
+                      <div class="w-3 h-3 rounded-full bg-brand-200/80"></div>
+                    </div>
+                    <span class="text-[11px] font-mono tracking-wider text-slate-500 uppercase">Meet the artist!</span>
+                  </div>
+
+                  <!-- Avatar -->
+                  <div class="flex-1 -mx-6 sm:-mx-8 flex items-end justify-center overflow-hidden pt-4 min-h-0">
+                    <img src="assets/webp/avatar-real.webp" alt="Muhammad Ridha Irsyad"
+                      class="h-full w-auto max-h-[380px] sm:max-h-[440px] lg:max-h-full object-contain object-bottom block transition-transform duration-500 hover:scale-[1.03] origin-bottom" />
+                  </div>
+                </div>
+
+                <!-- Floating micro-badge -->
+                <div
+                  class="absolute bottom-4 inset-x-0 mx-auto w-fit sm:bottom-5 sm:left-auto sm:right-5 sm:mx-0 bg-dark-surface border border-brand-500/40 rounded-2xl p-3 backdrop-blur-xl flex items-center gap-3 animate-float z-20">
+                  <div
+                    class="w-10 h-10 rounded-xl bg-brand-500/10 text-brand-300 flex items-center justify-center font-bold shrink-0">
+                    <i data-lucide="palette" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <p class="text-xs font-bold text-white">Muhammad Ridha Irsyad</p>
+                    <p class="text-[11px] text-slate-500">Senior Graphic Designer</p>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+      <!-- /include -->
+    </div>
 
     <!-- 3. About Section -->
-    <div id="about-container"></div>
+    <div id="about-container">
+      <!-- include: sections/about.html -->
+      <!-- ========================================================
+             3. ABOUT SECTION
+             ======================================================== -->
+      <section id="about" class="py-16 scroll-mt-4 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+          <!-- Section Header -->
+          <div class="text-center max-w-3xl mx-auto mb-16">
+            <div
+              class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-tint border border-brand-500/40 text-brand-300 text-xs font-semibold uppercase tracking-wider mb-3">
+              <span>About</span>
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-display font-bold text-white tracking-tight">
+              Profile & Background
+            </h2>
+            <p class="mt-3 text-sm sm:text-base text-slate-400">
+              Take a look closer my bio, from personal info to academic background.
+            </p>
+          </div>
+
+          <!-- Item 1: Short Bio & Design Approach (Full Width Split Card) -->
+          <div
+            class="bg-dark-card border border-dark-border rounded-2xl p-6 sm:p-8 lg:p-10 relative overflow-hidden group hover:border-brand-500/40 transition-all mb-8">
+            <!-- Subtle background glow -->
+            <div
+              class="absolute -right-20 -top-20 w-80 h-80 bg-brand-500/5 rounded-full blur-3xl pointer-events-none group-hover:bg-brand-500/10 transition-all">
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 md:divide-x md:divide-dark-border/70 relative z-10">
+
+              <!-- Left Column: Short Bio -->
+              <div class="space-y-4 pb-6 md:pb-0 md:pr-8 lg:pr-12">
+                <div class="flex items-center gap-2.5">
+                  <div
+                    class="w-9 h-9 rounded-xl bg-brand-500/10 border border-brand-500/40 text-brand-300 flex items-center justify-center shrink-0">
+                    <i data-lucide="user" class="w-4 h-4"></i>
+                  </div>
+                  <h3 class="text-xl sm:text-2xl font-display font-bold text-white">
+                    Short Bio
+                  </h3>
+                </div>
+
+                <p class="text-slate-400 text-sm sm:text-base leading-relaxed font-normal">
+                  My name is Muhammad Ridha Irsyad, you can call me just Irsyad. A Senior Graphic Designer with over 5 years
+                  of
+                  experience across various sectors, including government, NGOs, creative agencies and startup projects.
+                </p>
+              </div>
+
+              <!-- Right Column: Design Approach -->
+              <div class="space-y-4 pt-6 md:pt-0 md:pl-8 lg:pl-12 border-t md:border-t-0 border-dark-border/60">
+                <div class="flex items-center gap-2.5">
+                  <div
+                    class="w-9 h-9 rounded-xl bg-brand-500/10 border border-brand-500/40 text-brand-300 flex items-center justify-center shrink-0">
+                    <i data-lucide="info" class="w-4 h-4"></i>
+                  </div>
+                  <h3 class="text-xl sm:text-2xl font-display font-bold text-white">
+                    Design Approach
+                  </h3>
+                </div>
+
+                <p class="text-slate-400 text-sm sm:text-base leading-relaxed font-normal">
+                  For me, the essence of visual design more than combination of colors, it serves as a strategic
+                  communication bridge which capable of conveying complex ideas in a simple, structured, and memorable way
+                  for the target audience.
+                </p>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Items 2 & 3: Education & Certifications (2 Columns Grid) -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+
+            <!-- Column 1: Academic Journey (6 cols) -->
+            <div
+              class="lg:col-span-6 bg-dark-card border border-dark-border rounded-2xl p-6 sm:p-8 hover:border-brand-500/40 transition-all flex flex-col justify-between relative overflow-hidden group">
+              <!-- Subtle background glow -->
+              <div
+                class="absolute -right-20 -top-20 w-80 h-80 bg-brand-500/5 rounded-full blur-3xl pointer-events-none group-hover:bg-brand-500/10 transition-all">
+              </div>
+              <div>
+                <div class="flex items-center justify-between mb-6">
+                  <div class="flex items-center gap-2.5">
+                    <div
+                      class="w-9 h-9 rounded-xl bg-brand-500/10 border border-brand-500/40 text-brand-300 flex items-center justify-center shrink-0">
+                      <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+                    </div>
+                    <h3 class="text-xl font-display font-bold text-white">
+                      Academic Journey
+                    </h3>
+                  </div>
+                </div>
+
+                <!-- Timeline -->
+                <div
+                  class="relative pl-7 space-y-7 before:absolute before:left-2 before:top-2 before:bottom-1 before:w-[2px] before:bg-gradient-to-b before:from-brand-300 before:via-brand-300 before:to-brand-300">
+
+                  <!-- Edu 1 -->
+                  <div class="relative group/edu">
+                    <div
+                      class="absolute -left-[26px] top-1.5 w-3.5 h-3.5 rounded-full bg-[#0f141f] border-2 border-brand-300 group-hover/edu:bg-brand-300 transition-colors">
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <h4 class="text-base sm:text-lg font-bold text-white group-hover/edu:text-brand-300 transition-colors">
+                        University of Indonesia
+                      </h4>
+                      <span
+                        class="text-xs font-mono font-medium px-2.5 py-0.5 rounded bg-brand-500/10 text-brand-300 border border-brand-500/20">
+                        2012 – 2015
+                      </span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1.5 leading-relaxed">
+                      Comprehensive study in computer science theory, software engineering, data structures, and
+                      algorithms.
+                    </p>
+                    <div
+                      class="mt-3 pt-3 border-t border-dark-border/60 flex items-center justify-between text-[11px] text-slate-400 font-mono">
+                      <div class="flex flex-wrap gap-1.5">
+                        <span
+                          class="text-[11px] px-2.5 py-0.5 rounded-md bg-dark-surface border border-dark-border text-slate-400">Bachelor
+                          of Computer Science</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Edu 2 -->
+                  <div class="relative group/edu">
+                    <div
+                      class="absolute -left-[26px] top-1.5 w-3.5 h-3.5 rounded-full bg-[#0f141f] border-2 border-brand-300 group-hover/edu:bg-brand-300 transition-colors">
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <h4 class="text-base sm:text-lg font-bold text-white group-hover/edu:text-brand-300 transition-colors">
+                        State Polytechnic of Jakarta
+                      </h4>
+                      <span
+                        class="text-xs font-mono font-medium px-2.5 py-0.5 rounded bg-brand-500/10 text-brand-300 border border-brand-500/20">
+                        2008 – 2011
+                      </span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1.5 leading-relaxed">
+                      Hands-on technical engineering education bridging telecommunications hardware, embedded logic, and
+                      network programming.
+                    </p>
+                    <div
+                      class="mt-3 pt-3 border-t border-dark-border/60 flex items-center justify-between text-[11px] text-slate-400 font-mono">
+                      <div class="flex flex-wrap gap-1.5">
+                        <span
+                          class="text-[11px] px-2.5 py-0.5 rounded-md bg-dark-surface border border-dark-border text-slate-400">Associate
+                          Degree in Engineering</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Edu 3 -->
+                  <div class="relative group/edu">
+                    <div
+                      class="absolute -left-[26px] top-1.5 w-3.5 h-3.5 rounded-full bg-[#0f141f] border-2 border-brand-300 group-hover/edu:bg-brand-300 transition-colors">
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <h4 class="text-base sm:text-lg font-bold text-white group-hover/edu:text-brand-300 transition-colors">
+                        CEP CCIT FTUI
+                      </h4>
+                      <span
+                        class="text-xs font-mono font-medium px-2.5 py-0.5 rounded bg-brand-500/10 text-brand-300 border border-brand-500/20">
+                        2008 – 2010
+                      </span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1.5 leading-relaxed">
+                      Intensive software engineering curriculum by the Continuing Education Program Center for Computing and
+                      Information Technology FTUI.
+                    </p>
+                    <div
+                      class="mt-3 pt-3 border-t border-dark-border/60 flex items-center justify-between text-[11px] text-slate-400 font-mono">
+                      <div class="flex flex-wrap gap-1.5">
+                        <span
+                          class="text-[11px] px-2.5 py-0.5 rounded-md bg-dark-surface border border-dark-border text-slate-400">Professional
+                          Computing & IT Diploma</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Edu 4 -->
+                  <div class="relative group/edu">
+                    <div
+                      class="absolute -left-[26px] top-1.5 w-3.5 h-3.5 rounded-full bg-[#0f141f] border-2 border-brand-300 group-hover/edu:bg-brand-300 transition-colors">
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <h4 class="text-base sm:text-lg font-bold text-white group-hover/edu:text-brand-300 transition-colors">
+                        49 Senior High School
+                      </h4>
+                      <span
+                        class="text-xs font-mono font-medium px-2.5 py-0.5 rounded bg-brand-500/10 text-brand-300 border border-brand-500/20">
+                        2005 – 2008
+                      </span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1.5 leading-relaxed">
+                      Developed foundational knowledge in social studies, economics, geography, and sociology, while
+                      building analytical, communication, and critical-thinking skills.
+                    </p>
+                    <div
+                      class="mt-3 pt-3 border-t border-dark-border/60 flex items-center justify-between text-[11px] text-slate-400 font-mono">
+                      <div class="flex flex-wrap gap-1.5">
+                        <span
+                          class="text-[11px] px-2.5 py-0.5 rounded-md bg-dark-surface border border-dark-border text-slate-400">Social
+                          Sciences Major</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Column 2: Professional Certificates & Credentials (6 cols) -->
+            <div
+              class="lg:col-span-6 bg-dark-card border border-dark-border rounded-2xl p-6 sm:p-8 hover:border-brand-500/40 transition-all flex flex-col justify-between relative overflow-hidden group">
+              <!-- Subtle background glow -->
+              <div
+                class="absolute -right-20 -top-20 w-80 h-80 bg-brand-500/5 rounded-full blur-3xl pointer-events-none group-hover:bg-brand-500/10 transition-all">
+              </div>
+
+              <div class="relative z-10 flex flex-col justify-between h-full">
+                <div>
+                  <div class="flex items-center justify-between mb-6">
+                    <div class="flex items-center gap-2.5">
+                      <div
+                        class="w-9 h-9 rounded-xl bg-brand-500/10 border border-brand-500/20 text-brand-400 flex items-center justify-center shrink-0">
+                        <i data-lucide="star" class="w-4 h-4"></i>
+                      </div>
+                      <h3 class="text-xl font-display font-bold text-white">
+                        Professional Certificates
+                      </h3>
+                    </div>
+                  </div>
+
+                  <!-- 3 Certificates List -->
+                  <div class="space-y-4">
+
+                    <!-- Certificate 1: BNSP RI -->
+                    <div
+                      class="p-4 sm:p-4.5 rounded-xl bg-dark-surface/60 border border-dark-border hover:border-brand-500/40 hover:bg-dark-surface/90 transition-all flex flex-col justify-between group/cert">
+                      <div>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                          <div class="flex items-center gap-2.5 min-w-0">
+                            <div class="min-w-0">
+                              <h4
+                                class="text-base sm:text-lg font-bold text-white group-hover/cert:text-brand-300 transition-colors">
+                                Intermediate Graphic Designer
+                              </h4>
+                            </div>
+                          </div>
+                          <span
+                            class="text-xs font-mono font-medium px-2.5 py-0.5 rounded bg-brand-500/10 text-brand-300 border border-brand-500/20">
+                            2025
+                          </span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-1.5 leading-relaxed">
+                          Certified in Intermediate Graphic Design, demonstrating competency in visual communication,
+                          graphic design principles, and professional design practices.
+                        </p>
+                      </div>
+
+                      <div
+                        class="mt-3 pt-3 border-t border-dark-border/60 flex items-center justify-between text-[11px] text-slate-400 font-mono">
+                        <div class="flex flex-wrap gap-1.5">
+                          <span
+                            class="text-[11px] px-2.5 py-0.5 rounded-md bg-dark-surface border border-dark-border text-slate-400">BNSP
+                            RI</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                          <span class="text-slate-500 text-[11px] hidden sm:inline">No. 74130 2166 0 0005356 2025</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Certificate 2: Bayoo -->
+                    <div
+                      class="p-4 sm:p-4.5 rounded-xl bg-dark-surface/60 border border-dark-border hover:border-brand-500/40 hover:bg-dark-surface/90 transition-all flex flex-col justify-between group/cert">
+                      <div>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                          <div class="flex items-center gap-2.5 min-w-0">
+                            <div class="min-w-0">
+                              <h4
+                                class="text-base sm:text-lg font-bold text-white group-hover/cert:text-brand-300 transition-colors">
+                                Creative Learning Media
+                              </h4>
+                            </div>
+                          </div>
+                          <span
+                            class="text-xs font-mono font-medium px-2.5 py-0.5 rounded bg-brand-500/10 text-brand-300 border border-brand-500/20">
+                            2024
+                          </span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-1.5 leading-relaxed">
+                          Completed professional training in creative learning media, focusing on developing engaging and
+                          effective visual communication materials.
+                        </p>
+                      </div>
+
+                      <div
+                        class="mt-3 pt-3 border-t border-dark-border/60 flex items-center justify-between text-[11px] text-slate-400 font-mono">
+                        <div class="flex flex-wrap gap-1.5">
+                          <span
+                            class="text-[11px] px-2.5 py-0.5 rounded-md bg-dark-surface border border-dark-border text-slate-400">Bayo
+                            Communications</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                          <span class="text-slate-500 text-[11px] hidden sm:inline">No. 1892/BAYO/XII/24</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Certificate 3: Hello Motion Academy -->
+                    <div
+                      class="p-4 sm:p-4.5 rounded-xl bg-dark-surface/60 border border-dark-border hover:border-brand-500/40 hover:bg-dark-surface/90 transition-all flex flex-col justify-between group/cert">
+                      <div>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                          <div class="flex items-center gap-2.5 min-w-0">
+                            <div class="min-w-0">
+                              <h4
+                                class="text-base sm:text-lg font-bold text-white group-hover/cert:text-brand-300 transition-colors">
+                                Graphic Design & Digital Imaging
+                              </h4>
+                            </div>
+                          </div>
+                          <span
+                            class="text-xs font-mono font-medium px-2.5 py-0.5 rounded bg-brand-500/10 text-brand-300 border border-brand-500/20">
+                            2017
+                          </span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-1.5 leading-relaxed">
+                          Acquired basic visual communication development, practical knowledge of graphic design principles,
+                          and digital image editing.
+                        </p>
+                      </div>
+
+                      <div
+                        class="mt-3 pt-3 border-t border-dark-border/60 flex items-center justify-between text-[11px] text-slate-400 font-mono">
+                        <div class="flex flex-wrap gap-1.5">
+                          <span
+                            class="text-[11px] px-2.5 py-0.5 rounded-md bg-dark-surface border border-dark-border text-slate-400">HelloMotion
+                            Academy</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                          <span class="text-slate-500 text-[11px] hidden sm:inline">No. SK/HA/GD/1594/149/17</span>
+
+                        </div>
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+        </div>
+
+        </div>
+        </div>
+        </div>
+        </div>
+
+        </div>
+
+        </div>
+      </section>
+      <!-- /include -->
+    </div>
 
     <!-- 4. Skills Section -->
-    <div id="skills-container"></div>
+    <div id="skills-container">
+      <!-- include: sections/skills.html -->
+      <!-- ========================================================
+             4. SKILLS SECTION
+             ======================================================== -->
+      <section id="skills" class="py-16 scroll-mt-4 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+          <!-- Section Header -->
+          <div class="text-center max-w-3xl mx-auto mb-16">
+            <div
+              class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-tint border border-brand-500/40 text-brand-300 text-xs font-semibold uppercase tracking-wider mb-3">
+              <span>Skills</span>
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-display font-bold text-white tracking-tight">
+              Tools & Tech
+            </h2>
+            <p class="mt-3 text-sm sm:text-base text-slate-400">
+              Proficiency using design tools, and some areas of expertise.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+
+            <!-- Left Column: Software Mastery / Design Tools (8 cols) -->
+            <div
+              class="lg:col-span-8 bg-dark-card border border-dark-border rounded-2xl p-6 sm:p-8 hover:border-brand-500/40 transition-all flex flex-col justify-between relative overflow-hidden group/tools">
+              <!-- Subtle background glow -->
+              <div
+                class="absolute -right-20 -top-20 w-80 h-80 bg-brand-500/5 rounded-full blur-3xl pointer-events-none group-hover/tools:bg-brand-500/10 transition-all">
+              </div>
+
+              <div class="relative z-10">
+                <div class="flex items-center justify-between mb-6">
+                  <div class="flex items-center gap-2.5">
+                    <div
+                      class="w-9 h-9 rounded-xl bg-brand-500/10 border border-brand-500/40 text-brand-300 flex items-center justify-center shrink-0">
+                      <i data-lucide="pencil-sparkles" class="w-4 h-4"></i>
+                    </div>
+                    <h3 class="text-xl font-display font-bold text-white">
+                      Design Tools
+                    </h3>
+                  </div>
+                </div>
+
+
+
+                <!-- Software Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                  <!-- Illustrator -->
+                  <div
+                    class="p-4 rounded-xl bg-dark-surface/60 border border-dark-border/80 hover:border-brand-500/40 hover:bg-dark-surface/90 transition-all group/tool">
+                    <div class="flex items-center justify-between mb-3">
+                      <div class="flex items-center gap-3">
+                        <span class="skill-tool-logo" aria-hidden="true"><img src="assets/tool-logos/illustrator.svg" alt="" width="28" height="28"></span>
+                        <div>
+                          <h5 class="text-sm font-bold text-white group-hover/tool:text-brand-300 transition-colors">Adobe
+                            Illustrator</h5>
+                        </div>
+                      </div>
+                      <span
+                        class="text-xs font-mono font-medium px-2.5 py-0.5 rounded bg-brand-500/10 text-brand-300 border border-brand-500/20">90%</span>
+                    </div>
+                    <!-- Progress Bar -->
+                    <div class="w-full bg-slate-800/80 rounded-full h-1.5 overflow-hidden">
+                      <div class="bg-brand-400 h-1.5 rounded-full w-[90%]"></div>
+                    </div>
+                    <div
+                      class="mt-3 pt-3 border-t border-dark-border/60 flex items-center justify-between text-[11px] text-slate-400 font-mono">
+                      <span
+                        class="text-[11px] px-2.5 py-0.5 rounded-md bg-dark-surface border border-dark-border text-slate-400">Expert
+                        Level</span>
+                    </div>
+                  </div>
+
+                  <!-- Photoshop -->
+                  <div
+                    class="p-4 rounded-xl bg-dark-surface/60 border border-dark-border/80 hover:border-brand-500/40 hover:bg-dark-surface/90 transition-all group/tool">
+                    <div class="flex items-center justify-between mb-3">
+                      <div class="flex items-center gap-3">
+                        <span class="skill-tool-logo" aria-hidden="true"><img src="assets/tool-logos/photoshop.svg" alt="" width="28" height="28"></span>
+                        <div>
+                          <h5 class="text-sm font-bold text-white group-hover/tool:text-brand-300 transition-colors">Adobe
+                            Photoshop</h5>
+                        </div>
+                      </div>
+                      <span
+                        class="text-xs font-mono font-medium px-2.5 py-0.5 rounded bg-brand-500/10 text-brand-300 border border-brand-500/20">90%</span>
+                    </div>
+                    <!-- Progress Bar -->
+                    <div class="w-full bg-slate-800/80 rounded-full h-1.5 overflow-hidden">
+                      <div class="bg-brand-400 h-1.5 rounded-full w-[90%]"></div>
+                    </div>
+                    <div
+                      class="mt-3 pt-3 border-t border-dark-border/60 flex items-center justify-between text-[11px] text-slate-400 font-mono">
+                      <span
+                        class="text-[11px] px-2.5 py-0.5 rounded-md bg-dark-surface border border-dark-border text-slate-400">Expert
+                        Level</span>
+                    </div>
+                  </div>
+
+                  <!-- InDesign -->
+                  <div
+                    class="p-4 rounded-xl bg-dark-surface/60 border border-dark-border/80 hover:border-brand-500/40 hover:bg-dark-surface/90 transition-all group/tool">
+                    <div class="flex items-center justify-between mb-3">
+                      <div class="flex items-center gap-3">
+                        <span class="skill-tool-logo" aria-hidden="true"><img src="assets/tool-logos/indesign.svg" alt="" width="28" height="28"></span>
+                        <div>
+                          <h5 class="text-sm font-bold text-white group-hover/tool:text-brand-300 transition-colors">Adobe
+                            InDesign</h5>
+                        </div>
+                      </div>
+                      <span
+                        class="text-xs font-mono font-medium px-2.5 py-0.5 rounded bg-brand-500/10 text-brand-300 border border-brand-500/20">80%</span>
+                    </div>
+                    <!-- Progress Bar -->
+                    <div class="w-full bg-slate-800/80 rounded-full h-1.5 overflow-hidden">
+                      <div class="bg-brand-400 h-1.5 rounded-full w-[80%]"></div>
+                    </div>
+                    <div
+                      class="mt-3 pt-3 border-t border-dark-border/60 flex items-center justify-between text-[11px] text-slate-400 font-mono">
+                      <span
+                        class="text-[11px] px-2.5 py-0.5 rounded-md bg-dark-surface border border-dark-border text-slate-400">Advanced
+                        Level</span>
+                    </div>
+                  </div>
+
+                  <!-- Figma -->
+                  <div
+                    class="p-4 rounded-xl bg-dark-surface/60 border border-dark-border/80 hover:border-brand-500/40 hover:bg-dark-surface/90 transition-all group/tool">
+                    <div class="flex items-center justify-between mb-3">
+                      <div class="flex items-center gap-3">
+                        <span class="skill-tool-logo" aria-hidden="true">
+                          <span class="skill-tool-logo-tile skill-tool-logo-figma"><img src="assets/tool-logos/figma.svg" alt="" width="20" height="20"></span>
+                        </span>
+                        <div>
+                          <h5 class="text-sm font-bold text-white group-hover/tool:text-brand-300 transition-colors">Figma
+                          </h5>
+                        </div>
+                      </div>
+                      <span
+                        class="text-xs font-mono font-medium px-2.5 py-0.5 rounded bg-brand-500/10 text-brand-300 border border-brand-500/20">80%</span>
+                    </div>
+                    <!-- Progress Bar -->
+                    <div class="w-full bg-slate-800/80 rounded-full h-1.5 overflow-hidden">
+                      <div class="bg-brand-400 h-1.5 rounded-full w-[80%]"></div>
+                    </div>
+                    <div
+                      class="mt-3 pt-3 border-t border-dark-border/60 flex items-center justify-between text-[11px] text-slate-400 font-mono">
+                      <span
+                        class="text-[11px] px-2.5 py-0.5 rounded-md bg-dark-surface border border-dark-border text-slate-400">Advanced
+                        Level</span>
+                    </div>
+                  </div>
+
+                  <!-- Canva -->
+                  <div
+                    class="p-4 rounded-xl bg-dark-surface/60 border border-dark-border/80 hover:border-brand-500/40 hover:bg-dark-surface/90 transition-all group/tool">
+                    <div class="flex items-center justify-between mb-3">
+                      <div class="flex items-center gap-3">
+                        <span class="skill-tool-logo" aria-hidden="true"><img class="rounded-[5px]" src="assets/tool-logos/canva.svg" alt="" width="28" height="28"></span>
+                        <div>
+                          <h5 class="text-sm font-bold text-white group-hover/tool:text-brand-300 transition-colors">Canva
+                          </h5>
+                        </div>
+                      </div>
+                      <span
+                        class="text-xs font-mono font-medium px-2.5 py-0.5 rounded bg-brand-500/10 text-brand-300 border border-brand-500/20">80%</span>
+                    </div>
+                    <!-- Progress Bar -->
+                    <div class="w-full bg-slate-800/80 rounded-full h-1.5 overflow-hidden">
+                      <div class="bg-brand-400 h-1.5 rounded-full w-[80%]"></div>
+                    </div>
+                    <div
+                      class="mt-3 pt-3 border-t border-dark-border/60 flex items-center justify-between text-[11px] text-slate-400 font-mono">
+                      <span
+                        class="text-[11px] px-2.5 py-0.5 rounded-md bg-dark-surface border border-dark-border text-slate-400">Advanced
+                        Level</span>
+                    </div>
+                  </div>
+
+                  <!-- CapCut & Video Tools -->
+                  <div
+                    class="p-4 rounded-xl bg-dark-surface/60 border border-dark-border/80 hover:border-brand-500/40 hover:bg-dark-surface/90 transition-all group/tool">
+                    <div class="flex items-center justify-between mb-3">
+                      <div class="flex items-center gap-3">
+                        <span class="skill-tool-logo" aria-hidden="true">
+                          <span class="skill-tool-logo-tile skill-tool-logo-capcut"></span>
+                        </span>
+                        <div>
+                          <h5 class="text-sm font-bold text-white group-hover/tool:text-brand-300 transition-colors">CapCut
+                          </h5>
+                        </div>
+                      </div>
+                      <span
+                        class="text-xs font-mono font-medium px-2.5 py-0.5 rounded bg-brand-500/10 text-brand-300 border border-brand-500/20">90%</span>
+                    </div>
+                    <!-- Progress Bar -->
+                    <div class="w-full bg-slate-800/80 rounded-full h-1.5 overflow-hidden">
+                      <div class="bg-brand-400 h-1.5 rounded-full w-[90%]"></div>
+                    </div>
+                    <div
+                      class="mt-3 pt-3 border-t border-dark-border/60 flex items-center justify-between text-[11px] text-slate-400 font-mono">
+                      <span
+                        class="text-[11px] px-2.5 py-0.5 rounded-md bg-dark-surface border border-dark-border text-slate-400">Expert
+                        Level</span>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Technical skills (4 cols) -->
+            <div
+              class="lg:col-span-4 bg-dark-card border border-dark-border rounded-2xl p-6 sm:p-8 hover:border-brand-500/40 transition-all flex flex-col justify-between relative overflow-hidden group">
+              <!-- Subtle background glow -->
+              <div
+                class="absolute -right-20 -top-20 w-80 h-80 bg-brand-500/5 rounded-full blur-3xl pointer-events-none group-hover:bg-brand-500/10 transition-all">
+              </div>
+
+              <div class="relative z-10 flex flex-col justify-between h-full">
+                <div>
+                  <div class="flex items-center justify-between mb-6">
+                    <div class="flex items-center gap-2.5">
+                      <div
+                        class="w-9 h-9 rounded-xl bg-brand-500/10 border border-brand-500/40 text-brand-300 flex items-center justify-center shrink-0">
+                        <i data-lucide="origami" class="w-4 h-4"></i>
+                      </div>
+                      <h3 class="text-xl font-display font-bold text-white">
+                        Technical Skills
+                      </h3>
+                    </div>
+                  </div>
+
+                  <div class="space-y-4">
+                    <div
+                      class="col-span-2 flex items-center gap-2 p-2.5 rounded-xl bg-dark-surface/60 border border-dark-border/80 text-sm text-slate-200 hover:border-brand-500/40 hover:bg-dark-surface/90 transition-all group/item">
+                      <div class="w-7 h-7 text-brand-300 flex items-center justify-center shrink-0">
+                        <i data-lucide="circle-check" class="w-6 h-6"></i>
+                      </div>
+                      <span class="font-medium">Vector, Logo & Icon Design</span>
+                    </div>
+
+                    <div
+                      class="col-span-2 flex items-center gap-2 p-2.5 rounded-xl bg-dark-surface/60 border border-dark-border/80 text-sm text-slate-200 hover:border-brand-500/40 hover:bg-dark-surface/90 transition-all group/item">
+                      <div class="w-7 h-7 text-brand-300 flex items-center justify-center shrink-0">
+                        <i data-lucide="circle-check" class="w-6 h-6"></i>
+                      </div>
+                      <span class="font-medium">Digital Imaging & Photo Retouch</span>
+                    </div>
+
+                    <div
+                      class="col-span-2 flex items-center gap-2 p-2.5 rounded-xl bg-dark-surface/60 border border-dark-border/80 text-sm text-slate-200 hover:border-brand-500/40 hover:bg-dark-surface/90 transition-all group/item">
+                      <div class="w-7 h-7 text-brand-300 flex items-center justify-center shrink-0">
+                        <i data-lucide="circle-check" class="w-6 h-6"></i>
+                      </div>
+                      <span class="font-medium">Typography & Editorial Layout</span>
+                    </div>
+
+                    <div
+                      class="col-span-2 flex items-center gap-2 p-2.5 rounded-xl bg-dark-surface/60 border border-dark-border/80 text-sm text-slate-200 hover:border-brand-500/40 hover:bg-dark-surface/90 transition-all group/item">
+                      <div class="w-7 h-7 text-brand-300 flex items-center justify-center shrink-0">
+                        <i data-lucide="circle-check" class="w-6 h-6"></i>
+                      </div>
+                      <span class="font-medium">UI/UX Design & Prototyping</span>
+                    </div>
+
+                    <div
+                      class="col-span-2 flex items-center gap-2 p-2.5 rounded-xl bg-dark-surface/60 border border-dark-border/80 text-sm text-slate-200 hover:border-brand-500/40 hover:bg-dark-surface/90 transition-all group/item">
+                      <div class="w-7 h-7 text-brand-300 flex items-center justify-center shrink-0">
+                        <i data-lucide="circle-check" class="w-6 h-6"></i>
+                      </div>
+                      <span class="font-medium">Presentation & Social Media Design</span>
+                    </div>
+
+                    <div
+                      class="col-span-2 flex items-center gap-2 p-2.5 rounded-xl bg-dark-surface/60 border border-dark-border/80 text-sm text-slate-200 hover:border-brand-500/40 hover:bg-dark-surface/90 transition-all group/item">
+                      <div class="w-7 h-7 text-brand-300 flex items-center justify-center shrink-0">
+                        <i data-lucide="circle-check" class="w-6 h-6"></i>
+                      </div>
+                      <span class="font-medium">Video Editing & Simple Motion</span>
+                    </div>
+
+                    <div
+                      class="col-span-2 flex items-center gap-2 p-2.5 rounded-xl bg-dark-surface/60 border border-dark-border/80 text-sm text-slate-200 hover:border-brand-500/40 hover:bg-dark-surface/90 transition-all group/item">
+                      <div class="w-7 h-7 text-brand-300 flex items-center justify-center shrink-0">
+                        <i data-lucide="circle-check" class="w-6 h-6"></i>
+                      </div>
+                      <span class="font-medium">Photography</span>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+          <!-- Language Proficiency (Full Width Card) -->
+
+        </div>
+      </section>
+      <!-- /include -->
+    </div>
 
     <!-- 5. Experience Section -->
-    <div id="experience-container"></div>
+    <div id="experience-container">
+      <!-- include: sections/experience.html -->
+      <!-- ========================================================
+             5. EXPERIENCE SECTION (TIMELINE)
+             ======================================================== -->
+      <section id="experience" class="py-16 scroll-mt-4 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+          <!-- Section Header -->
+          <div class="text-center max-w-2xl mx-auto mb-16">
+            <div
+              class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-tint border border-brand-500/40 text-brand-300 text-xs font-semibold uppercase tracking-wider mb-3">
+              <span>EXPERIENCE</span>
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-display font-bold text-white tracking-tight">
+              Track Record & Career
+            </h2>
+            <p class="mt-3 text-sm sm:text-base text-slate-400 max-w-xl mx-auto leading-relaxed">
+              Over 5 years of experience across various sectors, including government, NGOs, creative agencies and startup
+              projects.
+            </p>
+          </div>
+
+          <!-- Timeline Container -->
+          <div class="relative">
+
+            <!-- ================= RESPONSIVE EXPERIENCE TIMELINE ================= -->
+            <div class="relative grid grid-cols-1 gap-y-8 md:grid-cols-2 md:gap-x-[72px] lg:gap-x-[80px]">
+              <!-- Central vertical track -->
+              <div class="timeline-track hidden md:block" aria-hidden="true"></div>
+
+              <!-- LEFT COLUMN (Cards 1, 3, 5) -->
+              <div class="contents md:block md:space-y-8">
+
+                <!-- Card 1: 2023-2025 -->
+                <div class="relative group order-1">
+                  <div
+                    class="bg-dark-card border border-dark-border hover:border-brand-500/40 p-6  rounded-2xl transition-all group-hover:-translate-y-1 overflow-hidden relative">
+                    <!-- Subtle background glow -->
+                    <div
+                      class="absolute -right-40 -top-40 w-80 h-80 bg-brand-500/5 rounded-full blur-3xl pointer-events-none group-hover:bg-brand-500/10 transition-all">
+                    </div>
+                    <div class="flex items-center justify-between mb-2">
+                      <span
+                        class="text-xs font-mono font-medium px-2.5 py-0.5 rounded bg-brand-500/10 text-brand-300 border border-brand-500/20">2023
+                        – 2025</span>
+                      <span class="text-[11px] text-slate-400">Government</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white group-hover:text-brand-300 transition-colors">Graphic Designer &
+                      Content Creator
+                    </h3>
+                    <h4 class="text-sm font-semibold text-brand-300 mb-3">Ministry of Public Works</h4>
+                    <ul class="list-disc pl-4 flex flex-col gap-1 text-xs sm:text-sm text-slate-400 leading-relaxed">
+                      <li>Develop creative concepts in collaboration with internal teams</li>
+                      <li>Create visual assets aligned with corporate brand guidelines</li>
+                      <li>Document corporate events through photography and videography</li>
+                      <li>Manage live podcast production and support internal event execution</li>
+                    </ul>
+                  </div>
+                  <!-- Central Node 1 -->
+                  <div
+                    class="timeline-node-l w-8 h-8 rounded-full bg-[#0f141f] border-2 border-brand-300 hidden md:flex items-center justify-center text-brand-300 shadow-md group-hover:bg-brand-300 group-hover:text-slate-950 transition-all">
+                    <i data-lucide="arrow-big-left" class="w-4 h-4"></i>
+                  </div>
+                </div>
+
+                <!-- Card 3: 2021 -->
+                <div class="relative group order-3">
+                  <div
+                    class="bg-dark-card border border-dark-border hover:border-brand-500/40 p-6  rounded-2xl transition-all group-hover:-translate-y-1 overflow-hidden relative">
+                    <!-- Subtle background glow -->
+                    <div
+                      class="absolute -right-40 -top-40 w-80 h-80 bg-brand-500/5 rounded-full blur-3xl pointer-events-none group-hover:bg-brand-500/10 transition-all">
+                    </div>
+                    <div class="flex items-center justify-between mb-2">
+                      <span
+                        class="text-xs font-mono font-medium px-2.5 py-0.5 rounded bg-brand-500/10 text-brand-300 border border-brand-500/20">2021</span>
+                      <span class="text-[11px] text-slate-400">Freelance</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white group-hover:text-brand-300 transition-colors">UI Designer
+                    </h3>
+                    <h4 class="text-sm font-semibold text-brand-300 mb-3">Dasa Aplindo Sentosa</h4>
+                    <ul class="list-disc pl-4 flex flex-col gap-1 text-xs sm:text-sm text-slate-400 leading-relaxed">
+                      <li>Design website pages, icons, visual assets, and promotional banners</li>
+                      <li>Develop responsive interface across multiple devices and screen sizes</li>
+                      <li>Maintain visual consistency across page layouts and design elements</li>
+                      <li>Collaborate with UX designers and manage developer handoffs</li>
+                    </ul>
+                  </div>
+                  <!-- Central Node 3 -->
+                  <div
+                    class="timeline-node-l w-8 h-8 rounded-full bg-[#0f141f] border-2 border-brand-300 hidden md:flex items-center justify-center text-brand-300 shadow-md group-hover:bg-brand-300 group-hover:text-slate-950 transition-all">
+                    <i data-lucide="arrow-big-left" class="w-4 h-4"></i>
+                  </div>
+                </div>
+
+                <!-- Card 5: 2019-2020 -->
+                <div class="relative group order-5">
+                  <div
+                    class="bg-dark-card border border-dark-border hover:border-brand-500/40 p-6  rounded-2xl transition-all group-hover:-translate-y-1 overflow-hidden relative">
+                    <!-- Subtle background glow -->
+                    <div
+                      class="absolute -right-40 -top-40 w-80 h-80 bg-brand-500/5 rounded-full blur-3xl pointer-events-none group-hover:bg-brand-500/10 transition-all">
+                    </div>
+                    <div class="flex items-center justify-between mb-2">
+                      <span
+                        class="text-xs font-mono font-medium px-2.5 py-0.5 rounded bg-brand-500/10 text-brand-300 border border-brand-500/20">2019
+                        – 2020</span>
+                      <span class="text-[11px] text-slate-400">Creative Agency</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white group-hover:text-brand-300 transition-colors">Creative Designer
+                    </h3>
+                    <h4 class="text-sm font-semibold text-teal-400 mb-3">Zigzag Indonesia</h4>
+                    <ul class="list-disc pl-4 flex flex-col gap-1 text-xs sm:text-sm text-slate-400 leading-relaxed">
+                      <li>Develop creative visual assets for internal and client projects</li>
+                      <li>Collaborate with marketing teams to deliver engaging visual content</li>
+                      <li>Work with operational teams to fulfill client event requirements</li>
+                      <li>Design compelling pitch decks to attract potential clients</li>
+                    </ul>
+                  </div>
+                  <!-- Central Node 5 -->
+                  <div
+                    class="timeline-node-l w-8 h-8 rounded-full bg-[#0f141f] border-2 border-brand-300 hidden md:flex items-center justify-center text-brand-300 shadow-md group-hover:bg-brand-300 group-hover:text-slate-950 transition-all">
+                    <i data-lucide="arrow-big-left" class="w-4 h-4"></i>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- RIGHT COLUMN (Cards 2, 4, 6) with top stagger offset -->
+              <div class="timeline-right-column contents md:block md:space-y-8">
+
+                <!-- Card 2: 2022-2023 -->
+                <div class="relative group order-2">
+                  <!-- Central Node 2 -->
+                  <div
+                    class="timeline-node-r w-8 h-8 rounded-full bg-[#0f141f] border-2 border-brand-300 hidden md:flex items-center justify-center text-brand-300 shadow-md group-hover:bg-brand-300 group-hover:text-slate-950 transition-all">
+                    <i data-lucide="arrow-big-right" class="w-4 h-4"></i>
+                  </div>
+                  <div
+                    class="bg-dark-card border border-dark-border hover:border-brand-500/40 p-6 rounded-2xl transition-all group-hover:-translate-y-1 overflow-hidden relative">
+                    <!-- Subtle background glow -->
+                    <div
+                      class="absolute -right-40 -top-40 w-80 h-80 bg-brand-500/5 rounded-full blur-3xl pointer-events-none group-hover:bg-brand-500/10 transition-all">
+                    </div>
+                    <div class="flex items-center justify-between mb-2">
+                      <span
+                        class="text-xs font-mono font-medium px-2.5 py-0.5 rounded bg-brand-500/10 text-brand-300 border border-brand-500/20">2022
+                        – 2023</span>
+                      <span class="text-[11px] text-slate-400">Creative Agency</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white group-hover:text-brand-300 transition-colors">Creative Designer
+                    </h3>
+                    <h4 class="text-sm font-semibold text-brand-300 mb-3">Petik Eshan Abadi</h4>
+                    <ul class="list-disc pl-4 flex flex-col gap-1 text-xs sm:text-sm text-slate-400 leading-relaxed">
+                      <li>Develop creative design concepts in collaboration with clients</li>
+                      <li>Deliver visual assets aligned with client brand guidelines</li>
+                      <li>Collaborate with marketing teams to deliver engaging visual content</li>
+                      <li>Work with operational teams to fulfill client event requirements</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <!-- Card 4: 2020 -->
+                <div class="relative group order-4">
+                  <!-- Central Node 4 -->
+                  <div
+                    class="timeline-node-r w-8 h-8 rounded-full bg-[#0f141f] border-2 border-brand-300 hidden md:flex items-center justify-center text-brand-300 shadow-md group-hover:bg-brand-300 group-hover:text-slate-950 transition-all">
+                    <i data-lucide="arrow-big-right" class="w-4 h-4"></i>
+                  </div>
+                  <div
+                    class="bg-dark-card border border-dark-border hover:border-brand-500/40 p-6 rounded-2xl transition-all group-hover:-translate-y-1 overflow-hidden relative">
+                    <!-- Subtle background glow -->
+                    <div
+                      class="absolute -right-40 -top-40 w-80 h-80 bg-brand-500/5 rounded-full blur-3xl pointer-events-none group-hover:bg-brand-500/10 transition-all">
+                    </div>
+                    <div class="flex items-center justify-between mb-2">
+                      <span
+                        class="text-xs font-mono font-medium px-2.5 py-0.5 rounded bg-brand-500/10 text-brand-300 border border-brand-500/20">2020</span>
+                      <span class="text-[11px] text-slate-400">Freelance</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white group-hover:text-brand-300 transition-colors">Graphic Designer
+                    </h3>
+                    <h4 class="text-sm font-semibold text-brand-300 mb-3">Yayasan Del</h4>
+                    <ul class="list-disc pl-4 flex flex-col gap-1 text-xs sm:text-sm text-slate-400 leading-relaxed">
+                      <li>Develop creative concepts for corporate social media</li>
+                      <li>Create diverse visual assets aligned with internal brand guidelines</li>
+                      <li>Collaborate with marketing teams to make impactful designs</li>
+                      <li>Coordinate with operational teams to support event execution</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <!-- Card 6: 2015-2019 -->
+                <div class="relative group order-6">
+                  <!-- Central Node 6 -->
+                  <div
+                    class="timeline-node-r w-8 h-8 rounded-full bg-[#0f141f] border-2 border-brand-300 hidden md:flex items-center justify-center text-brand-300 shadow-md group-hover:bg-brand-300 group-hover:text-slate-950 transition-all">
+                    <i data-lucide="arrow-big-right" class="w-4 h-4"></i>
+                  </div>
+                  <div
+                    class="bg-dark-card border border-dark-border hover:border-brand-500/40 p-6 rounded-2xl transition-all group-hover:-translate-y-1 overflow-hidden relative">
+                    <!-- Subtle background glow -->
+                    <div
+                      class="absolute -right-40 -top-40 w-80 h-80 bg-brand-500/5 rounded-full blur-3xl pointer-events-none group-hover:bg-brand-500/10 transition-all">
+                    </div>
+                    <div class="flex items-center justify-between mb-2">
+                      <span
+                        class="text-xs font-mono font-medium px-2.5 py-0.5 rounded bg-brand-500/10 text-brand-300 border border-brand-500/20">2015
+                        – 2019</span>
+                      <span class="text-[11px] text-slate-400">Government</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white group-hover:text-brand-300 transition-colors">Junior Graphic
+                      Designer
+                    </h3>
+                    <h4 class="text-sm font-semibold text-brand-300 mb-3">Minister of Public Works and Housing</h4>
+                    <ul class="list-disc pl-4 flex flex-col gap-1 text-xs sm:text-sm text-slate-400 leading-relaxed">
+                      <li>Create daily infographics for internal and external publications</li>
+                      <li>Design creative promotional billboards for internal and external events</li>
+                      <li>Develop engaging digital content for the internal corporate website</li>
+                      <li>Design and oversee the production of internal exhibition materials</li>
+                    </ul>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!--- ================= MOBILE CHRONOLOGICAL TIMELINE (< 768px) ================= -->
+
+          </div>
+
+        </div>
+      </section>
+      <!-- /include -->
+    </div>
 
     <!-- 6. Portfolio Showcase Section -->
-    <div id="portfolio-container"></div>
+    <div id="portfolio-container">
+      <!-- include: sections/portfolio.html -->
+      <!-- ========================================================
+             6. PORTFOLIO / SHOWCASE (INTERACTIVE CATEGORIES & MODAL)
+             ======================================================== -->
+      <section id="portfolio" class="py-16 scroll-mt-4 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+          <!-- Section Header -->
+          <div class="text-center max-w-3xl mx-auto mb-12">
+            <div
+              class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-tint border border-brand-500/40 text-brand-300 text-xs font-semibold uppercase tracking-wider mb-3">
+              <span>Projects</span>
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-display font-bold text-white tracking-tight">
+              Curated Designs
+            </h2>
+            <p class="mt-3 text-sm sm:text-base text-slate-400">
+              Exploring my curated designs during work and personal projects.
+            </p>
+          </div>
+
+          <div class="flex flex-col items-stretch sm:flex-row sm:items-center sm:justify-between gap-3 mb-3">
+            <!-- Category Filter Tabs -->
+            <div class="flex flex-wrap sm:flex-nowrap items-center min-w-0 flex-1 gap-2 sm:overflow-x-auto no-scrollbar">
+              <button
+                class="filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap"
+                data-filter="all">
+                All <span class="ml-1 text-[11px] opacity-70">(15)</span>
+              </button>
+              <button
+                class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap"
+                data-filter="branding">
+                Brand Identity <span class="ml-1 text-[11px] opacity-70">(3)</span>
+              </button>
+              <button
+                class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap"
+                data-filter="product-event">
+                Product & Event <span class="ml-1 text-[11px] opacity-70">(5)</span>
+              </button>
+              <button
+                class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap"
+                data-filter="ui-design">
+                UI Design <span class="ml-1 text-[11px] opacity-70">(2)</span>
+              </button>
+              <button
+                class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap"
+                data-filter="logo">
+                Logo Design <span class="ml-1 text-[11px] opacity-70">(5)</span>
+              </button>
+            </div>
+
+            <div class="flex self-end sm:self-auto shrink-0 gap-2">
+              <button type="button" id="portfolio-prev" aria-label="Previous projects" aria-controls="portfolio-grid"
+                class="grid place-items-center w-11 h-11 rounded-full border border-dark-border bg-dark-card text-white hover:border-brand-500 disabled:opacity-30 disabled:cursor-default">
+                <i data-lucide="chevron-left" class="w-5 h-5"></i>
+              </button>
+              <button type="button" id="portfolio-next" aria-label="Next projects" aria-controls="portfolio-grid"
+                class="grid place-items-center w-11 h-11 rounded-full border border-dark-border bg-dark-card text-white hover:border-brand-500 disabled:opacity-30 disabled:cursor-default">
+                <i data-lucide="chevron-right" class="w-5 h-5"></i>
+              </button>
+            </div>
+          </div>
+          <div id="portfolio-grid" tabindex="0" role="region" aria-label="Portfolio projects"
+            class="grid grid-flow-col auto-cols-[100%] md:auto-cols-[calc((100%_-_2rem)/2)] lg:auto-cols-[calc((100%_-_4rem)/3)] gap-6 sm:gap-8 overflow-x-auto snap-x snap-mandatory py-3 no-scrollbar">
+
+            <!-- 1. RESTORE (UNDP Indonesia) -->
+            <div class="portfolio-item group" data-category="branding" data-title="RESTORE Project"
+              data-year="2022" data-client="UNDP Indonesia"
+              data-desc="UNDP Indonesia is implementing the Response towards COVID-19 Resilience(RESTORE) Project to respond to the COVID-19 crisis in Indonesia. The project's main objective is to support the Government of Indonesia (GoI) in responding to its immediate needs, through improved health systems and its longer COVID-19 economic recovery. In this project, we designed a visual identity that is hopeful, bold, and inclusive, applied across a range of educational materials, infographics, and publications for international development partners.this project, we designed a visual identity that is hopeful, bold, and inclusive, applied across a range of educational materials, infographics, and publications for international development partners."
+              data-thumbnail="assets/thumbnails/thumbnail-01.svg"
+              data-thumbnail-light="assets/thumbnails/thumbnail-01-light.svg"
+              data-detail-image="assets/webp/detail porto visual identity-01.webp">
+              <div
+                class="portfolio-card bg-dark-card/90 border border-dark-border hover:border-brand-500/40 rounded-3xl p-4 sm:p-5 flex flex-col h-full cursor-pointer project-trigger transition-colors duration-200">
+
+                <!-- Mockup Visual Thumbnail (600x400) -->
+                <div
+                  class="w-full aspect-[3/2] rounded-2xl overflow-hidden bg-[#131926] border border-white/5 relative flex items-center justify-center">
+
+                  <!-- Thumbnail Placeholder indicating recommended upload size -->
+                  <div class="flex flex-col items-center justify-center text-center p-4 select-none">
+                    <i data-lucide="image" class="w-6 h-6 text-slate-500/50 mb-1.5"></i>
+                    <span class="text-xs sm:text-sm font-medium text-slate-300">thumbnail image</span>
+                    <span class="text-[11px] font-mono text-slate-500 mt-0.5">(600x400)</span>
+                  </div>
+
+                  <!-- Top-Right Diagonal Arrow Badge -->
+                  <div
+                    class="absolute top-3 right-3 w-7 h-7 rounded-full bg-transparent
+                     backdrop-blur-md border group-hover:bg-brand-500 border-white group-hover:border-[#0f141f] text-white flex items-center justify-center group-hover:text-[#0f141f] transition-colors">
+                    <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                  </div>
+                </div>
+
+                <!-- Card Body Content -->
+                <div class="mt-4 flex-1 flex flex-col justify-between">
+                  <div>
+                    <h3 class="font-display font-bold text-lg text-white group-hover:text-brand-300 transition-colors">
+                      RESTORE Project
+                    </h3>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1.5 leading-relaxed line-clamp-2">
+                      Project responding to COVID-19 crisis and public economic resilience recovery.
+                    </p>
+                  </div>
+
+                  <!-- Divider & Footer Row -->
+                  <div class="pt-4 mt-4 border-t border-dark-border/60 flex items-center justify-between">
+                    <!-- Tag Category Pill -->
+                    <span
+                      class="inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] bg-dark-surface border border-dark-border text-slate-300">
+                      Brand Identity
+                    </span>
+                    <!-- Project Detail Action -->
+                    <span
+                      class="inline-flex items-center gap-1 text-xs font-semibold text-slate-200 group-hover:text-brand-300 transition-colors">
+                      Project Detail <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                    </span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- 2. #TAYTB Fest (OCBC NISP) -->
+            <div class="portfolio-item group" data-category="product-event" data-title="#TAYTB Fest"
+              data-year="2020" data-client="OCBC NISP Bank"
+              data-desc="Largest financial literacy festival titled 'Tidak Ada Yang Tidak Bisa' (Nothing Is Impossible) presented by OCBC NISP Bank. This event held at Tribrata Hall. Designed a youthful, dynamic, energetic visual identity system applied to stage backdrops, digital promotions, signage, and merchandise. The main goal is to drastically improve financial literacy and inclusion among Indonesian Millennials and Gen Z."
+              data-thumbnail="assets/thumbnails/thumbnail-12.svg"
+              data-thumbnail-light="assets/thumbnails/thumbnail-12-light.svg"
+              data-detail-image="assets/webp/detail porto event taytb-01.webp">
+              <div
+                class="portfolio-card bg-dark-card/90 border border-dark-border hover:border-brand-500/40 rounded-3xl p-4 sm:p-5 flex flex-col h-full cursor-pointer project-trigger transition-colors duration-200">
+
+                <!-- Mockup Visual Thumbnail (600x400) -->
+                <div
+                  class="w-full aspect-[3/2] rounded-2xl overflow-hidden bg-[#131926] border border-white/5 relative flex items-center justify-center">
+
+                  <!-- Thumbnail Placeholder indicating recommended upload size -->
+                  <div class="flex flex-col items-center justify-center text-center p-4 select-none">
+                    <i data-lucide="image" class="w-6 h-6 text-slate-500/50 mb-1.5"></i>
+                    <span class="text-xs sm:text-sm font-medium text-slate-300">thumbnail image</span>
+                    <span class="text-[11px] font-mono text-slate-500 mt-0.5">(600x400)</span>
+                  </div>
+
+                  <!-- Top-Right Diagonal Arrow Badge -->
+                  <div
+                    class="absolute top-3 right-3 w-7 h-7 rounded-full bg-transparent
+                     backdrop-blur-md border group-hover:bg-brand-500 border-white group-hover:border-[#0f141f] text-white flex items-center justify-center group-hover:text-[#0f141f] transition-colors">
+                    <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                  </div>
+                </div>
+
+                <!-- Card Body Content -->
+                <div class="mt-4 flex-1 flex flex-col justify-between">
+                  <div>
+                    <h3 class="font-display font-bold text-lg text-white group-hover:text-brand-300 transition-colors">
+                      #TAYTB Fest
+                    </h3>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1.5 leading-relaxed line-clamp-2">
+                      Largest financial literacy festival titled "Tidak Ada Yang Tidak Bisa" (Nothing Is Impossible).
+                    </p>
+                  </div>
+
+                  <!-- Divider & Footer Row -->
+                  <div class="pt-4 mt-4 border-t border-dark-border/60 flex items-center justify-between">
+                    <!-- Tag Category Pill -->
+                    <span
+                      class="inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] bg-dark-surface border border-dark-border text-slate-300">
+                      Product & Event
+                    </span>
+                    <!-- Project Detail Action -->
+                    <span
+                      class="inline-flex items-center gap-1 text-xs font-semibold text-slate-200 group-hover:text-brand-300 transition-colors">
+                      Project Detail <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                    </span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- 14. Astro Logo Design -->
+            <div class="portfolio-item group" data-category="logo" data-title="Astro Net"
+              data-year="2022" data-client="Astro Net"
+              data-desc="Astro Net is an internet service provider dedicated to delivering fast, stable, and reliable connectivity for individuals, households, and businesses. With a focus on seamless digital experiences, the brand aims to empower people to work, learn, communicate, and enjoy entertainment without limitations. Driven by innovation and customer satisfaction, Astro Net positions itself as a modern and trusted connectivity partner. The brand embraces the evolving digital landscape, connecting people to endless possibilities and supporting a more connected future."
+              data-thumbnail="assets/thumbnails/thumbnail-08.svg"
+              data-thumbnail-light="assets/thumbnails/thumbnail-08-light.svg"
+              data-detail-image="assets/webp/detail porto logo-02.webp">
+              <div
+                class="portfolio-card bg-dark-card/90 border border-dark-border hover:border-brand-500/40 rounded-3xl p-4 sm:p-5 flex flex-col h-full cursor-pointer project-trigger transition-colors duration-200">
+
+                <!-- Mockup Visual Thumbnail (600x400) -->
+                <div
+                  class="w-full aspect-[3/2] rounded-2xl overflow-hidden bg-[#131926] border border-white/5 relative flex items-center justify-center">
+
+                  <!-- Thumbnail Placeholder indicating recommended upload size -->
+                  <div class="flex flex-col items-center justify-center text-center p-4 select-none">
+                    <i data-lucide="image" class="w-6 h-6 text-slate-500/50 mb-1.5"></i>
+                    <span class="text-xs sm:text-sm font-medium text-slate-300">thumbnail image</span>
+                    <span class="text-[11px] font-mono text-slate-500 mt-0.5">(600x400)</span>
+                  </div>
+
+                  <!-- Top-Right Diagonal Arrow Badge -->
+                  <div
+                    class="absolute top-3 right-3 w-7 h-7 rounded-full bg-transparent
+                     backdrop-blur-md border group-hover:bg-brand-500 border-white group-hover:border-[#0f141f] text-white flex items-center justify-center group-hover:text-[#0f141f] transition-colors">
+                    <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                  </div>
+                </div>
+
+                <!-- Card Body Content -->
+                <div class="mt-4 flex-1 flex flex-col justify-between">
+                  <div>
+                    <h3 class="font-display font-bold text-lg text-white group-hover:text-brand-300 transition-colors">
+                      Astro Net
+                    </h3>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1.5 leading-relaxed line-clamp-2">
+                      An internet service provider to support all your digital needs.
+                    </p>
+                  </div>
+
+                  <!-- Divider & Footer Row -->
+                  <div class="pt-4 mt-4 border-t border-dark-border/60 flex items-center justify-between">
+                    <!-- Tag Category Pill -->
+                    <span
+                      class="inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] bg-dark-surface border border-dark-border text-slate-300">
+                      Logo Design
+                    </span>
+                    <!-- Project Detail Action -->
+                    <span
+                      class="inline-flex items-center gap-1 text-xs font-semibold text-slate-200 group-hover:text-brand-300 transition-colors">
+                      Project Detail <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                    </span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- 3. 90th Anniversary Optik Tunggal -->
+            <div class="portfolio-item group" data-category="product-event" data-title="90th Anniversary Optik Tunggal"
+              data-year="2020" data-client="Optik Tunggal"
+              data-desc="The 90th Anniversary of Optik Tunggal is a milestone celebration honoring nine decades of dedication, innovation, and excellence in the optical industry. This event held at the Grand Ballroom, The Ritz-Carlton Pacific Place Jakarta. The event reflects the brand's remarkable journey in providing quality eyewear and professional eye care services across generations in Indonesia. Designed the elegant gold-themed 90th anniversary logo, luxury invitations, stage backdrop, commemorative book, and ballroom visual displays to celebrate its rich heritage while embracing the future, the event brings together elegance, appreciation, and meaningful experiences. This special occasion represents Optik Tunggal's enduring commitment to building trust, strengthening relationships, and inspiring a clearer vision for generations to come."
+              data-thumbnail="assets/thumbnails/thumbnail-14.svg"
+              data-thumbnail-light="assets/thumbnails/thumbnail-14-light.svg"
+              data-detail-image="assets/webp/detail porto event optik tunggal-01.webp">
+              <div
+                class="portfolio-card bg-dark-card/90 border border-dark-border hover:border-brand-500/40 rounded-3xl p-4 sm:p-5 flex flex-col h-full cursor-pointer project-trigger transition-colors duration-200">
+
+                <!-- Mockup Visual Thumbnail (600x400) -->
+                <div
+                  class="w-full aspect-[3/2] rounded-2xl overflow-hidden bg-[#131926] border border-white/5 relative flex items-center justify-center">
+
+                  <!-- Thumbnail Placeholder indicating recommended upload size -->
+                  <div class="flex flex-col items-center justify-center text-center p-4 select-none">
+                    <i data-lucide="image" class="w-6 h-6 text-slate-500/50 mb-1.5"></i>
+                    <span class="text-xs sm:text-sm font-medium text-slate-300">thumbnail image</span>
+                    <span class="text-[11px] font-mono text-slate-500 mt-0.5">(600x400)</span>
+                  </div>
+
+                  <!-- Top-Right Diagonal Arrow Badge -->
+                  <div
+                    class="absolute top-3 right-3 w-7 h-7 rounded-full bg-transparent
+                     backdrop-blur-md border group-hover:bg-brand-500 border-white group-hover:border-[#0f141f] text-white flex items-center justify-center group-hover:text-[#0f141f] transition-colors">
+                    <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                  </div>
+                </div>
+
+                <!-- Card Body Content -->
+                <div class="mt-4 flex-1 flex flex-col justify-between">
+                  <div>
+                    <h3 class="font-display font-bold text-lg text-white group-hover:text-brand-300 transition-colors">
+                      90th Aniversary Optik Tunggal
+                    </h3>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1.5 leading-relaxed line-clamp-2">
+                      Optik Tunggal's 90th anniversary celebration at The Ritz-Carlton Pacific Place Grand Ballroom.
+                    </p>
+                  </div>
+
+                  <!-- Divider & Footer Row -->
+                  <div class="pt-4 mt-4 border-t border-dark-border/60 flex items-center justify-between">
+                    <!-- Tag Category Pill -->
+                    <span
+                      class="inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] bg-dark-surface border border-dark-border text-slate-300">
+                      Product & Event
+                    </span>
+                    <!-- Project Detail Action -->
+                    <span
+                      class="inline-flex items-center gap-1 text-xs font-semibold text-slate-200 group-hover:text-brand-300 transition-colors">
+                      Project Detail <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                    </span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- 4. Gerakan Indonesia Bersih -->
+            <div class="portfolio-item group" data-category="product-event" data-title="Gerakan Indonesia Bersih"
+              data-year="2019"
+              data-client="Coordinating Ministry for Maritime and Investment Affairs" data-role="Graphic Designer"
+              data-desc="Gerakan Indonesia Bersih is an environmental initiative dedicated to raising public awareness about cleanliness, waste management, and environmental sustainability. The event encourages communities to actively participate in creating a cleaner, healthier, and more sustainable Indonesia through collective action and responsible everyday habits. With a spirit of collaboration and social responsibility, the event serves as a platform to inspire positive behavioral change and strengthen public commitment to environmental preservation. Gerakan Indonesia Bersih embodies a shared vision of building a greener Indonesia for present and future generations. Developed a visual identity encouraging concrete action in waste management, ocean awareness, and environmental conservation for urban communities and youth."
+              data-thumbnail="assets/thumbnails/thumbnail-19.svg"
+              data-thumbnail-light="assets/thumbnails/thumbnail-19-light.svg"
+              data-detail-image="assets/webp/detail porto product gib-01.webp">
+              <div
+                class="portfolio-card bg-dark-card/90 border border-dark-border hover:border-brand-500/40 rounded-3xl p-4 sm:p-5 flex flex-col h-full cursor-pointer project-trigger transition-colors duration-200">
+
+                <!-- Mockup Visual Thumbnail (600x400) -->
+                <div
+                  class="w-full aspect-[3/2] rounded-2xl overflow-hidden bg-[#131926] border border-white/5 relative flex items-center justify-center">
+
+                  <!-- Thumbnail Placeholder indicating recommended upload size -->
+                  <div class="flex flex-col items-center justify-center text-center p-4 select-none">
+                    <i data-lucide="image" class="w-6 h-6 text-slate-500/50 mb-1.5"></i>
+                    <span class="text-xs sm:text-sm font-medium text-slate-300">thumbnail image</span>
+                    <span class="text-[11px] font-mono text-slate-500 mt-0.5">(600x400)</span>
+                  </div>
+
+                  <!-- Top-Right Diagonal Arrow Badge -->
+                  <div
+                    class="absolute top-3 right-3 w-7 h-7 rounded-full bg-transparent
+                     backdrop-blur-md border group-hover:bg-brand-500 border-white group-hover:border-[#0f141f] text-white flex items-center justify-center group-hover:text-[#0f141f] transition-colors">
+                    <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                  </div>
+                </div>
+
+                <!-- Card Body Content -->
+                <div class="mt-4 flex-1 flex flex-col justify-between">
+                  <div>
+                    <h3 class="font-display font-bold text-lg text-white group-hover:text-brand-300 transition-colors">
+                      Gerakan Indonesia Bersih
+                    </h3>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1.5 leading-relaxed line-clamp-2">
+                      A bold environmental campaign for a cleaner Indonesia
+                    </p>
+                  </div>
+
+                  <!-- Divider & Footer Row -->
+                  <div class="pt-4 mt-4 border-t border-dark-border/60 flex items-center justify-between">
+                    <!-- Tag Category Pill -->
+                    <span
+                      class="inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] bg-dark-surface border border-dark-border text-slate-300">
+                      Product & Event
+                    </span>
+                    <!-- Project Detail Action -->
+                    <span
+                      class="inline-flex items-center gap-1 text-xs font-semibold text-slate-200 group-hover:text-brand-300 transition-colors">
+                      Project Detail <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                    </span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- 5. 90th Birthday Utomo Josodirdjo -->
+            <div class="portfolio-item group" data-category="product-event" data-title="90th Birthday Utomo Josodirdjo"
+              data-year="2019" data-client="SGV Utomo & Co"
+              data-desc="Utomo Josodirdjo is a modern accounting pioneer and founder of SGV Utomo & Co (precursor to Arthur Andersen / EY Indonesia). This 90th birthday celebration is a special occasion honoring nine decades of an extraordinary life, celebrating his remarkable achievements, dedication, and enduring legacy. The event serves as a heartfelt tribute to his inspiring journey and the values he has passed down through generations. Designed with an elegant and sophisticated atmosphere, the celebration brings together family, friends, and distinguished guests in a meaningful moment of appreciation and togetherness. Every element reflects the warmth, gratitude, and timeless significance of this remarkable milestone. At this event he also launched memoir book. Designed the visual aesthetics for stage branding, signage, backdrop, and VIP souvenirs."
+              data-thumbnail="assets/thumbnails/thumbnail-13.svg"
+              data-thumbnail-light="assets/thumbnails/thumbnail-13-light.svg"
+              data-detail-image="assets/webp/detail porto event utomo-01.webp">
+              <div
+                class="portfolio-card bg-dark-card/90 border border-dark-border hover:border-brand-500/40 rounded-3xl p-4 sm:p-5 flex flex-col h-full cursor-pointer project-trigger transition-colors duration-200">
+
+                <!-- Mockup Visual Thumbnail (600x400) -->
+                <div
+                  class="w-full aspect-[3/2] rounded-2xl overflow-hidden bg-[#131926] border border-white/5 relative flex items-center justify-center">
+
+                  <!-- Thumbnail Placeholder indicating recommended upload size -->
+                  <div class="flex flex-col items-center justify-center text-center p-4 select-none">
+                    <i data-lucide="image" class="w-6 h-6 text-slate-500/50 mb-1.5"></i>
+                    <span class="text-xs sm:text-sm font-medium text-slate-300">thumbnail image</span>
+                    <span class="text-[11px] font-mono text-slate-500 mt-0.5">(600x400)</span>
+                  </div>
+
+                  <!-- Top-Right Diagonal Arrow Badge -->
+                  <div
+                    class="absolute top-3 right-3 w-7 h-7 rounded-full bg-transparent
+                     backdrop-blur-md border group-hover:bg-brand-500 border-white group-hover:border-[#0f141f] text-white flex items-center justify-center group-hover:text-[#0f141f] transition-colors">
+                    <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                  </div>
+                </div>
+
+                <!-- Card Body Content -->
+                <div class="mt-4 flex-1 flex flex-col justify-between">
+                  <div>
+                    <h3 class="font-display font-bold text-lg text-white group-hover:text-brand-300 transition-colors">
+                      90th Birthday Utomo Josodirdjo
+                    </h3>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1.5 leading-relaxed line-clamp-2">
+                      Utomo Josodirdjo's 90th birthday celebration and historic memoir book launch.
+                    </p>
+                  </div>
+
+                  <!-- Divider & Footer Row -->
+                  <div class="pt-4 mt-4 border-t border-dark-border/60 flex items-center justify-between">
+                    <!-- Tag Category Pill -->
+                    <span
+                      class="inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] bg-dark-surface border border-dark-border text-slate-300">
+                      Product & Event
+                    </span>
+                    <!-- Project Detail Action -->
+                    <span
+                      class="inline-flex items-center gap-1 text-xs font-semibold text-slate-200 group-hover:text-brand-300 transition-colors">
+                      Project Detail <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                    </span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- 6. BPSDM Ministry of Public Works Event & Materials -->
+            <div class="portfolio-item group" data-category="product-event" data-title="BPSDM Kementerian PU"
+              data-year="2023 - 2025"
+              data-client="Ministry of Public Works" data-role="Lead Visual Specialist"
+              data-desc="Comprehensive design for Human Resources Development Agency (BPSDM) of the Ministry of Public Works, across both digital and physical formats. Designed communication collaterals, promotional materials, souvenirs, and other branded assets to support institutional activities and strengthen visual identity. In the digital format, my responsibilities included creating social media content, producing engaging video reels, and designing educational and training materials for employees across the Ministry of Public Works. Through a combination of creativity and visual communication, I supported institutional communication, knowledge sharing, and human resource development."
+              data-thumbnail="assets/thumbnails/thumbnail-02.svg"
+              data-thumbnail-light="assets/thumbnails/thumbnail-02-light.svg"
+              data-detail-image="assets/webp/detail porto product pu-01.webp">
+              <div
+                class="portfolio-card bg-dark-card/90 border border-dark-border hover:border-brand-500/40 rounded-3xl p-4 sm:p-5 flex flex-col h-full cursor-pointer project-trigger transition-colors duration-200">
+
+                <!-- Mockup Visual Thumbnail (600x400) -->
+                <div
+                  class="w-full aspect-[3/2] rounded-2xl overflow-hidden bg-[#131926] border border-white/5 relative flex items-center justify-center">
+
+                  <!-- Thumbnail Placeholder indicating recommended upload size -->
+                  <div class="flex flex-col items-center justify-center text-center p-4 select-none">
+                    <i data-lucide="image" class="w-6 h-6 text-slate-500/50 mb-1.5"></i>
+                    <span class="text-xs sm:text-sm font-medium text-slate-300">thumbnail image</span>
+                    <span class="text-[11px] font-mono text-slate-500 mt-0.5">(600x400)</span>
+                  </div>
+
+                  <!-- Top-Right Diagonal Arrow Badge -->
+                  <div
+                    class="absolute top-3 right-3 w-7 h-7 rounded-full bg-transparent
+                     backdrop-blur-md border group-hover:bg-brand-500 border-white group-hover:border-[#0f141f] text-white flex items-center justify-center group-hover:text-[#0f141f] transition-colors">
+                    <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                  </div>
+                </div>
+
+                <!-- Card Body Content -->
+                <div class="mt-4 flex-1 flex flex-col justify-between">
+                  <div>
+                    <h3 class="font-display font-bold text-lg text-white group-hover:text-brand-300 transition-colors">
+                      BPSDM Kementerian PU
+                    </h3>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1.5 leading-relaxed line-clamp-2">
+                      Human Resources Development Agency one of department from Ministry of Public Works.
+                    </p>
+                  </div>
+
+                  <!-- Divider & Footer Row -->
+                  <div class="pt-4 mt-4 border-t border-dark-border/60 flex items-center justify-between">
+                    <!-- Tag Category Pill -->
+                    <span
+                      class="inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] bg-dark-surface border border-dark-border text-slate-300">
+                      Product & Event
+                    </span>
+                    <!-- Project Detail Action -->
+                    <span
+                      class="inline-flex items-center gap-1 text-xs font-semibold text-slate-200 group-hover:text-brand-300 transition-colors">
+                      Project Detail <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                    </span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- 7. Chill Drinks (@chilldrink.official) -->
+            <div class="portfolio-item group" data-category="branding" data-title="Chill Drinks"
+              data-year="2018" data-client="Chill Drinks"
+              data-desc="A contemporary beverage brand that offers refreshing and flavorful drinks inspired by modern lifestyles. With a youthful and approachable identity, the brand aims to make everyday moments more enjoyable through delicious beverages that appeal to a wide range of consumers. Embracing a fresh, playful, and modern personality, Chill Drinks combines an engaging visual identity with a casual drinking experience. The brand encourages customers to unwind, take a break, and enjoy the simple pleasure of a refreshing drink anytime, anywhere. Built an appetizing brand identity for a trendy flavorful drinks and coffee cafe through bright pastel Instagram feeds, digital menus, daily promo stories, and cup packaging."
+              data-thumbnail="assets/thumbnails/thumbnail-16.svg"
+              data-thumbnail-light="assets/thumbnails/thumbnail-16-light.svg"
+              data-detail-image="assets/webp/detail porto visual identity-03.webp">
+              <div
+                class="portfolio-card bg-dark-card/90 border border-dark-border hover:border-brand-500/40 rounded-3xl p-4 sm:p-5 flex flex-col h-full cursor-pointer project-trigger transition-colors duration-200">
+
+                <!-- Mockup Visual Thumbnail (600x400) -->
+                <div
+                  class="w-full aspect-[3/2] rounded-2xl overflow-hidden bg-[#131926] border border-white/5 relative flex items-center justify-center">
+
+                  <!-- Thumbnail Placeholder indicating recommended upload size -->
+                  <div class="flex flex-col items-center justify-center text-center p-4 select-none">
+                    <i data-lucide="image" class="w-6 h-6 text-slate-500/50 mb-1.5"></i>
+                    <span class="text-xs sm:text-sm font-medium text-slate-300">thumbnail image</span>
+                    <span class="text-[11px] font-mono text-slate-500 mt-0.5">(600x400)</span>
+                  </div>
+
+                  <!-- Top-Right Diagonal Arrow Badge -->
+                  <div
+                    class="absolute top-3 right-3 w-7 h-7 rounded-full bg-transparent
+                     backdrop-blur-md border group-hover:bg-brand-500 border-white group-hover:border-[#0f141f] text-white flex items-center justify-center group-hover:text-[#0f141f] transition-colors">
+                    <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                  </div>
+                </div>
+
+                <!-- Card Body Content -->
+                <div class="mt-4 flex-1 flex flex-col justify-between">
+                  <div>
+                    <h3 class="font-display font-bold text-lg text-white group-hover:text-brand-300 transition-colors">
+                      Chill Drinks
+                    </h3>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1.5 leading-relaxed line-clamp-2">
+                      A contemporary beverage brand, bringing refreshing drinks and moments of joy.
+                    </p>
+                  </div>
+
+                  <!-- Divider & Footer Row -->
+                  <div class="pt-4 mt-4 border-t border-dark-border/60 flex items-center justify-between">
+                    <!-- Tag Category Pill -->
+                    <span
+                      class="inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] bg-dark-surface border border-dark-border text-slate-300">
+                      Brand Identity
+                    </span>
+                    <!-- Project Detail Action -->
+                    <span
+                      class="inline-flex items-center gap-1 text-xs font-semibold text-slate-200 group-hover:text-brand-300 transition-colors">
+                      Project Detail <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                    </span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- 8. Royal Canin Booth UI (IIPE) -->
+            <div class="portfolio-item group" data-category="ui-design" data-title="Royal Canin - Booth Event"
+              data-year="2022" data-client="Royal Canin Indonesia"
+              data-desc="The Touchscreen UI at the Royal Canin booth during the Indonesian International Pet Expo (IIPE) is designed as an interactive medium that provides visitors with an engaging and informative experience. Through the digital touchscreen, visitors can explore various information about Royal Canin products, including nutritional options, specific pet health needs, and product recommendations tailored to their pets' unique characteristics. Featuring an intuitive, modern, and user-friendly interface, the touchscreen UI allows visitors to interact directly with the presented content. This interactive technology not only enhances visitor engagement within the booth but also reinforces Royal Canin's brand image as an innovative and educational brand committed to supporting the health and well-being of pets."
+              data-thumbnail="assets/thumbnails/thumbnail-04.svg"
+              data-thumbnail-light="assets/thumbnails/thumbnail-04-light.svg"
+              data-detail-image="assets/webp/detail porto ui-02.webp">
+              <div
+                class="portfolio-card bg-dark-card/90 border border-dark-border hover:border-brand-500/40 rounded-3xl p-4 sm:p-5 flex flex-col h-full cursor-pointer project-trigger transition-colors duration-200">
+
+                <!-- Mockup Visual Thumbnail (600x400) -->
+                <div
+                  class="w-full aspect-[3/2] rounded-2xl overflow-hidden bg-[#131926] border border-white/5 relative flex items-center justify-center">
+
+                  <!-- Thumbnail Placeholder indicating recommended upload size -->
+                  <div class="flex flex-col items-center justify-center text-center p-4 select-none">
+                    <i data-lucide="image" class="w-6 h-6 text-slate-500/50 mb-1.5"></i>
+                    <span class="text-xs sm:text-sm font-medium text-slate-300">thumbnail image</span>
+                    <span class="text-[11px] font-mono text-slate-500 mt-0.5">(600x400)</span>
+                  </div>
+
+                  <!-- Top-Right Diagonal Arrow Badge -->
+                  <div
+                    class="absolute top-3 right-3 w-7 h-7 rounded-full bg-transparent
+                     backdrop-blur-md border group-hover:bg-brand-500 border-white group-hover:border-[#0f141f] text-white flex items-center justify-center group-hover:text-[#0f141f] transition-colors">
+                    <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                  </div>
+                </div>
+
+                <!-- Card Body Content -->
+                <div class="mt-4 flex-1 flex flex-col justify-between">
+                  <div>
+                    <h3 class="font-display font-bold text-lg text-white group-hover:text-brand-300 transition-colors">
+                      Royal Canin - Booth Event
+                    </h3>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1.5 leading-relaxed line-clamp-2">
+                      Interactive UI design for Royal Canin exhibition booth at the Indonesian International Pet Expo.
+                    </p>
+                  </div>
+
+                  <!-- Divider & Footer Row -->
+                  <div class="pt-4 mt-4 border-t border-dark-border/60 flex items-center justify-between">
+                    <!-- Tag Category Pill -->
+                    <span
+                      class="inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] bg-dark-surface border border-dark-border text-slate-300">
+                      UI Design
+                    </span>
+                    <!-- Project Detail Action -->
+                    <span
+                      class="inline-flex items-center gap-1 text-xs font-semibold text-slate-200 group-hover:text-brand-300 transition-colors">
+                      Project Detail <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                    </span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- 9. Tupon Apps — Digital Payment UI -->
+            <div class="portfolio-item group" data-category="ui-design" data-title="Tupon Apps"
+              data-year="2022" data-client="Tupon Fintech"
+              data-desc="Designed the User Interface (UI) for Tuppon Apps, a mobile fintech application focused on delivering a seamless and convenient digital financial experience. The design process involved creating intuitive layouts and visual elements that help users navigate the application, access financial services, and manage their transactions efficiently. The UI design emphasizes a clean, modern, and user-friendly approach, balancing visual aesthetics with functionality. Through thoughtful layout composition, consistent design elements, and intuitive navigation, I aimed to create a smooth user experience while establishing a professional and trustworthy digital identity for Tuppon."
+              data-thumbnail="assets/thumbnails/thumbnail-15.svg"
+              data-thumbnail-light="assets/thumbnails/thumbnail-15-light.svg"
+              data-detail-image="assets/webp/detail porto ui-01.webp">
+              <div
+                class="portfolio-card bg-dark-card/90 border border-dark-border hover:border-brand-500/40 rounded-3xl p-4 sm:p-5 flex flex-col h-full cursor-pointer project-trigger transition-colors duration-200">
+
+                <!-- Mockup Visual Thumbnail (600x400) -->
+                <div
+                  class="w-full aspect-[3/2] rounded-2xl overflow-hidden bg-[#131926] border border-white/5 relative flex items-center justify-center">
+
+                  <!-- Thumbnail Placeholder indicating recommended upload size -->
+                  <div class="flex flex-col items-center justify-center text-center p-4 select-none">
+                    <i data-lucide="image" class="w-6 h-6 text-slate-500/50 mb-1.5"></i>
+                    <span class="text-xs sm:text-sm font-medium text-slate-300">thumbnail image</span>
+                    <span class="text-[11px] font-mono text-slate-500 mt-0.5">(600x400)</span>
+                  </div>
+
+                  <!-- Top-Right Diagonal Arrow Badge -->
+                  <div
+                    class="absolute top-3 right-3 w-7 h-7 rounded-full bg-transparent
+                     backdrop-blur-md border group-hover:bg-brand-500 border-white group-hover:border-[#0f141f] text-white flex items-center justify-center group-hover:text-[#0f141f] transition-colors">
+                    <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                  </div>
+                </div>
+
+                <!-- Card Body Content -->
+                <div class="mt-4 flex-1 flex flex-col justify-between">
+                  <div>
+                    <h3 class="font-display font-bold text-lg text-white group-hover:text-brand-300 transition-colors">
+                      Tupon Apps
+                    </h3>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1.5 leading-relaxed line-clamp-2">
+                      Fintech mobile UI design for digital payment services that is modern and highly accessible.
+                    </p>
+                  </div>
+
+                  <!-- Divider & Footer Row -->
+                  <div class="pt-4 mt-4 border-t border-dark-border/60 flex items-center justify-between">
+                    <!-- Tag Category Pill -->
+                    <span
+                      class="inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] bg-dark-surface border border-dark-border text-slate-300">
+                      UI Design
+                    </span>
+                    <!-- Project Detail Action -->
+                    <span
+                      class="inline-flex items-center gap-1 text-xs font-semibold text-slate-200 group-hover:text-brand-300 transition-colors">
+                      Project Detail <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                    </span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- 10. Microxleep Studio -->
+            <div class="portfolio-item group" data-category="branding" data-title="Microxleep Studio"
+              data-year="2025 - 2026" data-client="Microxleep Studio"
+              data-desc="Microxleep Studio is a creative brand I established, combining content creation, digital entertainment, and visual exploration. The brand operates a YouTube channel focused on Transformers toy reviews and unboxing, this content also distributed across Instagram and TikTok to reach a broader audience and engage with the toy enthusiast community. Beyond content creation, Microxleep Studio also explores digital art through Pandamorgana, an NFT collection featuring creatively designed panda-inspired characters. The collection combines distinctive visual styles, artistic expression, and digital ownership, offering collectors the opportunity to own unique digital artworks while expanding the brand's creative presence."
+              data-thumbnail="assets/thumbnails/thumbnail-17.svg"
+              data-thumbnail-light="assets/thumbnails/thumbnail-17-light.svg"
+              data-detail-image="assets/webp/detail porto visual identity-02.webp">
+              <div
+                class="portfolio-card bg-dark-card/90 border border-dark-border hover:border-brand-500/40 rounded-3xl p-4 sm:p-5 flex flex-col h-full cursor-pointer project-trigger transition-colors duration-200">
+
+                <!-- Mockup Visual Thumbnail (600x400) -->
+                <div
+                  class="w-full aspect-[3/2] rounded-2xl overflow-hidden bg-[#131926] border border-white/5 relative flex items-center justify-center">
+
+                  <!-- Thumbnail Placeholder indicating recommended upload size -->
+                  <div class="flex flex-col items-center justify-center text-center p-4 select-none">
+                    <i data-lucide="image" class="w-6 h-6 text-slate-500/50 mb-1.5"></i>
+                    <span class="text-xs sm:text-sm font-medium text-slate-300">thumbnail image</span>
+                    <span class="text-[11px] font-mono text-slate-500 mt-0.5">(600x400)</span>
+                  </div>
+
+                  <!-- Top-Right Diagonal Arrow Badge -->
+                  <div
+                    class="absolute top-3 right-3 w-7 h-7 rounded-full bg-transparent
+                     backdrop-blur-md border group-hover:bg-brand-500 border-white group-hover:border-[#0f141f] text-white flex items-center justify-center group-hover:text-[#0f141f] transition-colors">
+                    <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                  </div>
+                </div>
+
+                <!-- Card Body Content -->
+                <div class="mt-4 flex-1 flex flex-col justify-between">
+                  <div>
+                    <h3 class="font-display font-bold text-lg text-white group-hover:text-brand-300 transition-colors">
+                      Microxleep Studio
+                    </h3>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1.5 leading-relaxed line-clamp-2">
+                      Creative branding for Youtube, Tiktok, and Instagram and also design NFT assets.
+                    </p>
+                  </div>
+
+                  <!-- Divider & Footer Row -->
+                  <div class="pt-4 mt-4 border-t border-dark-border/60 flex items-center justify-between">
+                    <!-- Tag Category Pill -->
+                    <span
+                      class="inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] bg-dark-surface border border-dark-border text-slate-300">
+                      Brand Identity
+                    </span>
+                    <!-- Project Detail Action -->
+                    <span
+                      class="inline-flex items-center gap-1 text-xs font-semibold text-slate-200 group-hover:text-brand-300 transition-colors">
+                      Project Detail <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                    </span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- 12. Gaspol Logo Design -->
+            <div class="portfolio-item group" data-category="logo" data-title="Gaspol Energy"
+              data-year="2022" data-client="Gaspol Energy"
+              data-desc="Gaspol Energy is a startup specializing in the distribution of liquefied petroleum gas (LPG) for household needs. The brand aims to provide reliable, accessible, and efficient energy solutions, supporting everyday activities and ensuring convenience for households. With a modern and approachable brand identity, Gaspol Energy positions itself as a trusted energy distribution partner. By emphasizing accessibility, reliability, and customer-oriented service, the brand strives to simplify LPG distribution and meet the evolving energy needs of communities."
+              data-thumbnail="assets/thumbnails/thumbnail-09.svg"
+              data-thumbnail-light="assets/thumbnails/thumbnail-09-light.svg"
+              data-detail-image="assets/webp/detail porto logo-01.webp">
+              <div
+                class="portfolio-card bg-dark-card/90 border border-dark-border hover:border-brand-500/40 rounded-3xl p-4 sm:p-5 flex flex-col h-full cursor-pointer project-trigger transition-colors duration-200">
+
+                <!-- Mockup Visual Thumbnail (600x400) -->
+                <div
+                  class="w-full aspect-[3/2] rounded-2xl overflow-hidden bg-[#131926] border border-white/5 relative flex items-center justify-center">
+
+                  <!-- Thumbnail Placeholder indicating recommended upload size -->
+                  <div class="flex flex-col items-center justify-center text-center p-4 select-none">
+                    <i data-lucide="image" class="w-6 h-6 text-slate-500/50 mb-1.5"></i>
+                    <span class="text-xs sm:text-sm font-medium text-slate-300">thumbnail image</span>
+                    <span class="text-[11px] font-mono text-slate-500 mt-0.5">(600x400)</span>
+                  </div>
+
+                  <!-- Top-Right Diagonal Arrow Badge -->
+                  <div
+                    class="absolute top-3 right-3 w-7 h-7 rounded-full bg-transparent
+                     backdrop-blur-md border group-hover:bg-brand-500 border-white group-hover:border-[#0f141f] text-white flex items-center justify-center group-hover:text-[#0f141f] transition-colors">
+                    <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                  </div>
+                </div>
+
+                <!-- Card Body Content -->
+                <div class="mt-4 flex-1 flex flex-col justify-between">
+                  <div>
+                    <h3 class="font-display font-bold text-lg text-white group-hover:text-brand-300 transition-colors">
+                      Gaspol Energy
+                    </h3>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1.5 leading-relaxed line-clamp-2">
+                      Startup that supplies LPG for household use in Indonesia.
+                    </p>
+                  </div>
+
+                  <!-- Divider & Footer Row -->
+                  <div class="pt-4 mt-4 border-t border-dark-border/60 flex items-center justify-between">
+                    <!-- Tag Category Pill -->
+                    <span
+                      class="inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] bg-dark-surface border border-dark-border text-slate-300">
+                      Logo Design
+                    </span>
+                    <!-- Project Detail Action -->
+                    <span
+                      class="inline-flex items-center gap-1 text-xs font-semibold text-slate-200 group-hover:text-brand-300 transition-colors">
+                      Project Detail <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                    </span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- 13. Svenson Logo Design -->
+            <div class="portfolio-item group" data-category="logo" data-title="Svenson AudioTech"
+              data-year="2022" data-client="Svenson AudioTech"
+              data-desc="Svenson AudioTech is a technology startup specializing in the development and production of True Wireless Stereo (TWS) audio products. The brand aims to deliver an immersive listening experience by combining modern wireless technology, functional design, and everyday convenience. With a sleek and contemporary brand identity, Svenson AudioTech reflects a dynamic lifestyle where technology and personal expression come together. The brand focuses on creating accessible audio solutions that complement everyday activities, from entertainment and productivity to leisure and mobility."
+              data-thumbnail="assets/thumbnails/thumbnail-06.svg"
+              data-thumbnail-light="assets/thumbnails/thumbnail-06-light.svg"
+              data-detail-image="assets/webp/detail porto logo-03.webp">
+              <div
+                class="portfolio-card bg-dark-card/90 border border-dark-border hover:border-brand-500/40 rounded-3xl p-4 sm:p-5 flex flex-col h-full cursor-pointer project-trigger transition-colors duration-200">
+
+                <!-- Mockup Visual Thumbnail (600x400) -->
+                <div
+                  class="w-full aspect-[3/2] rounded-2xl overflow-hidden bg-[#131926] border border-white/5 relative flex items-center justify-center">
+
+                  <!-- Thumbnail Placeholder indicating recommended upload size -->
+                  <div class="flex flex-col items-center justify-center text-center p-4 select-none">
+                    <i data-lucide="image" class="w-6 h-6 text-slate-500/50 mb-1.5"></i>
+                    <span class="text-xs sm:text-sm font-medium text-slate-300">thumbnail image</span>
+                    <span class="text-[11px] font-mono text-slate-500 mt-0.5">(600x400)</span>
+                  </div>
+
+                  <!-- Top-Right Diagonal Arrow Badge -->
+                  <div
+                    class="absolute top-3 right-3 w-7 h-7 rounded-full bg-transparent
+                     backdrop-blur-md border group-hover:bg-brand-500 border-white group-hover:border-[#0f141f] text-white flex items-center justify-center group-hover:text-[#0f141f] transition-colors">
+                    <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                  </div>
+                </div>
+
+                <!-- Card Body Content -->
+                <div class="mt-4 flex-1 flex flex-col justify-between">
+                  <div>
+                    <h3 class="font-display font-bold text-lg text-white group-hover:text-brand-300 transition-colors">
+                      Svenson AudioTech
+                    </h3>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1.5 leading-relaxed line-clamp-2">
+                      A brand that combines innovative audio technology and stylish design.
+                    </p>
+                  </div>
+
+                  <!-- Divider & Footer Row -->
+                  <div class="pt-4 mt-4 border-t border-dark-border/60 flex items-center justify-between">
+                    <!-- Tag Category Pill -->
+                    <span
+                      class="inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] bg-dark-surface border border-dark-border text-slate-300">
+                      Logo Design
+                    </span>
+                    <!-- Project Detail Action -->
+                    <span
+                      class="inline-flex items-center gap-1 text-xs font-semibold text-slate-200 group-hover:text-brand-300 transition-colors">
+                      Project Detail <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                    </span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- 15. Rajmen Logo Design -->
+            <div class="portfolio-item group" data-category="logo" data-title="Ninja Ramen"
+              data-year="2022" data-client="Ninja Ramen"
+              data-desc="Ninja Ramen Japanese Noodle Bar is a culinary brand in Indonesia that brings Japanese-inspired ramen to local food enthusiasts. Offering flavorful noodle dishes and a casual dining experience, the brand aims to make Japanese cuisine enjoyable and accessible to a wider audience. With a bold and distinctive visual identity inspired by Japanese culture, Ninja Ramen combines traditional influences with a contemporary approach. The brand embraces a dynamic and playful personality, creating a memorable dining experience that appeals to ramen lovers and younger generations."
+              data-thumbnail="assets/thumbnails/thumbnail-05.svg"
+              data-thumbnail-light="assets/thumbnails/thumbnail-05-light.svg"
+              data-detail-image="assets/webp/detail porto logo-05.webp">
+              <div
+                class="portfolio-card bg-dark-card/90 border border-dark-border hover:border-brand-500/40 rounded-3xl p-4 sm:p-5 flex flex-col h-full cursor-pointer project-trigger transition-colors duration-200">
+
+                <!-- Mockup Visual Thumbnail (600x400) -->
+                <div
+                  class="w-full aspect-[3/2] rounded-2xl overflow-hidden bg-[#131926] border border-white/5 relative flex items-center justify-center">
+
+                  <!-- Thumbnail Placeholder indicating recommended upload size -->
+                  <div class="flex flex-col items-center justify-center text-center p-4 select-none">
+                    <i data-lucide="image" class="w-6 h-6 text-slate-500/50 mb-1.5"></i>
+                    <span class="text-xs sm:text-sm font-medium text-slate-300">thumbnail image</span>
+                    <span class="text-[11px] font-mono text-slate-500 mt-0.5">(600x400)</span>
+                  </div>
+
+                  <!-- Top-Right Diagonal Arrow Badge -->
+                  <div
+                    class="absolute top-3 right-3 w-7 h-7 rounded-full bg-transparent
+                     backdrop-blur-md border group-hover:bg-brand-500 border-white group-hover:border-[#0f141f] text-white flex items-center justify-center group-hover:text-[#0f141f] transition-colors">
+                    <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                  </div>
+                </div>
+
+                <!-- Card Body Content -->
+                <div class="mt-4 flex-1 flex flex-col justify-between">
+                  <div>
+                    <h3 class="font-display font-bold text-lg text-white group-hover:text-brand-300 transition-colors">
+                      Ninja Ramen
+                    </h3>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1.5 leading-relaxed line-clamp-2">
+                      A Japanese ramen restaurant brings rich flavors and a memorable experience to every customer.
+                    </p>
+                  </div>
+
+                  <!-- Divider & Footer Row -->
+                  <div class="pt-4 mt-4 border-t border-dark-border/60 flex items-center justify-between">
+                    <!-- Tag Category Pill -->
+                    <span
+                      class="inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] bg-dark-surface border border-dark-border text-slate-300">
+                      Logo Design
+                    </span>
+                    <!-- Project Detail Action -->
+                    <span
+                      class="inline-flex items-center gap-1 text-xs font-semibold text-slate-200 group-hover:text-brand-300 transition-colors">
+                      Project Detail <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                    </span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- 16. Lauk Pauk Logo Design -->
+            <div class="portfolio-item group" data-category="logo" data-title="Lauk Pauk Resto"
+              data-year="2022" data-client="Lauk Pauk Nusantara"
+              data-desc="Lauk Pauk is a culinary brand specializing in fresh seafood and a curated selection of Indonesian dishes. Inspired by the rich flavors of the archipelago, the brand offers a diverse menu that celebrates local ingredients, traditional recipes, and authentic Indonesian culinary heritage. With a warm and inviting brand identity, Lauk Pauk embraces the spirit of togetherness through a memorable dining experience. By combining traditional flavors with a contemporary approach, the brand aims to bring the richness of Indonesian cuisine closer to modern consumers."
+              data-thumbnail="assets/thumbnails/thumbnail-07.svg"
+              data-thumbnail-light="assets/thumbnails/thumbnail-07-light.svg"
+              data-detail-image="assets/webp/detail porto logo-04.webp">
+              <div
+                class="portfolio-card bg-dark-card/90 border border-dark-border hover:border-brand-500/40 rounded-3xl p-4 sm:p-5 flex flex-col h-full cursor-pointer project-trigger transition-colors duration-200">
+
+                <!-- Mockup Visual Thumbnail (600x400) -->
+                <div
+                  class="w-full aspect-[3/2] rounded-2xl overflow-hidden bg-[#131926] border border-white/5 relative flex items-center justify-center">
+
+                  <!-- Thumbnail Placeholder indicating recommended upload size -->
+                  <div class="flex flex-col items-center justify-center text-center p-4 select-none">
+                    <i data-lucide="image" class="w-6 h-6 text-slate-500/50 mb-1.5"></i>
+                    <span class="text-xs sm:text-sm font-medium text-slate-300">thumbnail image</span>
+                    <span class="text-[11px] font-mono text-slate-500 mt-0.5">(600x400)</span>
+                  </div>
+
+                  <!-- Top-Right Diagonal Arrow Badge -->
+                  <div
+                    class="absolute top-3 right-3 w-7 h-7 rounded-full bg-transparent
+                     backdrop-blur-md border group-hover:bg-brand-500 border-white group-hover:border-[#0f141f] text-white flex items-center justify-center group-hover:text-[#0f141f] transition-colors">
+                    <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                  </div>
+                </div>
+
+                <!-- Card Body Content -->
+                <div class="mt-4 flex-1 flex flex-col justify-between">
+                  <div>
+                    <h3 class="font-display font-bold text-lg text-white group-hover:text-brand-300 transition-colors">
+                      Lauk Pauk Resto
+                    </h3>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1.5 leading-relaxed line-clamp-2">
+                      An Indonesian restaurant serving fresh seafood and authentic recipes.
+                    </p>
+                  </div>
+
+                  <!-- Divider & Footer Row -->
+                  <div class="pt-4 mt-4 border-t border-dark-border/60 flex items-center justify-between">
+                    <!-- Tag Category Pill -->
+                    <span
+                      class="inline-flex items-center px-2.5 py-0.5 rounded-md text-[11px] bg-dark-surface border border-dark-border text-slate-300">
+                      Logo Design
+                    </span>
+                    <!-- Project Detail Action -->
+                    <span
+                      class="inline-flex items-center gap-1 text-xs font-semibold text-slate-200 group-hover:text-brand-300 transition-colors">
+                      Project Detail <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                    </span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Portfolio Bottom Notice -->
+        <div class="mt-10 px-4 text-center sm:px-0">
+          <p class="text-xs sm:text-sm text-slate-400">
+            Interested collaborate with me or just wanna<br class="sm:hidden">
+            say hello?
+            <a href="#contact" class="text-white hover:text-brand-300 underline font-bold sm:font-medium ml-1">Feel free to
+              reach out!</a>
+          </p>
+        </div>
+
+      </section>
+      <!-- /include -->
+    </div>
 
     <!-- 7. Contact Section -->
-    <div id="contact-container"></div>
+    <div id="contact-container">
+      <!-- include: sections/contact.html -->
+      <!-- ========================================================
+             7. CONTACT & FOOTER SECTION
+             ======================================================== -->
+      <section id="contact" class="pt-16 pb-12 scroll-mt-4 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+          <!-- Section Header -->
+          <div class="text-center max-w-3xl mx-auto mb-16">
+            <div
+              class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-tint border border-brand-500/30 text-brand-400 text-xs font-semibold uppercase tracking-wider mb-3">
+              <span>CONTACT</span>
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-display font-bold text-white tracking-tight">
+              Reach & Connect
+            </h2>
+            <p class="mt-3 text-sm sm:text-base text-slate-400">
+              Let's colaborate, currently available for freelance projects, full-time roles, and design consulting. Based in
+              Jakarta, Indonesia.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,calc(37%_-_14.8px))_minmax(0,1fr)] gap-8 items-start">
+
+            <!-- Contact Info & Quick Direct Links -->
+            <div class="contents lg:block lg:space-y-6">
+
+              <!-- Card: Email -->
+              <div
+                class="bg-dark-card border border-dark-border rounded-2xl p-6 group hover:border-brand-500/40 transition-all group-hover:-translate-y-1 overflow-hidden relative">
+                <!-- Subtle background glow -->
+                <div
+                  class="absolute -right-40 -top-40 w-80 h-80 bg-brand-500/5 rounded-full blur-3xl pointer-events-none group-hover:bg-brand-500/10 transition-all">
+                </div>
+                <h3 class="relative text-lg font-bold text-white group-hover:text-brand-300 transition-colors mb-2">
+                  Get in Touch</h3>
+                <p class="relative text-xs sm:text-sm text-slate-400 mb-6">Let's build something amazing together!</p>
+                <div class="flex items-start gap-4">
+                  <div
+                    class="w-12 h-12 rounded-xl bg-brand-500/10 border border-brand-500/40 flex items-center justify-center text-brand-300 shrink-0">
+                    <i data-lucide="mail" class="w-5 h-5"></i>
+                  </div>
+                  <div class="min-w-0 -translate-y-0.5">
+                    <p class="text-base font-bold text-white [overflow-wrap:anywhere]">ridhairsyad89@gmail.com</p>
+                    <div class="mt-1 flex flex-wrap items-center gap-2">
+                      <a href="mailto:ridhairsyad89@gmail.com"
+                        class="text-xs text-brand-500 hover:text-brand-300 font-semibold inline-flex items-center gap-1">
+                        Send Email
+                      </a>
+                      <span class="text-slate-600">•</span>
+                      <button class="copy-btn text-xs text-slate-400 hover:text-white" data-copy="ridhairsyad89@gmail.com">
+                        Copy Email
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Availability Tag -->
+              <div
+                class="order-last lg:order-none rounded-full bg-brand-tint border border-brand-500/40 text-xs tracking-wide text-slate-300 flex items-center gap-2 px-3.5 py-1.5">
+                <span class="w-2 h-2 shrink-0 rounded-full bg-brand-500 animate-pulse"></span>
+                <span>Via email or contact form, i'll respond within one business day</span>
+              </div>
+
+            </div>
+
+            <!-- Contact Form -->
+            <div
+              class="bg-dark-card border border-dark-border hover:border-brand-500/40 p-6 rounded-2xl transition-all group/card overflow-hidden relative">
+              <!-- Subtle background glow -->
+              <div
+                class="absolute -right-40 -top-40 w-80 h-80 bg-brand-500/5 rounded-full blur-3xl pointer-events-none group-hover/card:bg-brand-500/10 transition-all">
+              </div>
+              <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" class="relative grid gap-4">
+                <input type="hidden" name="access_key" value="06579742-3363-46c6-92dd-885ddd947326">
+                <input type="hidden" name="subject" value="New message from your portfolio">
+                <input type="checkbox" name="botcheck" hidden>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <!-- Name -->
+                  <div class="relative">
+                    <label for="name" class="sr-only">Your Name</label>
+                    <input type="text" id="name" name="name" aria-required="true" placeholder="Your name" spellcheck="false" class="w-full px-4 py-3 rounded-xl bg-dark-surface border border-dark-border focus:border-brand-500/40 focus:outline-none focus:ring-0.5 focus:ring-brand-500/40 text-white placeholder-slate-500 text-sm transition-colors [&:-webkit-autofill]:[transition:background-color_999999s_ease-in-out_0s]
+      [-webkit-text-fill-color:#ffffff]
+      caret-white [&::placeholder]:[-webkit-text-fill-color:#64748b]
+      [&::placeholder]:opacity-100">
+                  </div>
+                  <!-- Email -->
+                  <div class="relative">
+                    <label for="email" class="sr-only">Email Address</label>
+                    <input type="text" inputmode="email" autocomplete="email" id="email" name="email" aria-required="true" placeholder="Email address" spellcheck="false"
+                      class="w-full px-4 py-3 rounded-xl bg-dark-surface border border-dark-border focus:border-brand-500/40 focus:outline-none focus:ring-0.5 focus:ring-brand-500/40 text-white placeholder-slate-500 text-sm transition-colors [&:-webkit-autofill]:[transition:background-color_999999s_ease-in-out_0s]
+      [-webkit-text-fill-color:#ffffff]
+      caret-white [&::placeholder]:[-webkit-text-fill-color:#64748b]
+      [&::placeholder]:opacity-100">
+                  </div>
+                </div>
+
+                <!-- Message -->
+                <div class="relative">
+                  <label for="message" class="sr-only">Message</label>
+                  <textarea style="resize: none;" id="message" name="message" aria-required="true"
+                    placeholder="Tell me about your project, timeline, and visual goals you want to achieve..."
+                    class="block h-[110px] sm:h-[120px] w-full px-4 py-3 rounded-xl bg-dark-surface border border-dark-border focus:border-brand-500/40 focus:outline-none focus:ring-0.5 focus:ring-brand-500/40 text-white placeholder-slate-500 text-sm transition-all"></textarea>
+                </div>
+
+                <div id="contact-validation" role="status" class="contact-validation" hidden>
+                  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" class="shrink-0">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <path d="M12 8v4m0 4h.01"></path>
+                  </svg>
+                  <span></span>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" id="submit-btn"
+                  class="w-full max-w-[699px] h-[46px] justify-self-center rounded-xl font-bold text-[#0f141f] bg-brand-500 hover:bg-brand-300 transition-all duration-300 flex items-center justify-center gap-2 group text-sm sm:text-base">
+                  <span>Send Message</span>
+                  <i data-lucide="send" class="w-5 h-5"></i>
+                </button>
+                <div id="contact-form-status" role="status" hidden>
+                  <p class="flex items-start gap-3 text-sm text-red-500">
+                    <i data-lucide="triangle-alert" class="w-5 h-5 shrink-0 text-brand-400" aria-hidden="true"></i>
+                    <span id="contact-form-status-message"></span>
+                  </p>
+                </div>
+              </form>
+
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+      <!-- /include -->
+    </div>
   </main>
 
   <!-- ========================================================
        FOOTER COMPONENT
        ======================================================== -->
-  <div id="footer-container"></div>
+  <div id="footer-container">
+    <!-- include: components/footer.html -->
+    <!-- ========================================================
+           7. FOOTER
+           ======================================================== -->
+    <footer class="bg-[#080b11] pt-4 pb-3 md:pt-6 md:pb-3 text-slate-300 font-sans overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Top Row: Centered Navigation Links -->
+        <nav aria-label="Footer Navigation"
+          class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 sm:gap-10 lg:gap-12 text-sm font-medium text-slate-200">
+          <a href="#about" class="hover:text-brand-300 transition-colors">About</a>
+          <a href="#skills" class="hover:text-brand-300 transition-colors">Skills</a>
+          <a href="#experience" class="hover:text-brand-300 transition-colors">Experience</a>
+          <a href="#portfolio" class="hover:text-brand-300 transition-colors">Projects</a>
+          <a href="#contact" class="hover:text-brand-300 transition-colors">Contact</a>
+        </nav>
+
+        <!-- Middle Row: Centered Social Media Icons -->
+        <div class="mt-3 flex items-center justify-center gap-4">
+          <a href="https://www.linkedin.com/in/mrirsyad/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"
+            class="footer-social-link w-9 h-9 flex items-center justify-center text-white hover:text-brand-300 transition-all">
+            <i class="fa-brands fa-square-linkedin text-xl"></i>
+          </a>
+          <a href="https://www.behance.net/mrirsyad" target="_blank" rel="noopener noreferrer" aria-label="Behance"
+            class="footer-social-link w-9 h-9 flex items-center justify-center text-white hover:text-brand-300 transition-all">
+            <i class="fa-brands fa-square-behance text-xl"></i>
+          </a>
+          <a href="https://www.instagram.com/microxleep/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
+            class="footer-social-link w-9 h-9 flex items-center justify-center text-white hover:text-brand-300 transition-all">
+            <i class="fa-brands fa-square-instagram text-xl"></i>
+          </a>
+          <a href="https://www.facebook.com/mridhairsyad/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"
+            class="footer-social-link w-9 h-9 flex items-center justify-center text-white hover:text-brand-300 transition-all">
+            <i class="fa-brands fa-square-facebook text-xl"></i>
+          </a>
+        </div>
+        <!-- Divider with Centered Brand Logo -->
+        <div class="mt-6 sm:mt-8 -mb-3 flex items-center gap-4 sm:gap-6">
+          <div class="flex-1 border-t border-dark-border/60"></div>
+          <a href="#home" aria-label="Muhammad Ridha Irsyad - Back to top"
+            class="shrink-0 group focus:outline-none translate-y-[-10px]">
+            <img src="assets/tool-logos/mri logo-dark.svg" alt="Muhammad Ridha Irsyad Logo"
+              class="site-brand-logo h-12 sm:h-13 md:h-[52px] w-auto object-contain transition-transform duration-300 group-hover:scale-110" />
+          </a>
+          <div class="flex-1 border-t border-dark-border/60 mb-1.5"></div>
+        </div>
+
+        <!-- Bottom Copyright & Tagline Bar -->
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] tracking-wide text-slate-300">
+          <p class="text-center max-sm:translate-y-1.5 sm:text-left">&copy; 2026 Muhammad Ridha Irsyad. All rights reserved.
+          </p>
+          <p class="text-center sm:text-right">Precision in every detail, elegance in every design.</p>
+        </div>
+
+      </div>
+    </footer>
+    <!-- /include -->
+  </div>
 
   <!-- ========================================================
        INTERACTIVE OVERLAYS (MODAL & TOAST)
        ======================================================== -->
-  <div id="modal-container"></div>
-  <div id="toast-container"></div>
+  <div id="modal-container">
+    <!-- include: components/modal.html -->
+    <!-- ========================================================
+         PROJECT DETAIL MODAL (POPUP QUICK VIEW)
+         ======================================================== -->
+    <div id="project-modal"
+      class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 sm:p-6 lg:p-8 bg-black/80 backdrop-blur-md transition-opacity duration-300 opacity-0"
+      role="dialog" aria-modal="true" aria-labelledby="modal-title">
+
+      <!-- Modal Dialog -->
+      <div
+        class="relative bg-[#0d121d] border border-[#1f2a3d] w-full max-w-5xl rounded-3xl overflow-hidden transform scale-95 transition-transform duration-300 flex flex-col"
+        style="max-height: 90vh; max-height: 90dvh;">
+
+        <!-- ════ TOP BAR: Pill badges + Close button ════ -->
+        <div class="px-6 sm:px-8 pt-6 shrink-0">
+          <div class="flex items-center justify-between pb-5 border-b border-white/10">
+            <!-- Left: Client pill + Year pill -->
+            <div class="flex items-center gap-2.5 flex-wrap">
+              <span id="modal-client"
+                class="text-[11px] px-2.5 py-0.5 rounded-md bg-dark-surface border border-dark-border text-slate-300">
+                Client Name
+              </span>
+              <span id="modal-year"
+                class="text-[11px] px-2.5 py-0.5 rounded-md bg-dark-surface border border-dark-border text-slate-300">
+                2022
+              </span>
+            </div>
+
+            <!-- Right: Close button -->
+            <button id="close-modal" aria-label="Close modal" type="button"
+              class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-slate-400 hover:text-white flex items-center justify-center transition-colors shrink-0 cursor-pointer">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- ════ CONTENT BODY (Scrollable Area) ════ -->
+        <div class="flex-1 overflow-y-auto custom-scrollbar p-6 sm:p-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+
+            <!-- ════ LEFT COLUMN: Project Name & Detailed Description ════ -->
+            <div class="lg:col-span-5 flex flex-col justify-between">
+              <div>
+                <h3 id="modal-title" class="text-2xl sm:text-3xl font-display font-bold text-white leading-tight">
+                  Project Name
+                </h3>
+
+                <div class="mt-5 sm:mt-6">
+                  <p id="modal-desc" class="text-xs sm:text-sm text-slate-300 leading-relaxed whitespace-pre-line"></p>
+                </div>
+              </div>
+            </div>
+
+            <!-- ════ RIGHT COLUMN: Project Detail Image (900x650) ════ -->
+            <div class="lg:col-span-7">
+              <div
+                class="w-full aspect-[900/650] rounded-2xl overflow-hidden border border-white/10 bg-[#151c28] relative flex items-center justify-center">
+
+                <!-- Active Image (Shown if valid image URL is loaded) -->
+                <img id="modal-image" src="" alt="Project Detail" class="w-full h-full object-cover block"
+                  style="display: none;" />
+
+                <!-- Fallback / Upload Guide Placeholder (Shown when no image or loading fallback) -->
+                <div id="modal-image-placeholder"
+                  class="w-full h-full flex flex-col items-center justify-center gap-2.5 p-6 text-center select-none bg-white/[0.02]">
+                  <i data-lucide="image" class="w-12 h-12 text-slate-500/40"></i>
+                  <span class="text-base sm:text-lg font-semibold text-slate-200">Project Image</span>
+                  <span class="text-xs font-mono text-slate-400 bg-white/5 border border-white/10 px-3.5 py-1 rounded-full">
+                    (900x650)
+                  </span>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ========================================================
+         RESUME / CV PDF MODAL
+         ======================================================== -->
+    <div id="resume-modal"
+      class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 sm:p-6 lg:p-8 bg-black/80 backdrop-blur-md transition-opacity duration-300 opacity-0"
+      role="dialog" aria-modal="true" aria-labelledby="resume-modal-title">
+
+      <!-- Modal Dialog -->
+      <div
+        class="relative bg-[#0d121d] border border-[#1f2a3d] w-full max-w-5xl rounded-3xl overflow-hidden transform scale-95 transition-transform duration-300 flex flex-col"
+        style="height: 90vh; height: 90dvh;">
+
+        <!-- ════ TOP BAR: Title + Actions + Close button ════ -->
+        <div class="px-6 sm:px-8 pt-5 shrink-0">
+          <div class="flex items-center justify-between gap-4 pb-4 border-b border-white/10">
+            <!-- Left: Title & Badge -->
+            <div class="flex items-center gap-3 min-w-0">
+              <span
+                class="text-[11px] px-2.5 py-0.5 rounded-md bg-brand-500/10 border border-brand-500/20 text-brand-300 font-medium shrink-0">
+                PDF
+              </span>
+              <h3 id="resume-modal-title" class="text-base sm:text-lg font-display font-semibold text-white truncate">
+                Resume - Muhammad Ridha Irsyad
+              </h3>
+            </div>
+
+            <!-- Right: Open in new tab, Download & Close -->
+            <div class="flex items-center gap-2 shrink-0">
+              <a href="assets/CV%20Muhammad%20Ridha%20Irsyad.pdf" target="_blank" rel="noopener noreferrer"
+                aria-label="Open resume in a new tab"
+                class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 border border-white/10 text-xs font-medium text-white flex items-center gap-1.5 transition-colors">
+                <i data-lucide="external-link" class="w-3.5 h-3.5 text-brand-300"></i>
+                <span class="hidden sm:inline">Open Tab</span>
+              </a>
+              <a href="assets/CV%20Muhammad%20Ridha%20Irsyad.pdf" download="CV Muhammad Ridha Irsyad.pdf"
+                aria-label="Download resume"
+                class="px-3 py-1.5 rounded-lg bg-brand-500/10 hover:bg-brand-500/20 border border-brand-500/20 text-xs font-medium text-brand-300 flex items-center gap-1.5 transition-colors">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                <span class="hidden sm:inline">Download</span>
+              </a>
+              <button id="close-resume-modal" aria-label="Close resume modal" type="button"
+                class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-slate-400 hover:text-white flex items-center justify-center transition-colors shrink-0 cursor-pointer">
+                <i data-lucide="x" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ════ PDF VIEWER BODY ════ -->
+        <div class="flex-1 min-h-0 p-4 sm:p-6">
+          <div class="w-full h-full rounded-2xl overflow-hidden border border-white/10 bg-[#151c28]">
+            <iframe id="resume-pdf-frame" title="CV Muhammad Ridha Irsyad" class="w-full h-full border-0"></iframe>
+          </div>
+        </div>
+
+      </div>
+    </div>
+    <!-- /include -->
+  </div>
+  <div id="toast-container">
+    <!-- include: components/toast.html -->
+    <!-- Toast Notification element -->
+      <div id="toast"
+        class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none flex items-center gap-3 px-4 py-3 rounded-xl bg-dark-card border border-brand-500/50 shadow-2xl text-xs sm:text-sm text-white">
+        <i data-lucide="check-circle" class="w-5 h-5 text-brand-400"></i>
+        <span id="toast-msg">Message sent successfully!</span>
+      </div>
+    <!-- /include -->
+  </div>
 
   <!-- Scripts -->
-  <script src="js/components.js"></script>
   <script src="js/main.js"></script>
 </body>
 

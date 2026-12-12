@@ -565,18 +565,12 @@ function initContactForm() {
 }
 
 // ── Page Initialization ──
-async function initApp() {
-  // 1. Load all components into index.html containers
-  if (typeof loadAllComponents === 'function') {
-    await loadAllComponents();
-  }
-
-  // 2. Initialize Lucide Icons across all dynamically loaded components
+function initApp() {
+  // Initialize icons in the static homepage markup.
   if (window.lucide) {
     window.lucide.createIcons();
   }
 
-  // 3. Initialize all interactions after DOM is fully populated
   initNavbarAndScrollSpy();
   initThemeToggle();
   initExperienceTimeline();
@@ -587,7 +581,7 @@ async function initApp() {
   initClipboard();
   initContactForm();
 
-  // 4. Handle deep link anchor if present in URL
+  // Handle deep link anchor if present in URL.
   if (window.location.hash) {
     const target = document.querySelector(window.location.hash);
     if (target) {
