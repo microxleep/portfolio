@@ -2,6 +2,20 @@
    MUHAMMAD RIDHA IRSYAD — PORTFOLIO CUSTOM STYLES
    ======================================================== */
 
+@font-face {
+  font-family: 'Outfit';
+  src: url('../assets/fonts/outfit.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('../assets/fonts/plus-jakarta-sans.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+
 :root {
   color-scheme: dark;
   --brand-300: 94 234 212;
@@ -13,6 +27,7 @@
   --theme-surface: 21 29 44;
   --theme-border: 31 42 61;
   --theme-muted: 148 163 184;
+  --secondary-text: #94a3b8;
   --texture-thread: rgb(0 0 0 / 24%);
   --texture-thread-soft: rgb(0 0 0 / 14%);
   --texture-highlight: rgb(58 87 105 / 16%);
@@ -33,6 +48,7 @@
   --theme-muted: 66 88 91;
   --theme-ink: #122b2e;
   --theme-accent: rgb(var(--brand-300));
+  --contact-accent: #087b75;
   --brand-tint: #def0ef;
   --texture-thread: rgb(var(--brand-300) / 10%);
   --texture-thread-soft: rgb(var(--brand-300) / 6%);
@@ -112,6 +128,19 @@
 }
 
 /* Filter Button Styling */
+[data-theme="dark"] :is(#home, #about) .text-slate-500 {
+  color: var(--secondary-text);
+}
+
+[data-theme="dark"] #contact-form :is(input, textarea)::placeholder {
+  color: var(--secondary-text);
+  -webkit-text-fill-color: var(--secondary-text);
+}
+
+.filter-btn .opacity-70 {
+  opacity: 0.85;
+}
+
 .filter-btn {
   background-color: rgb(var(--theme-card));
   color: rgb(var(--theme-muted));
@@ -417,7 +446,11 @@ body::before {
 }
 
 [data-theme="light"] #contact button[type="submit"] {
-  background-color: rgb(var(--brand-500));
+  background-color: var(--contact-accent);
+}
+
+[data-theme="light"] #contact a[href^="mailto"]:not(:hover) {
+  color: var(--contact-accent);
 }
 
 [data-theme="light"] :is(.bg-brand-500.text-slate-950, #contact button[type="submit"]):hover {

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <!-- After editing files in sections/ or components/, run node build-homepage.cjs. -->
+<!-- After changing Tailwind classes, rebuild with npx tailwindcss@3.4.17 -o css/tailwind.min.css -m -->
 <html lang="en" class="scroll-smooth" data-theme="dark">
 
 <head>
@@ -85,59 +86,14 @@
   }
   </script>
 
-  <!-- Google Fonts: Outfit & Plus Jakarta Sans -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap"
-    rel="stylesheet">
-
-  <!-- Tailwind CSS via CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              200: '#99f6e4',
-              300: 'rgb(var(--brand-300) / <alpha-value>)',
-              400: 'rgb(var(--brand-400) / <alpha-value>)',
-              500: 'rgb(var(--brand-500) / <alpha-value>)',
-              600: 'rgb(var(--brand-600) / <alpha-value>)',
-            },
-            dark: {
-              card: 'rgb(var(--theme-card) / <alpha-value>)',
-              surface: 'rgb(var(--theme-surface) / <alpha-value>)',
-              border: 'rgb(var(--theme-border) / <alpha-value>)'
-            }
-          },
-          fontFamily: {
-            display: ['Outfit', 'sans-serif'],
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-          },
-          animation: {
-            'float': 'float 6s ease-in-out infinite',
-          },
-          keyframes: {
-            float: {
-              '0%, 100%': { transform: 'translateY(0)' },
-              '50%': { transform: 'translateY(-10px)' },
-            }
-          }
-        }
-      }
-    }
-  </script>
-
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
-
-  <!-- Font Awesome Icons -->
-  <link rel="stylesheet" href="https://unpkg.com/@fortawesome/fontawesome-free@7.3.1/css/all.min.css">
-
-  <!-- Custom Styles -->
+  <link rel="preload" href="assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="https://unpkg.com/@fortawesome/fontawesome-free@7.3.1/css/all.min.css"
+    media="print" onload="this.media='all'">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/tailwind.min.css">
+  <script defer src="https://unpkg.com/lucide@latest"></script>
+  <script defer src="js/main.js"></script>
 </head>
 
 <body
@@ -158,8 +114,8 @@
         <!-- Logo / Brand -->
         <a href="#home" class="group flex items-center gap-2.5 focus:outline-none"
           aria-label="Muhammad Ridha Irsyad - IRSYAD.GD">
-          <img src="assets/tool-logos/mri logo-dark.svg" alt="Muhammad Ridha Irsyad (IRSYAD.GD)"
-            class="site-brand-logo h-6 sm:h-7 md:h-[30px] w-auto object-contain" />
+          <img src="assets/tool-logos/mri%20logo-dark.svg" alt="Muhammad Ridha Irsyad (IRSYAD.GD)"
+            class="site-brand-logo h-6 sm:h-7 md:h-[30px] w-auto object-contain">
           <span
             class="text-xl font-semibold tracking-tight text-white group-hover:text-brand-300 transition-colors">ridhairsyad</span>
         </a>
@@ -317,8 +273,8 @@
 
                   <!-- Avatar -->
                   <div class="flex-1 -mx-6 sm:-mx-8 flex items-end justify-center overflow-hidden pt-4 min-h-0">
-                    <img src="assets/webp/avatar-real.webp" alt="Muhammad Ridha Irsyad"
-                      class="h-full w-auto max-h-[380px] sm:max-h-[440px] lg:max-h-full object-contain object-bottom block transition-transform duration-500 hover:scale-[1.03] origin-bottom" />
+                    <img src="assets/webp/avatar-real.webp" fetchpriority="high" alt="Muhammad Ridha Irsyad"
+                      class="h-full w-auto max-h-[380px] sm:max-h-[440px] lg:max-h-full object-contain object-bottom block transition-transform duration-500 hover:scale-[1.03] origin-bottom">
                   </div>
                 </div>
 
@@ -764,10 +720,10 @@
                     class="p-4 rounded-xl bg-dark-surface/60 border border-dark-border/80 hover:border-brand-500/40 hover:bg-dark-surface/90 transition-all group/tool">
                     <div class="flex items-center justify-between mb-3">
                       <div class="flex items-center gap-3">
-                        <span class="skill-tool-logo" aria-hidden="true"><img src="assets/tool-logos/illustrator.svg" alt="" width="28" height="28"></span>
+                        <span class="skill-tool-logo" aria-hidden="true"><img loading="lazy" src="assets/tool-logos/illustrator.svg" alt="" width="28" height="28"></span>
                         <div>
-                          <h5 class="text-sm font-bold text-white group-hover/tool:text-brand-300 transition-colors">Adobe
-                            Illustrator</h5>
+                          <h4 class="text-sm font-bold text-white group-hover/tool:text-brand-300 transition-colors">Adobe
+                            Illustrator</h4>
                         </div>
                       </div>
                       <span
@@ -790,10 +746,10 @@
                     class="p-4 rounded-xl bg-dark-surface/60 border border-dark-border/80 hover:border-brand-500/40 hover:bg-dark-surface/90 transition-all group/tool">
                     <div class="flex items-center justify-between mb-3">
                       <div class="flex items-center gap-3">
-                        <span class="skill-tool-logo" aria-hidden="true"><img src="assets/tool-logos/photoshop.svg" alt="" width="28" height="28"></span>
+                        <span class="skill-tool-logo" aria-hidden="true"><img loading="lazy" src="assets/tool-logos/photoshop.svg" alt="" width="28" height="28"></span>
                         <div>
-                          <h5 class="text-sm font-bold text-white group-hover/tool:text-brand-300 transition-colors">Adobe
-                            Photoshop</h5>
+                          <h4 class="text-sm font-bold text-white group-hover/tool:text-brand-300 transition-colors">Adobe
+                            Photoshop</h4>
                         </div>
                       </div>
                       <span
@@ -816,10 +772,10 @@
                     class="p-4 rounded-xl bg-dark-surface/60 border border-dark-border/80 hover:border-brand-500/40 hover:bg-dark-surface/90 transition-all group/tool">
                     <div class="flex items-center justify-between mb-3">
                       <div class="flex items-center gap-3">
-                        <span class="skill-tool-logo" aria-hidden="true"><img src="assets/tool-logos/indesign.svg" alt="" width="28" height="28"></span>
+                        <span class="skill-tool-logo" aria-hidden="true"><img loading="lazy" src="assets/tool-logos/indesign.svg" alt="" width="28" height="28"></span>
                         <div>
-                          <h5 class="text-sm font-bold text-white group-hover/tool:text-brand-300 transition-colors">Adobe
-                            InDesign</h5>
+                          <h4 class="text-sm font-bold text-white group-hover/tool:text-brand-300 transition-colors">Adobe
+                            InDesign</h4>
                         </div>
                       </div>
                       <span
@@ -843,11 +799,11 @@
                     <div class="flex items-center justify-between mb-3">
                       <div class="flex items-center gap-3">
                         <span class="skill-tool-logo" aria-hidden="true">
-                          <span class="skill-tool-logo-tile skill-tool-logo-figma"><img src="assets/tool-logos/figma.svg" alt="" width="20" height="20"></span>
+                          <span class="skill-tool-logo-tile skill-tool-logo-figma"><img loading="lazy" src="assets/tool-logos/figma.svg" alt="" width="20" height="20"></span>
                         </span>
                         <div>
-                          <h5 class="text-sm font-bold text-white group-hover/tool:text-brand-300 transition-colors">Figma
-                          </h5>
+                          <h4 class="text-sm font-bold text-white group-hover/tool:text-brand-300 transition-colors">Figma
+                          </h4>
                         </div>
                       </div>
                       <span
@@ -870,10 +826,10 @@
                     class="p-4 rounded-xl bg-dark-surface/60 border border-dark-border/80 hover:border-brand-500/40 hover:bg-dark-surface/90 transition-all group/tool">
                     <div class="flex items-center justify-between mb-3">
                       <div class="flex items-center gap-3">
-                        <span class="skill-tool-logo" aria-hidden="true"><img class="rounded-[5px]" src="assets/tool-logos/canva.svg" alt="" width="28" height="28"></span>
+                        <span class="skill-tool-logo" aria-hidden="true"><img loading="lazy" class="rounded-[5px]" src="assets/tool-logos/canva.svg" alt="" width="28" height="28"></span>
                         <div>
-                          <h5 class="text-sm font-bold text-white group-hover/tool:text-brand-300 transition-colors">Canva
-                          </h5>
+                          <h4 class="text-sm font-bold text-white group-hover/tool:text-brand-300 transition-colors">Canva
+                          </h4>
                         </div>
                       </div>
                       <span
@@ -900,8 +856,8 @@
                           <span class="skill-tool-logo-tile skill-tool-logo-capcut"></span>
                         </span>
                         <div>
-                          <h5 class="text-sm font-bold text-white group-hover/tool:text-brand-300 transition-colors">CapCut
-                          </h5>
+                          <h4 class="text-sm font-bold text-white group-hover/tool:text-brand-300 transition-colors">CapCut
+                          </h4>
                         </div>
                       </div>
                       <span
@@ -2394,8 +2350,8 @@
           <div class="flex-1 border-t border-dark-border/60"></div>
           <a href="#home" aria-label="Muhammad Ridha Irsyad - Back to top"
             class="shrink-0 group focus:outline-none translate-y-[-10px]">
-            <img src="assets/tool-logos/mri logo-dark.svg" alt="Muhammad Ridha Irsyad Logo"
-              class="site-brand-logo h-12 sm:h-13 md:h-[52px] w-auto object-contain transition-transform duration-300 group-hover:scale-110" />
+            <img src="assets/tool-logos/mri%20logo-dark.svg" alt="Muhammad Ridha Irsyad Logo"
+              class="site-brand-logo h-12 sm:h-13 md:h-[52px] w-auto object-contain transition-transform duration-300 group-hover:scale-110">
           </a>
           <div class="flex-1 border-t border-dark-border/60 mb-1.5"></div>
         </div>
@@ -2475,8 +2431,8 @@
                 class="w-full aspect-[900/650] rounded-2xl overflow-hidden border border-white/10 bg-[#151c28] relative flex items-center justify-center">
 
                 <!-- Active Image (Shown if valid image URL is loaded) -->
-                <img id="modal-image" src="" alt="Project Detail" class="w-full h-full object-cover block"
-                  style="display: none;" />
+                <img id="modal-image" src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" alt="Project Detail" class="w-full h-full object-cover block"
+                  style="display: none;">
 
                 <!-- Fallback / Upload Guide Placeholder (Shown when no image or loading fallback) -->
                 <div id="modal-image-placeholder"
@@ -2567,8 +2523,6 @@
     <!-- /include -->
   </div>
 
-  <!-- Scripts -->
-  <script src="js/main.js"></script>
 </body>
 
 </html>

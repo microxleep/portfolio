@@ -278,6 +278,8 @@ function initPortfolio() {
       const thumbBox = item.querySelector('.aspect-\\[3\\/2\\]');
       if (thumbBox) {
         const img = document.createElement('img');
+        img.loading = 'lazy';
+        img.decoding = 'async';
         const updateThumbnail = () => {
           img.src = document.documentElement.dataset.theme === 'light'
             ? item.dataset.thumbnailLight || thumbUrl
