@@ -120,6 +120,7 @@ function initThemeToggle() {
     function changeTheme() {
       const lightMode = root.dataset.theme === 'dark';
       root.dataset.theme = lightMode ? 'light' : 'dark';
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', lightMode ? '#F3F9F9' : '#080B11');
       document.dispatchEvent(new Event('portfolio-theme-change'));
       toggle.setAttribute('aria-pressed', String(lightMode));
     }
