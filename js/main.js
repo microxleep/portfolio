@@ -303,6 +303,12 @@ function bindModalBehavior(modal, closeBtn) {
   if (!modal) return null;
 
   function open() {
+    if (!document.querySelector('[aria-modal="true"]:not(.hidden)')) {
+      const root = document.documentElement;
+      const scrollbarWidth = window.innerWidth - root.clientWidth;
+      root.style.setProperty('--modal-scrollbar-width', `${scrollbarWidth}px`);
+    }
+
     modal.classList.remove('hidden');
     setTimeout(() => {
       modal.classList.remove('opacity-0');
@@ -312,8 +318,6 @@ function bindModalBehavior(modal, closeBtn) {
         dialog.classList.add('scale-100');
       }
     }, 10);
-
-    document.body.style.overflow = 'hidden';
 
     if (window.lucide) {
       window.lucide.createIcons();
@@ -328,8 +332,16 @@ function bindModalBehavior(modal, closeBtn) {
       dialog.classList.add('scale-95');
     }
     setTimeout(() => {
+      if (modal.classList.contains('hidden')) return;
       modal.classList.add('hidden');
-      document.body.style.overflow = '';
+
+      if (!document.querySelector('[aria-modal="true"]:not(.hidden)') &&
+          window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        document.documentElement.animate(
+          { '--page-scrollbar-reveal': ['0%', '100%'] },
+          { duration: 240, easing: 'ease-out' },
+        );
+      }
     }, 300);
   }
 

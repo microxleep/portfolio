@@ -18,6 +18,7 @@
 
 :root {
   color-scheme: dark;
+  scrollbar-gutter: stable;
   --brand-300: 94 234 212;
   --brand-400: 45 212 191;
   --brand-500: 20 184 166;
@@ -91,6 +92,60 @@
   background: #0d9488;
 }
 
+@property --page-scrollbar-reveal {
+  syntax: '<percentage>';
+  inherits: true;
+  initial-value: 100%;
+}
+
+:root {
+  --page-scrollbar-surface: #071219;
+  --page-scrollbar-track: #080b11;
+  --page-scrollbar-thumb: #1e293b;
+  --page-scrollbar-hover: #0d9488;
+  --page-scrollbar-track-color: color-mix(in srgb, var(--page-scrollbar-track) var(--page-scrollbar-reveal), var(--page-scrollbar-surface));
+}
+
+:root[data-theme="light"] {
+  --page-scrollbar-surface: rgb(var(--theme-background));
+  --page-scrollbar-track: rgb(var(--theme-background));
+  --page-scrollbar-thumb: rgb(var(--brand-400) / 48%);
+  --page-scrollbar-hover: var(--page-scrollbar-thumb);
+}
+
+:is(:root, body)::-webkit-scrollbar-track {
+  background: var(--page-scrollbar-track-color);
+}
+
+:is(:root, body)::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--page-scrollbar-thumb) var(--page-scrollbar-reveal), var(--page-scrollbar-surface));
+  border-color: var(--page-scrollbar-track-color);
+}
+
+:is(:root, body)::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--page-scrollbar-hover) var(--page-scrollbar-reveal), var(--page-scrollbar-surface));
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  :root {
+    scrollbar-color: color-mix(in srgb, var(--page-scrollbar-thumb) var(--page-scrollbar-reveal), var(--page-scrollbar-surface)) var(--page-scrollbar-track-color);
+  }
+}
+
+/* Keep content in place while the backdrop covers the full viewport. */
+:root:has([aria-modal="true"]:not(.hidden)) {
+  overflow: hidden;
+  scrollbar-gutter: auto;
+}
+
+:root:has([aria-modal="true"]:not(.hidden)) body {
+  padding-inline-end: var(--modal-scrollbar-width, 0px);
+}
+
+:root:has([aria-modal="true"]:not(.hidden)) #navbar {
+  right: var(--modal-scrollbar-width, 0px);
+}
+
 /* Custom scrollbar inside modal */
 .custom-scrollbar::-webkit-scrollbar {
   width: 5px;
@@ -119,6 +174,7 @@
   background-color: rgba(8, 11, 17, 0.5) !important;
   backdrop-filter: blur(12px) !important;
   -webkit-backdrop-filter: blur(12px) !important;
+  transition-property: background-color, border-color, box-shadow, backdrop-filter;
 }
 
 /* Active Nav Link */
@@ -358,6 +414,7 @@ body::before {
     min-height: 44px;
     display: flex;
     align-items: center;
+    justify-content: flex-end;
   }
 
   main section[id] {
@@ -561,13 +618,4 @@ body::before {
 [data-theme="light"] .nav-link.active {
   color: var(--theme-accent);
   background-color: #c0dedc;
-}
-
-[data-theme="light"]::-webkit-scrollbar-track {
-  background-color: rgb(var(--theme-background));
-}
-
-[data-theme="light"]::-webkit-scrollbar-thumb {
-  background-color: rgb(var(--brand-400) / 48%);
-  border-color: rgb(var(--theme-background));
 }
